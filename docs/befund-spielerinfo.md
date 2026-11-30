@@ -243,3 +243,16 @@ zwei int32 ohne Längenänderung. Im Spiel zu prüfen: Ausrichtung und Breite.
 (`kartenbalken`, `ep-saisonzaehler`, `spielpraxis-einsaetze`, `stationen-alle-spiele`, `einsaetze-anzeige`,
 `einsaetze-feld`); Bytes und Listing: `python tools/asm_spielerinfo.py original/anstoss3.exe`. +0x5F wird nach
 Entscheidung des Nutzers auch bei Vereinswechsel und Auslandstransfer gelöscht. Nur statisch geprüft.
+
+## 13. Zusammenspiel mit „Balancing Patch“ 0.4 in der Routine der Auf- und Abwertungen (30.11.2026, G; nur gelesen)
+Verglichen: `build/balancing-0.4/anstoss3.exe` gegen das Original im Bereich `0x0040F99C`–`0x00411200`. Zwei Änderungen:
+- `0x0040FA68`: der einzige Aufruf von `0x0040FA91` geht auf `0x01CC59F9`. Diese Hülle ruft zuerst die
+  **unveränderte Originalroutine** `0x0040FA91(Verein, Art)` auf und danach die eigene Routine `0x01CC561D(Verein, Art)`.
+- `0x004107D6`: die Zufallsziehung der Aufwertung „Alter/Talent“ geht auf `0x01CC5A22`, das die Ziehung ausführt und
+  das Ergebnis über `0x01CC54F7(Verein, Spieler, Art, Zufall, Zeiger auf die Chance)` verändert.
+Folge: Der Block „keine Spielpraxis“ (`0x0041044B`) und die Löschstellen von +0x5F liegen in Code, den die Modifikation
+unverändert ausführt; unsere Änderungen wirken dort wie ohne die Modifikation. In `0x01CC54F7`–`0x01CC59F8` (436
+Befehle) kommt kein Zugriff auf die Einsatzzähler +0x54…+0x60 vor; am Ende wird die Stärke (Spieler +2) erhöht oder
+gesenkt (`0x01CC5990`, `0x01CC59C4`) – eigene Auf- und Abwertungen der Modifikation nach denen des Spiels. Nicht
+gelesen: die sieben Hilfsroutinen (`0x01CC3961`, `0x01CC3D4D`, `0x01CC46DB`, `0x01CC53CD`, `0x01CC5425`,
+`0x01CC544A`, `0x01CC548A`) und die Regeln der Modifikation selbst. Im Spiel in dieser Kombination nicht geprüft.

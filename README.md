@@ -109,6 +109,12 @@ Beschreibung der Schritte. Aufgenommen werden Fehler des Programms, keine Wünsc
 Die Analyse des Programmcodes, die Befunde und die Werkzeuge sind mit Unterstützung von Claude Code (Anthropic)
 entstanden; die Fehler wurden im Spiel beobachtet, nachgestellt und geprüft.
 
+## Dank
+
+Einige Fehler wurden mit Hilfe des A2G-Patches für Anstoss 2 Gold gefunden: Sie bestanden dort bereits und sind
+dort behoben. Die Punkte des A2G-Patches wurden einzeln am Programm von ANSTOSS 3 geprüft; übernommen wurden die,
+die dort ebenfalls vorliegen. Vielen Dank an Mause, den Ersteller des A2G-Patches.
+
 ## Lizenz und Rechte
 
 Der Code und die Dokumentation dieses Projekts stehen unter der [MIT-Lizenz](LICENSE). ANSTOSS 3 und alle Inhalte

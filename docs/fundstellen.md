@@ -311,7 +311,10 @@ Nur die Einstiegspunkte; Rest in den Befunden.
 | `deb\MeineDialoge.rch` | alle Oberflächentexte und Dialoge | Klartext; Texte als `[Nummer int16][Text\0]`, Tabulator ausgeschrieben als `\t`; Lader `0x004318FA`, Zugriff `0x00730300` → `0x007B7F68` → Suche `0x007B7B91` |
 | `deb\ListeDerTexte.rh`, `ListeDerIDs.rh`, `DialogIDs.rh` | Namen und Nummern aller Texte, Bedienelemente, Dialoge (mit deutschem/englischem Text als Kommentar) | zum Nachschlagen; Texte dort können vom Spiel abweichen |
 | `texte\Interv.saq` | Interviewfragen | int32 Anzahl (568), Datensätze mit int32 Länge, Wirkungen ab +0x24 (je Antwort 2 × Art/Wert int16), Texte ab +0x5C; Lader `0x0065F0B8`, Auswertung `0x0065FF9E`; `befund-a2g-abgleich.md` 4 |
-| übrige `texte\*.txt`, `*.saq`, `textmodus.bin` | weitere Texte (Präsident …) | nicht untersucht |
+| `texte\fort.saq` | 712 Fragen des Trainertests | 3 × int32 Fragen je Stufe, int32 Zahl der Texte, int32 Textgröße, Offsets, Text invertiert (255 − b); Lader `0x004A6AD4`, Auswahl `0x004A6479` (Stufen `0x00881144`), Anzeige `0x004A7599` (erste Antwort richtig), erzeugte Fragen `0x004A70DD`; `docs/texteditor.md` |
+| `texte\Praesid.txt`, `VorstInt.txt`, `gegint.txt`, `sukint.txt` | Gespräche, eine Zeile je Text | Lader `0x00531C20` (Aufrufer `0x006D36BD`), `0x007788D2` (`0x00650B84`), `0x00666F50` (`0x00652A86`), `0x00583A27` (`0x0058373F`); Wirkung der Antworten nicht gelesen |
+| `texte\textmodus.bin`, `texte\ereigN.saq` | Spielkommentar im Textmodus (Lader `0x007345DA`) / von der exe nicht geladen | nicht untersucht |
+| alle Textdateien | lesen, schreiben, bearbeiten | **`tools/a3texte.py`**, `texteditor/Texteditor.html`, Regeln und Katalog in `docs/texteditor.md` (30.11.2026). Berichtigung zu `MeineDialoge.rch`: Einträge der Text-, Grafik- und Klanglisten sind mit 0xCD auf gerade Länge aufgefüllt; Texte 1000–5324 (4325 Stück), Parser `0x007B7DB8`; die 422 Dialog-Offsets ab Datei 0x10 sind absolut |
 | `Data.a3\*.sav` | Stammdaten | Lader `0x0068C257` (Spieler), `0x0068CDFA` (Vereine); Feldkarten |
 C-Laufzeit im Spiel: `sprintf` = `[0x0080D5B8]`, `fopen`/`fread`/`fclose` = `[0x0080D694]`/`[0x0080D698]`/`[0x0080D69C]`,
 `strcpy` `0x007E0FFE`, `memcpy` `0x007E11C6`, `memset` `0x007E1010`, Zufall 0…n−1 `0x0078A810(n)`,
