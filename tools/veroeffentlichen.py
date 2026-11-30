@@ -21,7 +21,8 @@ INTERN = ('docs/HANDOFF.md', 'docs/forum-anstoss-juenger.md', 'ansicht/', 'patch
           'patch-1.44/', 'patch-1.45/', 'patch-1.46/', 'patch-1.47/', 'patch-1.47.1/', 'patch-1.48/', 'patch-1.49/',
           'tools/patch141_bauen.py', 'tools/patch141_test.ps1',
           # text editor in progress (other session), not released yet; its catalogue holds texts of the game
-          'tools/a3texte.py', 'tools/texte_katalog.py', 'tools/texteditor_test.js', 'texteditor/')
+          'tools/a3texte.py', 'tools/texte_katalog.py', 'tools/texteditor_test.js', 'texteditor/',
+          'docs/texteditor.md')
 
 
 def git(*args, env=None, data=None):

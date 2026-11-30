@@ -8,7 +8,7 @@ Sources: docs/*.md (except the index itself), tools/a3patch.py, tools/asm_*.py. 
 import glob, os, re, sys
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(BASE, 'docs', 'adressindex.md')
-INTERN = ('HANDOFF.md', 'forum-anstoss-juenger.md')
+INTERN = ('HANDOFF.md', 'forum-anstoss-juenger.md', 'texteditor.md')   # texteditor.md: not released yet
 PUBLIC = sys.argv[2] if len(sys.argv) > 2 and sys.argv[1] == '--oeffentlich' else None
 src = sorted(glob.glob(os.path.join(BASE, 'docs', '*.md'))) + [os.path.join(BASE, 'tools', 'a3patch.py')] + \
       sorted(glob.glob(os.path.join(BASE, 'tools', 'asm_*.py')))
