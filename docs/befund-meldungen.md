@@ -757,6 +757,34 @@ nie hatte, und wäre eine Entscheidung des Nutzers, kein Fehlerpatch.
 
 Unklar bleibt die Mitte, zum Beispiel ob die Ehefrau-Ereignisse wirklich eine Geliebte voraussetzen sollten.
 
+### 6.18 Anschlag auf einen Spieler: Fischvergiftung trägt einen Ermüdungsbruch ein (732) – gefunden 26.11.2026
+Anlass: Abgleich mit dem A2G-Patch (Forum, Thema 7349), der in Anstoss 2 Gold dieselbe Meldung korrigiert. Am Code
+belegt (G):
+- Auslöser: Dialog „Anschlag“ (`0x004C9D61`; Text 4601 „Für diesen Anschlag brauchen Sie mehr Geld!“, Kosten
+  `[+0x3394]` gegen `[+0x335C]+0xEC`). Auswahl 0 setzt Bit 31, Auswahl 1 Bit 29, Auswahl 2 Bit 30 im Feld +0xF8 des
+  Objekts `[+0x335C]`. Ziel: Byte +0x100 = Nummer eines anderen **menschlichen** Managers (`0x006A426B`), Wort +0x104 =
+  Spielernummer (`0x00636459`). Der Anschlag ist also nur im Spiel mit mehreren Managern möglich. (Berichtigt
+  26.11.2026: zuerst stand hier „Land +0x100, Verein +0x104“.)
+- Ausführung `0x006571FF` (Aufrufer `0x005F022D` im Tagesverteiler, lebt): je Tag Zufall 0–99 < 50; Bit 31: mit 4 von
+  5 und nur wenn der Spieler weder verletzt (+0x2C) noch abwesend (+0x6A) ist: Zufall 0–1 → `0x0076719A(Spieler,
+  Fall)`; sonst Fall 2 (Text 735 „nicht verletzt“). Meldung nur, wenn der Spieler noch im Verein des Ziel-Managers ist
+  (`0x006968C4`), an diesen Manager; danach Bit 31 gelöscht (`0x006573C7`). Bit 30: schwarze Kasse (728), Bit 29:
+  Fanartikel (736).
+- `0x0076719A` nimmt die Art aus der Worttabelle `0x008AC6F8` (Fall 0 → **67**, Fall 1 → 20) und die Tage aus
+  `0x008AC340` (Byte +1). Art 67 = Text 4042 „Ermüdungsbruch“, 112 Tage; Art 20 = 1263 „Kapselriß im Knie“, 28 Tage.
+- Fall 0 meldet Text 732 „… hat sich eine Fischvergiftung zugezogen und fällt drei Wochen aus …“, eingetragen wird ein
+  Ermüdungsbruch für 112 Tage (16 Wochen). Die Art „Fischvergiftung“ gibt es: Art 73 (Text 1304), 14 Tage.
+  Fall 1 (734, Rolltreppe, „vier Wochen“) stimmt: 28 Tage.
+- Gleiche Fehlerart wie K21 (1193: Art 37, 112 Tage statt drei Wochen).
+
+### 6.19 Ausgeloster Spieler ohne Prüfung (244, 321, 366, Termin 0x3D) und falscher Schiedsrichtername (1750, 1751) – gefunden 26.11.2026
+Beim Abgleich mit dem A2G-Patch (G, Einzelheiten in `befund-a2g-abgleich.md` Abschnitte 1 und 7):
+- Vier Stellen benutzen einen ausgelosten Spieler, ohne auf 0 zu prüfen: `0x005F3E78` (Malaria 244), `0x00603736`
+  (Wechselgerüchte 321), `0x00604EAA` (kein neuer Vertrag 366), `0x006A7BB9` (Termin 0x3D). Die Auslosung liefert 0,
+  wenn der gezogene Spieler abwesend ist (+0x6A ≠ 0) oder eine Nummer über 17000 hat; dann Lesezugriff nahe Adresse 0.
+- Dialog „Schiedsrichter ablehnen“: Die Schlagzeilen 1750/1751 nennen einen um die Ordnungszahl des Landes
+  verschobenen Schiedsrichter (`0x0053CC79`); gespeichert wird der richtige.
+
 ## 7. Gemeldet, nicht nachgeprüft
 Alles in diesem Abschnitt stammt aus den Hilfsläufen oder aus maschinellen Listen und ist **nicht** von Hand am Code
 bestätigt. Es sind Hinweise, keine Ergebnisse. Frühere maschinelle Hinweise dieser Art waren teils Fehlalarme.

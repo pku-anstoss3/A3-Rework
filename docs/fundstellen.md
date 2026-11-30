@@ -21,6 +21,8 @@ Disassembly: `analyse/anstoss3.disasm.txt` (dumpbin). Gepatchte Stellen: `tools/
 | Zeitung (Schlagzeilen) | `0x01C6AC60`, drei Plätze ab +0x24 je 0x474 B | – | – | Abschnitt 6 |
 | Texttabellen | Oberfläche: Objekt bei `0x01C6BFA4`; Ereignisse: `0x00A2FAE8` (+4 + Nr×4) | – | Dateien, Abschnitt 8 | G |
 | Elf des Tages | `0x00B1300C + Liga × 0x2C` (11 Spielernummern) | – | – | G |
+| Schiedsrichter | `0x019F4ED8 + Nr × 0x34` (Nr 1–240; Nr = Ordnungszahl `Byte[0x00AE5C97+Land]` × 40 + i), lesen `0x0063161E`, schreiben `0x006316F7`; +0x27 = Verein (+0x103), dem er grollt | – | – | `befund-a2g-abgleich.md` 7 |
+| Ansprache vor dem Spiel | Auftrag 0xC5 → `0x00654845`, eingereiht in der Spielroutine `0x006EF296` (`0x006F01EB`); Dialog Vtabelle `0x0081E944`, Bewertung `0x005141C9` (Verein +0x11E2 Wahl, +0x11EE + Nr × 2 Abnutzung); Tabelle `0x00884C90` (54 × 24 B); Anwendung `0x00515C3A` ohne Aufrufer; Partie-Faktor Block +0x1C (Partie +0x78 / +0x26C), Setup `0x006F6FC7`, Stärke `0x006F4744` (Abwehr Block +0x10, Angriff +0x16) | – | – | `befund-a2g-abgleich.md` 5 |
 
 ## 2. Spielersatz im Spielstand (820 B) – bisher bekannte Felder
 Grundlage `feldkarte-spieler.md`; hier die im Spiel veränderlichen Felder (alle G, wenn nicht anders vermerkt).
@@ -28,7 +30,10 @@ Grundlage `feldkarte-spieler.md`; hier die im Spiel veränderlichen Felder (alle
 |---|---|
 | 0x130–0x13B | int16-Werte, u. a. Geldbeträge (Gehalt …, V); 0x13C int16 Jahr (V: Vertragsende) |
 | 0x148 | Geburtsdatum (Tag, Monat, int16 Jahr bei 0x14A) |
-| 0x170 / 0x180 | Tore / Spiele der Laufbahn (int16) |
+| 0x000–0x13F | Stationen, je 20 Byte: von, bis, Ablöse, Tore (+0x0C), Einsätze (+0x0E), Land, Verein, Stärke (+0x13); Anzahl 0x1F2 – `befund-spielerinfo.md` 2 |
+| 0x170 / 0x180 | Liga-Tore / Liga-Einsätze der Laufbahn **je Liga** (8 × int16: 1.–4. Liga, England, Frankreich, Italien, Spanien; berichtigt 30.11.2026, vorher „Tore / Spiele der Laufbahn“) |
+| 0x198 | Verdienst bisher (int32, DM), ändern `0x007062AD`, lesen `0x00706290` |
+| 0x20C–0x248 | Saison- und Laufbahnzähler (Karten, Tore, Einsätze je Wettbewerb); vollständige Zuordnung zum Laufzeitobjekt in `befund-spielerinfo.md` 2 (Umsetzroutine `0x00636638`; Speicher-Offset = Spielstand-Offset + 0x20, Satz ab `0x00C02550`, 852 B) |
 | 0x190 | Flagwort = Laufzeitobjekt +0x20: Bit 10 (0x400) „verhasst“, Bit 16 (0x10000) „Liebling“ |
 | 0x194 | Flagwort: Bit 30 wird beim „4 Wochen testen“ gelöscht (`0x00706BC8`) |
 | 0x19C | eigene Spielernummer (int16); 0x19E/0x1A0/0x1A2 Namensindizes |
@@ -40,7 +45,7 @@ Grundlage `feldkarte-spieler.md`; hier die im Spiel veränderlichen Felder (alle
 | 0x260 | Bits 3–4: Wert 0–3 (`0x007064C9`/`0x007064F6`), Bedeutung offen |
 | 0x262 | Bits 0–1: dauerhafter Fan-Status 1 normal, 2 Liebling, 3 verhasst (`0x00706443` lesen, `0x00706467` setzen) |
 | 0x26F–0x275 | Teilwerte der Motivation, 0–120 gespeichert: Trainer (G), Team, Verein, Presse (V stark), Privat, Ablenk., Angebote (V) |
-| 0x2CB | 46 Bytes, je Spieltag zwei Halbbytes (aus Laufzeit +0x4A / +0x4B) |
+| 0x2CB | 46 Bytes, je Spieltag zwei Halbbytes: oben Tore, unten Vorlagen des Spiels (aus Laufzeit +0x4A / +0x4B, Schreiber `0x006FF2F7`); der Balken „Karten“ der Spielerinfo zeichnet fälschlich das untere Halbbyte – `befund-spielerinfo.md` 4 |
 | 0x2F9 | 46 Bytes, je Spieltag: Bits 6–7 Einsatz (0x40 durchgespielt, 0x80 eingewechselt, 0xC0 ausgewechselt), Bits 2–5 Note × 2 (0 = keine), Bits 0–1 Karte (1–3); **wird zum Saisonwechsel nicht gelöscht** |
 | 0x333 | Byte, geht in die Formberechnung `0x006FF037` ein (V) |
 
@@ -53,10 +58,14 @@ Wird aus dem statischen Satz gebildet; Zeiger stehen im Vereinsobjekt (`[Verein 
 | +3 | Position (1 Torwart … 10 Sturm) |
 | +0x12 | Eigenschafts-Flags (Wort): 0x20, 0x40 senken die Verhasst-Schwelle auf 3,8; 0x400 „Sensibelchen“ (V) |
 | +0x20 | Flagwort (siehe Spielersatz 0x190) |
-| +0x3E | Saisontore (V) |
+| +0x32 / +0x37 / +0x39 | Gelbe Karten der Saison Liga / Pokal / Europapokal (G, `befund-spielerinfo.md` 4) |
+| +0x3E / +0x3F / +0x40 | Saisontore Liga / Pokal / Europapokal (G) |
+| +0x48 | Vorlagen der Saison (G) |
 | +0x49, +0x50 | Zähler für die „Liebling“-Regel (Bedeutung offen) |
-| +0x4A, +0x4B | zwei Werte 0–15 des letzten Spiels (→ Spielersatz 0x2CB) |
-| +0x54 / +0x55 / +0x56 | Einsätze / Ein- und Auswechslungen der Saison (Bytes; V für 0x55/0x56) |
+| +0x4A, +0x4B | Tore und Vorlagen des letzten Spiels (→ Spielersatz 0x2CB; G, berichtigt 30.11.2026) |
+| +0x54 / +0x55 / +0x56 | Liga-Einsätze / Ein- und Auswechslungen der Saison (Bytes; G für alle drei, `0x00744496`) |
+| +0x59 | Pokal-Einsätze der Saison; +0x5A…+0x5E Pokal-Einsätze gesamt je Pokalart (`0x00744A69`) |
+| +0x5F, +0x60 | Europapokal-Einsätze, beide werden gleich gezählt und nie gelöscht (`0x00745049`) |
 | +0x57 | Bits zum letzten Spiel: 0x01 eingesetzt, 0x02 eingewechselt, 0x04 ausgewechselt, 0x08/0x10/0x20 Karte |
 | +0x58 | Minute der Ein-/Auswechslung (`0x00705E67` = gespielte Minuten) |
 | +0xB3 | Flags: 0x10/0x20 Probezeit (gesetzt in `0x007069EB`, gelöscht in `0x00706A45`) |
@@ -301,11 +310,13 @@ Nur die Einstiegspunkte; Rest in den Befunden.
 | `texte\Ereignis.saq` | 2483 Meldungs-/Ereignistexte | int32 Länge (0x42D1C), int32 Anzahl (0x9B3), dann jedes Byte XOR voriges gespeichertes Byte (erstes mit Länge & 0xFF); Lader `0x005EF298`, Zugriff `0x005EF430(Nr)`; **`tools/a3ereignis.py`** |
 | `deb\MeineDialoge.rch` | alle Oberflächentexte und Dialoge | Klartext; Texte als `[Nummer int16][Text\0]`, Tabulator ausgeschrieben als `\t`; Lader `0x004318FA`, Zugriff `0x00730300` → `0x007B7F68` → Suche `0x007B7B91` |
 | `deb\ListeDerTexte.rh`, `ListeDerIDs.rh`, `DialogIDs.rh` | Namen und Nummern aller Texte, Bedienelemente, Dialoge (mit deutschem/englischem Text als Kommentar) | zum Nachschlagen; Texte dort können vom Spiel abweichen |
-| `texte\*.txt`, `*.saq`, `textmodus.bin` | weitere Texte (Interviews, Präsident …) | nicht untersucht |
+| `texte\Interv.saq` | Interviewfragen | int32 Anzahl (568), Datensätze mit int32 Länge, Wirkungen ab +0x24 (je Antwort 2 × Art/Wert int16), Texte ab +0x5C; Lader `0x0065F0B8`, Auswertung `0x0065FF9E`; `befund-a2g-abgleich.md` 4 |
+| übrige `texte\*.txt`, `*.saq`, `textmodus.bin` | weitere Texte (Präsident …) | nicht untersucht |
 | `Data.a3\*.sav` | Stammdaten | Lader `0x0068C257` (Spieler), `0x0068CDFA` (Vereine); Feldkarten |
 C-Laufzeit im Spiel: `sprintf` = `[0x0080D5B8]`, `fopen`/`fread`/`fclose` = `[0x0080D694]`/`[0x0080D698]`/`[0x0080D69C]`,
 `strcpy` `0x007E0FFE`, `memcpy` `0x007E11C6`, `memset` `0x007E1010`, Zufall 0…n−1 `0x0078A810(n)`,
 Gleitkommakonstante 2,0 bei `0x0080DAF0`.
+Zeit: `timeGetTime` = `[0x0080D7A0]`, `Sleep` = `[0x0080D138]`; Mausbewegung `0x00432727` (WM_MOUSEMOVE, Nachrichtentabelle `0x0080DE38`). Auslosungen von Spielern liefern 0 bei Abwesenheit (Spieler +0x6A ≠ 0, Grund +0x66) oder Nr > 17000 – Aufrufer müssen prüfen (`befund-a2g-abgleich.md` 1).
 
 ## 9. Bekannte Fallen
 - Texte, die das Spiel über `0x005EF430` holt, sind Nummern in `Ereignis.saq` – **nicht** die gleich großen Nummern aus

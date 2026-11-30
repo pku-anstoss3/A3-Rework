@@ -152,6 +152,66 @@ Fenster 'Installieren=False Deinstallieren=False'
 'V) ohne ddraw.dll, Installation mit -Ddraw'
 Leeren; Lege @{ 'anstoss3.exe' = 'original\anstoss3.exe'; 'deb\MeineDialoge.rch' = 'original\deb\MeineDialoge.rch' }
 Lauf 0 '-Ddraw'; Pruefe "exe $F rch $RF ddraw $N | Sicherung exe $O rch $RO ddraw $N"
+if (Test-Path -LiteralPath "$ref\anstoss3-mit-ansprache.exe") {
+    # own option "Ansprache vor dem Spiel" (group A, since 1.49): not preselected, kept when installed
+    $FA = Kurz "$ref\anstoss3-mit-ansprache.exe"; $FOA = Kurz "$ref\anstoss3-ohne-spiellogik-mit-ansprache.exe"
+    $V148 = Kurz "$a\build\endpaket-1.48\anstoss3.exe"; $BAL = Kurz "$a\build\balancing-0.4\anstoss3.exe"
+    'X1) Original: Option Ansprache nicht vorausgewählt; Installation mit -MitAnsprachen'
+    Leeren; Lege $orig
+    Fenster 'Ansprache-Option: gesetzt=False'
+    Lauf 0 '-MitAnsprachen'; Pruefe "exe $FA rch $RF ddraw $DO | Sicherung exe $O rch $RO ddraw $N"
+    Fenster 'Ansprache-Option: gesetzt=True'
+    'X2) ohne -MitAnsprachen: nur die Option geht zurück'
+    Lauf 0; Pruefe "exe $F rch $RF ddraw $DO | Sicherung exe $O rch $RO ddraw $N"
+    Fenster 'Ansprache-Option: gesetzt=False'
+    'X3) ohne Spiellogik, mit Option; danach Deinstallation'
+    Lauf 0 '-OhneSpiellogik', '-MitAnsprachen'; Pruefe "exe $FOA rch $RF ddraw $DO | Sicherung exe $O rch $RO ddraw $N"
+    Fenster 'Spiellogik-Option: gesetzt=False'
+    Lauf 0 '-Entfernen'; Pruefe "exe $O rch $RO ddraw $DO | Sicherung exe $O rch $RO ddraw $N"
+    'X4) Stand 1.48: Aktualisierung mit Option'
+    Leeren; Lege $orig; Lege @{ 'anstoss3.exe' = 'build\endpaket-1.48\anstoss3.exe' }
+    Fenster 'Patch 1.48 ist installiert'
+    Lauf 0 '-MitAnsprachen'; Pruefe "exe $FA rch $RF ddraw $DO | Sicherung exe $V148 rch $RO ddraw $N"
+    'X5) Balancing Patch 0.4: Installation mit Option, Deinstallation stellt dessen Datei wieder her'
+    Leeren; Lege $orig; Lege @{ 'anstoss3.exe' = 'build\balancing-0.4\anstoss3.exe' }
+    Lauf 0 '-MitAnsprachen'
+    Fenster 'Ansprache-Option: gesetzt=True'
+    Lauf 0 '-Entfernen'; Pruefe "exe $BAL rch $RO ddraw $DO | Sicherung exe $BAL rch $RO ddraw $N"
+}
+
+if (Test-Path -LiteralPath "$ref\anstoss3-mit-allem.exe") {
+    # own options "Spielerinfo-Optimierungen" (S) and "Auf- und Abwertungen" (W), since 1.50: not preselected; the
+    # shared sites are installed with either of them; S also widens a field in MeineDialoge.rch
+    $FS = Kurz "$ref\anstoss3-mit-spielerinfo.exe"; $FW = Kurz "$ref\anstoss3-mit-aufabwertung.exe"
+    $FALL = Kurz "$ref\anstoss3-mit-allem.exe"; $RFS = Kurz "$ref\MeineDialoge-spielerinfo.rch"
+    $V149 = Kurz "$a\build\endpaket-1.49\anstoss3.exe"; $BAL = Kurz "$a\build\balancing-0.4\anstoss3.exe"
+    'Y1) Original: beide Optionen nicht vorausgewählt; Installation mit -MitSpielerinfo (exe und breiteres Feld)'
+    Leeren; Lege $orig
+    Fenster 'Spielerinfo-Option: gesetzt=False wählbar=True | Aufabwertung-Option: gesetzt=False wählbar=True'
+    Lauf 0 '-MitSpielerinfo'; Pruefe "exe $FS rch $RFS ddraw $DO | Sicherung exe $O rch $RO ddraw $N"
+    Fenster 'Spielerinfo-Option: gesetzt=True wählbar=True | Aufabwertung-Option: gesetzt=False'
+    'Y2) Wechsel auf -MitAufAbwertung: Spielerinfo und Feld gehen zurück, die gemeinsamen Stellen bleiben'
+    Lauf 0 '-MitAufAbwertung'; Pruefe "exe $FW rch $RF ddraw $DO | Sicherung exe $O rch $RO ddraw $N"
+    Fenster 'Spielerinfo-Option: gesetzt=False wählbar=True | Aufabwertung-Option: gesetzt=True'
+    'Y3) alle Optionen; danach ohne Optionen; danach Deinstallation'
+    Lauf 0 '-MitSpielerinfo', '-MitAufAbwertung', '-MitAnsprachen'; Pruefe "exe $FALL rch $RFS ddraw $DO | Sicherung exe $O rch $RO ddraw $N"
+    Lauf 0; Pruefe "exe $F rch $RF ddraw $DO | Sicherung exe $O rch $RO ddraw $N"
+    Lauf 0 '-Entfernen'; Pruefe "exe $O rch $RO ddraw $DO | Sicherung exe $O rch $RO ddraw $N"
+    'Y4) Stand 1.49: Aktualisierung mit allen Optionen'
+    Leeren; Lege $orig; Lege @{ 'anstoss3.exe' = 'build\endpaket-1.49\anstoss3.exe'; 'deb\MeineDialoge.rch' = 'build\endpaket-1.49\MeineDialoge.rch' }
+    Fenster 'Patch 1.49 ist installiert'
+    Lauf 0 '-MitSpielerinfo', '-MitAufAbwertung', '-MitAnsprachen'; Pruefe "exe $FALL rch $RFS ddraw $DO | Sicherung exe $V149 rch $RF ddraw $N"
+    'Y5) Balancing Patch 0.4 mit allen Optionen, Deinstallation stellt dessen Datei wieder her'
+    Leeren; Lege $orig; Lege @{ 'anstoss3.exe' = 'build\balancing-0.4\anstoss3.exe' }
+    Lauf 0 '-MitSpielerinfo', '-MitAufAbwertung', '-MitAnsprachen'
+    Fenster 'Aufabwertung-Option: gesetzt=True'
+    Lauf 0 '-Entfernen'; Pruefe "exe $BAL rch $RO ddraw $DO | Sicherung exe $BAL rch $RO ddraw $N"
+    'Y6) fremde Textdatei mit -MitSpielerinfo: exe wird installiert, Textdatei bleibt'
+    Leeren; Lege @{ 'anstoss3.exe' = 'original\anstoss3.exe'; 'deb\MeineDialoge.rch' = 'original\deb\ListeDerTexte.rh' }
+    $fremd = Kurz "$t\deb\MeineDialoge.rch"
+    Lauf 0 '-MitSpielerinfo'; Pruefe "exe $FS rch $fremd ddraw $N | Sicherung exe $O rch $N ddraw $N"
+}
+
 'W) Ordner ohne Spiel'
 $script:faelle++
 & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $ps1 -Still -Ordner (Join-Path $a 'docs') | ForEach-Object { "      $_" }

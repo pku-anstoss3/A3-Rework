@@ -1,19 +1,21 @@
 # A3-Rework – inoffizieller Fehler-Patch für ANSTOSS 3
 
 Dieser Patch behebt Programmfehler in ANSTOSS 3 (Ascaron, 2000), Version 1.40 in der Ausgabe von GOG.
-Er korrigiert ausschließlich Fehler: Stellen, an denen das Programm nachweislich nicht das tut, was es selbst
-vorsieht. Spielwerte, Wahrscheinlichkeiten und das Balancing bleiben unverändert, neue Funktionen kommen nicht hinzu.
+Er korrigiert Fehler: Stellen, an denen das Programm nachweislich nicht das tut, was es selbst vorsieht. Spielwerte,
+Wahrscheinlichkeiten und das Balancing bleiben dabei unverändert. Was darüber hinausgeht, ist als eigenes Modul
+abgetrennt und nicht vorausgewählt (siehe „Module“).
 
 Das Projekt ist ein Fanprojekt und steht in keiner Verbindung zu den Rechteinhabern des Spiels. Es enthält keine
 Dateien des Spiels und setzt eine gekaufte Fassung voraus.
 
 ## Stand
 
-Aktuelle Version: **1.47.1** (73 Korrekturen an 98 Stellen der `anstoss3.exe`, dazu eine Spaltenüberschrift,
-20 Meldungstexte und eine optionale Anpassung der `ddraw.dll`).
+Aktuelle Version: **1.50** (85 Korrekturen an 120 Stellen der `anstoss3.exe`, dazu zwei Anpassungen der Dialogdatei,
+20 Meldungstexte und eine optionale Anpassung der `ddraw.dll`). Das Installationsprogramm ist seit dieser Version
+ein Launcher: Es zeigt die wählbaren Module, installiert die Auswahl und startet auf Wunsch das Spiel.
 
 Geprüft wurde der Patch an mehreren Spielständen einer langen Karriere, einzelne Korrekturen gezielt im Spiel, andere
-nur am Programmcode. Tests über viele Saisons stehen aus. **Die Verwendung erfolgt auf eigene Verantwortung; bitte
+nur am Programmcode. Version 1.50 wurde über eine Saison gespielt; Tests über viele Saisons stehen aus. **Die Verwendung erfolgt auf eigene Verantwortung; bitte
 sichern Sie vorher Ihre Spielstände.** Welche Korrektur wie geprüft ist, steht in den Befunden unter `docs/`.
 
 ## Was korrigiert wird
@@ -31,26 +33,35 @@ sichern Sie vorher Ihre Spielstände.** Welche Korrektur wie geprüft ist, steht
   Verein“, Notenschnitt in den Spielerdetails, Liga-Statistik „Tagesform“.
 - **Meldungen und Ereignisse:** über 40 Einträge, darunter fehlende oder vertauschte Namen, Wirkungen, die der Text
   nennt, die aber nicht oder falsch eintraten, und Ereignisse, die wegen eines Fehlers nie ausgelost wurden.
+- **Spielerinfo:** Der Verlauf „Karten“ der Seite „Saison“ zeigte für Spiele ohne Karte die Vorlagen.
 - **Optional:** Eingabeverzögerung nach Mausklicks mit aktuellen Grafikkarten (angepasste `ddraw.dll` der GOG-Ausgabe).
 
 Die vollständige Liste mit Fehler, Korrektur und Auswirkung je Eintrag steht in
-[`patch-1.47.1/CHANGELOG.txt`](patch-1.47.1/CHANGELOG.txt).
+[`patch-1.50/CHANGELOG.txt`](patch-1.50/CHANGELOG.txt).
 
 ## Installation
 
-1. Laden Sie das Archiv `Anstoss3-Patch-1.47.1.zip` unter „Releases“ herunter und entpacken Sie es vollständig.
-2. Beenden Sie das Spiel und starten Sie `Anstoss3-Patch-1.47.1.cmd` per Doppelklick.
-3. Wählen Sie den Ordner des Spiels und „Installieren“.
+1. Laden Sie das Archiv `Anstoss3-Patch-1.50.zip` unter „Releases“ herunter und entpacken Sie es vollständig.
+2. Beenden Sie das Spiel und starten Sie `Anstoss3-Patch-1.50.cmd` per Doppelklick.
+3. Wählen Sie den Ordner des Spiels, die Module und „Auswahl installieren“. „Spiel starten“ startet ANSTOSS 3.
 
 Das Installationsprogramm ist ein PowerShell-Skript im Klartext. Es prüft jede Stelle vor der Änderung, legt
 Sicherungen an und verändert nichts, wenn es eine abweichende Fassung der Programmdatei vorfindet. Über
 „Deinstallieren“ wird der ursprüngliche Stand wiederhergestellt. Einzelheiten stehen in
-[`patch-1.47.1/LIESMICH.txt`](patch-1.47.1/LIESMICH.txt).
+[`patch-1.50/LIESMICH.txt`](patch-1.50/LIESMICH.txt).
 
-Die Korrekturen sind in zwei Gruppen geteilt:
+### Module
 
-- **Optische Änderungen** (Statistiken, Anzeigen, Texte): werden immer installiert und ändern den Spielverlauf nicht.
-- **Berechnungskorrekturen und -änderungen:** greifen in den Spielverlauf ein und können abgewählt werden.
+| Modul | Inhalt | Vorausgewählt |
+|---|---|---|
+| Fehlerkorrekturen | Statistiken, Anzeigen und Texte; ändern den Spielverlauf nicht | immer |
+| Berechnungskorrekturen | Fehler in Berechnungen und Ereignissen; greifen in den Spielverlauf ein | ja |
+| Ansprache vor dem Spiel | Wendet die im Spiel hinterlegte Wirkung passender Ansprachen an | nein |
+| Spielerinfo-Optimierungen | Einsätze und Tore aus allen Wettbewerben in der Spielerinfo (Erweiterung der Anzeige) | nein |
+| Auf- und Abwertungen | Korrektur eines Zählers der Europapokal-Einsätze; dazu eine Anpassung der Spielregel: Die Abwertung „keine Spielpraxis“ zählt auch Pokal- und Europapokalspiele | nein |
+| Angepasste ddraw.dll | Eingabeverzögerung nach Mausklicks, nur GOG-Ausgabe | nein |
+
+Die Schaltfläche „Änderungen“ eines Moduls zeigt seine Einträge mit Fehler, Korrektur und Auswirkung.
 
 ### Zusammen mit anderen Modifikationen
 
@@ -70,7 +81,7 @@ Modifikationen wurde nicht geprüft.
 
 | Ordner | Inhalt |
 |---|---|
-| `patch-1.47.1/` | Installationsprogramm (`.cmd`, `.ps1`), `LIESMICH.txt`, `CHANGELOG.txt` |
+| `patch-1.50/` | Installationsprogramm (`.cmd`, `.ps1`), `LIESMICH.txt`, `CHANGELOG.txt` |
 | `tools/` | Patch-Tabelle (`a3patch.py`: jede Stelle mit alten und neuen Bytes und Begründung), Erzeuger und Test des Installers (`patch_bauen.py`, `patch_test.ps1`), Handassembler der größeren Umbauten (`asm_*.py`), Werkzeuge zum Lesen von Spielständen und Texten |
 | `docs/` | Befunde zu den einzelnen Fehlern (`befund-*.md`, `fehler-*.md`), Korrekturliste der Meldungen, Feldkarten der Datensätze, Fundstellen und Adressindex |
 
@@ -85,13 +96,13 @@ Ordner ist nicht Teil des Repositorys.
 
 ```
 python tools/patch_bauen.py
-pwsh -File tools\patch_test.ps1 -Version 1.47.1
+pwsh -File tools\patch_test.ps1 -Version 1.50
 ```
 
 ## Fehler melden
 
 Fehlerberichte sind willkommen, am besten mit einem Spielstand unmittelbar vor und nach dem Fehler und einer
-Beschreibung der Schritte. Aufgenommen werden nur Fehler des Programms, keine Wünsche zum Balancing.
+Beschreibung der Schritte. Aufgenommen werden Fehler des Programms, keine Wünsche zum Balancing.
 
 ## Entstehung
 

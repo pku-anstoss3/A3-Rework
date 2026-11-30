@@ -1,25 +1,42 @@
-﻿# ANSTOSS 3 - Inoffizieller Patch 1.47.1
+﻿# ANSTOSS 3 - Inoffizieller Patch 1.50
 # Erzeugt von tools/patch_bauen.py - nicht von Hand ändern.
 # Enthält keine Spieldateien: Es werden nur einzelne Stellen der vorhandenen Dateien geändert (mit Prüfung des alten Inhalts).
-#   Fenster:       Anstoss3-Patch-1.47.1.cmd starten
-#   ohne Fenster:  -Still -Ordner "<Installationsordner>" [-OhneSpiellogik] [-Ddraw] [-Entfernen]
+#   Fenster:       Anstoss3-Patch-1.50.cmd starten
+#   ohne Fenster:  -Still -Ordner "<Installationsordner>" [-OhneSpiellogik] [-MitAnsprachen] [-MitSpielerinfo]
+#                  [-MitAufAbwertung] [-Ddraw] [-Entfernen]
 #   Prüfhilfe:     -Probe "<bild.png>" baut das Fenster unsichtbar, meldet den erkannten Zustand und ändert nichts;
-#                  mit -ProbeEintrag <Nr> wird stattdessen der Details-Dialog dieses Eintrags (ab 0) als Bild gespeichert
-param([string]$Ordner = '', [switch]$Still, [switch]$Ddraw, [switch]$OhneSpiellogik, [switch]$Entfernen, [string]$Probe = '', [int]$ProbeEintrag = -1)
+#                  mit -ProbeEintrag <Nr> wird stattdessen die Liste der Änderungen dieses Moduls (ab 0) als Bild gespeichert
+param([string]$Ordner = '', [switch]$Still, [switch]$Ddraw, [switch]$OhneSpiellogik, [switch]$MitAnsprachen, [switch]$MitSpielerinfo, [switch]$MitAufAbwertung, [switch]$Entfernen, [string]$Probe = '', [int]$ProbeEintrag = -1)
 $ErrorActionPreference = 'Stop'
-$Version = '1.47.1'
+$Version = '1.50'
 $GogId = '1886141726'
 
-# Gruppe einer Stelle: B = optische Änderungen (immer), L = Berechnungskorrekturen und -änderungen (abwählbar).
+# Gruppe einer Stelle: B = optische Änderungen (immer), L = Berechnungskorrekturen und -änderungen (abwählbar),
+# eigene Optionen (nicht vorausgewählt): A = »Ansprache vor dem Spiel«, S = »Spielerinfo-Optimierungen«,
+# W = »Auf- und Abwertungen«; E = gemeinsame Stellen von S und W (installiert, sobald eine der beiden gewählt ist).
 # Alt: zulässige bisherige Inhalte einer Stelle; der erste ist der Originalzustand (Version 1.40), AltName nennt die Fassungen.
 # Summen: Prüfsumme der Datei je Sollzustand der Gruppen (in der Reihenfolge von Gruppen).
 $Exe = @{
     Datei = 'anstoss3.exe'; Sicherungen = @('anstoss3.exe.vor-patch', 'anstoss3.exe.vor-1.41')
-    Gruppen = @('B', 'L')
+    Gruppen = @('B', 'L', 'A', 'S', 'W', 'E')
     Summen = @{
-        'original/original' = '89B88EF522574098014E9F1E68448593E2A992A8EBD0318760E552C3B15F6B2A'
-        'neu/original' = '6156CC8A7AE0428508EDE3F58106ECFCC89C124C36C96B5D4E3CB2098575A187'
-        'neu/neu' = 'BFAC9FB837A0A9A0FE9C0386C763875EEBC1F257A40EB7332C671F96BF2593F5'
+        'original/original/original/original/original/original' = '89B88EF522574098014E9F1E68448593E2A992A8EBD0318760E552C3B15F6B2A'
+        'neu/original/original/original/original/original' = '0223DDBE1403B8B363213FC0BAA001D0909E0DDBBD344A82B030910D3EDF5BE7'
+        'neu/original/original/original/neu/neu' = '46D67C3015AF02A9C2A7B42D106E9141B161BF42EE5B8E1EECD59AC57D1CE1FB'
+        'neu/original/original/neu/original/neu' = 'BD230BF0968BA9DB13D65AB35B9019D18F9591521D2FB0447E827BDDE61F3A7E'
+        'neu/original/original/neu/neu/neu' = '311948D3A2B5AEC48B4C7797FA449CEF5550C98BE78CA15410BC62E7063A96E4'
+        'neu/original/neu/original/original/original' = 'DC6A5BF1513CC9FF58C6BFAC0BB613422116B9654CBBAD377C56285A94AE0917'
+        'neu/original/neu/original/neu/neu' = '735B2B7DA2CD98759CB94E09563804BEA4376EAEAFB388E7845F8B0DDC9C3E99'
+        'neu/original/neu/neu/original/neu' = 'E7A94C3DE6132F276C6818E5DF7BC06241B3E304F4B25731583BDA913D12585F'
+        'neu/original/neu/neu/neu/neu' = '5A43C87FECCEDEC162FCE8F76BCE0C3284BBEF9DEC7DDB4D73917BCF88B842E9'
+        'neu/neu/original/original/original/original' = '3BD999D455E01FF221288427C2F9563EA2241A1F7497C2243312D2E03B16BA86'
+        'neu/neu/original/original/neu/neu' = 'ACC9857EF1DB36E1E36F7E00878FCACD0E48D7448A5AED19F7419B20914F8F0F'
+        'neu/neu/original/neu/original/neu' = 'AF638606F79854D107ACF667653841D07409DF700B47CCA7454E29A26BDD0AD9'
+        'neu/neu/original/neu/neu/neu' = '65E3634E43C763F18B2E60A1461F4C5F381716690AC4C7C68D5485ECE4F7E4BC'
+        'neu/neu/neu/original/original/original' = '9BD0C5A09BA55E0FA93A1DC496715C28561C63DD686196579DAFA0201A5A0AED'
+        'neu/neu/neu/original/neu/neu' = 'DD1A74B0ABF7C9110DF6F6EA148CF79B88B52A200FA9881B777BEEEA1D634381'
+        'neu/neu/neu/neu/original/neu' = 'E9FA06F996C59EE6A554F6C3463B679B11FF305C3FDA4F55F11D05C43920AEC6'
+        'neu/neu/neu/neu/neu/neu' = '7E13DABFC7F6A614E3538C88289B246D642A3882C235B065EF52E8F2B0EFB8A2'
     }
     # Bekannte Ausgangsfassungen: Prüfsumme der Datei, wenn alle Stellen im Originalzustand sind. Name leer = Version 1.40.
     Basen = @(
@@ -56,7 +73,7 @@ $Exe = @{
         @{ Name = 'jugend-abwerben-vertrag'; Gruppe = 'L'; Offset = 0xD779A; Alt = @('8B9578F3FFFF52E82E04230083C404'); Neu = 'C681940000000AE8F6CA2200909090' }
         @{ Name = 'spielweise-ereignisfenster'; Gruppe = 'L'; Offset = 0x12FBB; Alt = @('68FFFF00008B8DD0FDFFFF668B5102528B85D0FDFFFF660FB60851E841AD220083C40C8985CCFDFFFF8B95D0FDFFFF83C25C528B85CCFDFFFF508B8DD0FDFFFF51E8CC1A000083C40C8B95CCFDFFFF528B85D0FDFFFF83C05C50E8063C2E0083C4088B8DCCFDFFFF518B95D0FDFFFF52E8397E2E0083C4088B85CCFDFFFF50E857AF220083C404'); Neu = '56578BB5D0FDFFFF68FFFF0000668B4E0251660FB64E0051E844AD220083C40C8BF88D465C505756E8E51A000083C40C8D465C5750E82B3C2E0083C4085756E86A7E2E0083C4080FBF8674040000C1F80883E00F486BC0388A968C0000008890D8D6BD0157E871AF220083C4045F5EEB1690909090909090909090909090909090909090909090' }
         @{ Name = 'spielweise-ereignisfenster'; Gruppe = 'L'; Offset = 0x1305A; Alt = @('68FFFF00008B85D0FDFFFF668B4806518B95D0FDFFFF660FB6420450E8A1AC220083C40C8985C8FDFFFF8B8DD0FDFFFF81C150020000518B95C8FDFFFF528B85D0FDFFFF50E8291A000083C40C8B8DC8FDFFFF518B95D0FDFFFF81C25002000052E8603B2E0083C4088B85C8FDFFFF508B8DD0FDFFFF51E8937D2E0083C4088B95C8FDFFFF52E8B1AE220083C404'); Neu = '56578BB5D0FDFFFF68FFFF0000668B4E0651660FB64E0451E8A5AC220083C40C8BF88D8650020000505756E8431A000083C40C8D86500200005750E8863B2E0083C4085756E8C57D2E0083C4080FBF8674040000C1F80C83E00F486BC0388A96800200008890D8D6BD0157E8CCAE220083C4045F5EEB179090909090909090909090909090909090909090909090' }
-        @{ Name = 'versionsanzeige'; Gruppe = 'B'; Offset = 0x482378; Alt = @('25732056657273696F6E20312E34302F257300', '25732056657273696F6E20312E34312F257300', '25732056657273696F6E20312E34322F257300', '25732056657273696F6E20312E34332F257300', '25732056657273696F6E20312E34342F257300', '25732056657273696F6E20312E34352F257300', '25732056657273696F6E20312E34362F257300', '25732056657273696F6E20312E34382F257300'); AltName = @('1.40', '1.41', '1.42', '1.43', '1.44', '1.45', '1.46', '1.48 (Testfassung)'); Neu = '25732056657273696F6E20312E34372F257300' }
+        @{ Name = 'versionsanzeige'; Gruppe = 'B'; Offset = 0x482378; Alt = @('25732056657273696F6E20312E34302F257300', '25732056657273696F6E20312E34312F257300', '25732056657273696F6E20312E34322F257300', '25732056657273696F6E20312E34332F257300', '25732056657273696F6E20312E34342F257300', '25732056657273696F6E20312E34352F257300', '25732056657273696F6E20312E34362F257300', '25732056657273696F6E20312E34372F257300', '25732056657273696F6E20312E34382F257300', '25732056657273696F6E20312E34392F257300'); AltName = @('1.40', '1.41', '1.42', '1.43', '1.44', '1.45', '1.46', '1.47', '1.48', '1.49'); Neu = '25732056657273696F6E20312E35302F257300' }
         @{ Name = 'hochzeit-platzt'; Gruppe = 'L'; Offset = 0x1FA687; Alt = @('1D0FBF45B68B4D088B9481500B0000528B450850E8F4FCFFFF83C408EB036633C0'); Neu = '1E52E882011900590FBF4445B88B4D08FFB481500B000051E8F0FCFFFFEB0233C0' }
         @{ Name = 'frauen-namen-1363'; Gruppe = 'B'; Offset = 0x1FF03A; Alt = @('6A006A008D85E8FEFFFF508D4D84518B4DF0E8FCFA0F00508B55F85268530500006A608B450850E80021000083C42066B80100E9400D0000'); Neu = '6A008B4DF0E8FB261000508B4DF8E8F2261000508D4D84518B4DF0E8F3FA0F0050FF75F868530500006A60FF7508E8F920000083C4209090' }
         @{ Name = 'zeitung-1880'; Gruppe = 'B'; Offset = 0x1F4799; Alt = @('6801000040'); Neu = '6801000000' }
@@ -125,17 +142,41 @@ $Exe = @{
         @{ Name = 'bauverzoegerung-888-889'; Gruppe = 'L'; Offset = 0x202373; Alt = @('6A0A'); Neu = '6A0C' }
         @{ Name = 'handbuch-1173'; Gruppe = 'L'; Offset = 0x1FDA79; Alt = @('6A03'); Neu = '6A04' }
         @{ Name = 'vermittler-1481'; Gruppe = 'L'; Offset = 0x368940; Alt = @('8B4DE8E8D366F9FF0FBFD083FA197D120FBF45C40C04668945C466C745E6C805EB458B4DE8E8B166F9FF0FBFC883F9147D218B55E833C08A425483F80A7E148B4DE80FBE510883FA017D0866C745E6C905EB146A64E8761E020083C40485C0750666C745E6CA05'); Neu = '8B4DE8E8D366F9FF6683F8147D178B55E8807A540A760E807A08017D0866C745E6C905EB426683F8197D0D66834DC40466C745E6C805EB2F6A64E8911E020083C40485C0752166C745E6CA05909090909090909090909090909090909090909090909090909090' }
+        @{ Name = 'fischvergiftung-732'; Gruppe = 'L'; Offset = 0x4AC6F8; Alt = @('4300'); Neu = '4900' }
+        @{ Name = 'fischvergiftung-732'; Gruppe = 'L'; Offset = 0x36719A; Alt = @('558BEC0FBF450C8B4D088A1445F8C68A0088512E0FBF450C0FBF0C45F8C68A006BC90A660FB69141C38A008B45086689502C8B4D08668B15D4CBB5006689512A5DC3'); Neu = '558BEC0FBF450C8B4D08668B1445F8C68A0088512E0FBFD26BD20A0FB69241C38A0085C07505BA150000006689512C668B15D4CBB5006689512A5DC3909090909090' }
+        @{ Name = 'spieler-pruefen-244'; Gruppe = 'L'; Offset = 0x1F3E80; Alt = @('8985F8FBFFFF6A028B8DF8FBFFFF51'); Neu = '8985F8FBFFFF85C074E06A02509090' }
+        @{ Name = 'spieler-pruefen-321'; Gruppe = 'L'; Offset = 0x20373E; Alt = @('8985F0FDFFFF8B8DF0FDFFFF'); Neu = '8985F0FDFFFF85C0740F8BC8' }
+        @{ Name = 'spieler-pruefen-366'; Gruppe = 'L'; Offset = 0x204EB2; Alt = @('8985F0FDFFFF8B8DF0FDFFFF'); Neu = '8985F0FDFFFF85C074238BC8' }
+        @{ Name = 'spieler-pruefen-termin'; Gruppe = 'L'; Offset = 0x2A7BC1; Alt = @('8945EC8B4DEC0FBF11'); Neu = '85C074140FBF109090' }
+        @{ Name = 'schiri-name-1750'; Gruppe = 'B'; Offset = 0x13CC79; Alt = @('03D0'); Neu = '8BD0' }
+        @{ Name = 'ansprache-wirkung'; Gruppe = 'A'; Offset = 0x115B1B; Alt = @('8B4510C680F8000000018B4D108B55088A82E21100008881F90000008B4D1066C7411C6400'); Neu = '8B4D108B5508E832020000EB18909090909090909090909090909090909090909090909090' }
+        @{ Name = 'ansprache-wirkung'; Gruppe = 'A'; Offset = 0x115D16; Alt = @('74'); Neu = 'EB' }
+        @{ Name = 'ansprache-wirkung'; Gruppe = 'A'; Offset = 0x115D28; Alt = @('558BEC83EC088B45080FBF88E211000085C90F84A10000008B5508660FB6828A00000050E81AE5180083C4048945FC8B4D080FBF91E21100006BD21881C2904C88008955F88B45F88B481081E10080000085C974580FBF551085D27429'); Neu = '5883C404508B45086A015083C05C50E8FEFEFFFF83C40C8B45086A0050055002000050E8EAFEFFFF83C40C837DEC00C30FBF82E2110000C681F8000000018881F900000066C7411C64006BC0180FB6809E4C880083F8637403884131C3' }
+        @{ Name = 'ansprache-wirkung'; Gruppe = 'A'; Offset = 0x2F51A1; Alt = @('83C404837DEC00'); Neu = 'E8820BE2FF9090' }
+        @{ Name = 'kartenbalken'; Gruppe = 'B'; Offset = 0x161EEA; Alt = @('8B8DDFFDFFFF81E1FF0000'); Neu = '66C785DCFDFFFF0000EB5A' }
+        @{ Name = 'ep-saisonzaehler'; Gruppe = 'E'; Offset = 0x3763EE; Alt = @('C6426200'); Neu = 'C6425F00' }
+        @{ Name = 'ep-saisonzaehler'; Gruppe = 'E'; Offset = 0x306828; Alt = @('8B45FCC64045008B4DFCC64144008B55FCC64243008B45FCC64042008B4DFCC64149008B55FCC64248008B45FCC64046008B4DFCC64156008B55FCC64255008B45FCC64054008B4DFCC6415900'); Neu = '8B45FCC6404500C6404400C6404300C6404200C6404900C6404800C6404600C6405600C6405500C6405400C6405900C6405F00EB18909090909090909090909090909090909090909090909090' }
+        @{ Name = 'ep-saisonzaehler'; Gruppe = 'E'; Offset = 0x30DA5E; Alt = @('8B4508C64032008B4D08C64134008B5508C64233008B4508C64035008B4D08C64136008B5508C64237008B4508C64038008B4D08C6413F008B5508C64254008B4508C6405900'); Neu = '8B4508C6403200C6403400C6403300C6403500C6403600C6403700C6403800C6403F00C6405400C6405900C6405F00EB15909090909090909090909090909090909090909090' }
+        @{ Name = 'spielpraxis-einsaetze'; Gruppe = 'W'; Offset = 0x1044B; Alt = @('8B45F833C98A480283F90B0F8DAD0000000FBF55E283E20185D20F859C0000008B45F833C98A48548B55F833C08A425903C885C975338B4DF833D28A510383FA01750E6A02E87BA3370083C40485C074160FBF45CA0C20668945CA668B4DF66683E90166894DF6EB538B55F833C08A42548B4DF833D28A51553BC2753F8B45F833C98A485483F9057D328B55F833C08A420383F801750E6A05E827A3370083C40485C075170FBF4DCA83C92066894DCA668B55F66683EA01668955F6EB4A8B45F833C98A48540FBF45D099BE03000000F7FE3BC87D328B55F833C08A420383F801750E6A05E8DBA2370083C40485C075170FBF4DCA83C92066894DCA668B55F66683EA01668955F6'); Neu = '8B45F80FB648540FB6505903CA0FB6505F03CA8078020B732FF645E201755285C9751680780301753F6A02E895A3370083C40485C0743AEB2F0FB650553BCA753083F9057D2BEB0C8D4C49030FBF55D03BCA7F1D80780301750E6A05E864A3370083C40485C0750966834DCA2066FF4DF6E9920000009090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090' }
+        @{ Name = 'stationen-alle-spiele'; Gruppe = 'S'; Offset = 0x344B2D; Alt = @('8B55FC8A425904018B4DFC8841590FBF55F68B45FC8A4C105A80C1010FBF55F68B45FC884C105A'); Neu = '8B4DFCFE41590FBF55F6FE44115A6A016AFFE8DC00FCFFEB0E9090909090909090909090909090' }
+        @{ Name = 'stationen-alle-spiele'; Gruppe = 'S'; Offset = 0x345066; Alt = @('8B55088A425F04018B4D0888415F8B55088A426004018B4D08884160'); Neu = '8B4D08FE415FFE41606A016AFFE8A8FBFBFFEB089090909090909090' }
+        @{ Name = 'stationen-alle-spiele'; Gruppe = 'S'; Offset = 0x304D10; Alt = @('558BEC51894DFC8B45FC8A483F80C1018B55FC884A3F8B45FC8A88C100000080C1018B55FC888AC10000008B45FC8A88C400000080C1018B55FC888AC40000008B45FC0FBF0869C9540300008A918F27C00080C2018B45FC0FBF0869C95403000088918F27C0008BE55DC3'); Neu = 'FE413FFE81C1000000FE81C40000000FBF0169C054030000FE808F27C0006A016AFFE8F3FDFFFFC390909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090' }
+        @{ Name = 'stationen-alle-spiele'; Gruppe = 'S'; Offset = 0x304E51; Alt = @('558BEC51894DFC8B45FC8A484080C1018B55FC884A408B45FC8A88C500000080C1018B55FC888AC50000008B45FC0FBF0869C9540300008A919027C00080C2018B45FC0FBF0869C95403000088919027C0008BE55DC3'); Neu = 'FE4140FE81C50000000FBF0169C054030000FE809027C0006A016AFFE8B8FCFFFFC390909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090' }
+        @{ Name = 'einsaetze-anzeige'; Gruppe = 'S'; Offset = 0x1610FE; Alt = @('8B85E4FDFFFF33C98A48545168FE1200008B8DB0FBFFFFE8FE3D2500'); Neu = 'E9F20D00009090909090909090909090909090909090909090909090' }
+        @{ Name = 'einsaetze-anzeige'; Gruppe = 'S'; Offset = 0x161EF5; Alt = @('0083E10F66898DDCFDFFFF0FBF95DCFDFFFF83FA057E0966C785DCFDFFFF05000FBF85DCFDFFFF6BC0120FBF0D6E8C880099F7F9668985E2FDFFFF0FBF95DCFDFFFF85D274140FBF85E2FDFFFF85C0750966C785E2FD'); Neu = '8B85E4FDFFFF0FB64854510FB6505903CA0FB6505F03CA51683E1F56008D95ECFDFFFF52FF15B8D5800083C4108D85ECFDFFFF5068FE1200008B8DB0FBFFFFE87A2E2500E9DCF1FFFF256420284C6967612025642900' }
     )
 }
 $Rch = @{
     Datei = 'deb\MeineDialoge.rch'; Sicherungen = @('deb\MeineDialoge.rch.vor-patch')
-    Gruppen = @('B')
+    Gruppen = @('B', 'S')
     Summen = @{
-        'original' = 'AA68E14E697CE944CBF3AF4F8AE1769965597B3BB6087A9BE01B32006E927536'
-        'neu' = '72285A6A7A0B745FFE3794D3B19689AD7FC63497A5361A063395D1CA1B278AB1'
+        'original/original' = 'AA68E14E697CE944CBF3AF4F8AE1769965597B3BB6087A9BE01B32006E927536'
+        'neu/original' = '72285A6A7A0B745FFE3794D3B19689AD7FC63497A5361A063395D1CA1B278AB1'
+        'neu/neu' = '9E7160F0CE670A2303677EF9B8856F5D0E66AE9A260B0A1C5ACBEE73C386F7A4'
     }
     Stellen = @(
         @{ Name = 'tagesform-ueberschrift'; Gruppe = 'B'; Offset = 0x2FC24; Alt = @('8A12506C2E5C7456657265696E5C74466F726D00'); Neu = '8A12506C2E5C7456657265696E5C744E6F746500' }
+        @{ Name = 'einsaetze-feld'; Gruppe = 'S'; Offset = 0x77F19; Alt = @('D4000000BA000000210000000D0000000200000000003130300000000000000000FE124944435F5350494E464F5F534149534F4E5F45494E534145545A4500'); Neu = 'A6000000BA0000004F0000000D0000000200000000003130300000000000000000FE124944435F5350494E464F5F534149534F4E5F45494E534145545A4500' }
     )
 }
 $Dd = @{
@@ -185,332 +226,485 @@ $Saq = @{
         @{ Nr = 1355; Alt = '49687220537069656C6572202573206D6163687420696E2064656E206EE463687374656E20546167656E2065696E656E20576572626573706F742066FC72206665696E65204E6164656C737472656966656E616E7AFC676520756E64206973742064616865722065696E2077656E696720616267656C656E6B742E'; Neu = '49687220537069656C6572202531206D6163687420696E2064656E206EE463687374656E20546167656E2065696E656E20576572626573706F742066FC72206665696E65204E6164656C737472656966656E616E7AFC676520756E64206973742064616865722065696E2077656E696720616267656C656E6B742E' }
     )
 }
-# Behobene Fehler für die Liste und den Details-Dialog, in der Reihenfolge der Fehlerarten.
+# Module des Fensters: Key = Gruppe der Stellen (D = ddraw.dll); B ist das Grundpaket und nicht abwählbar.
+$Module = @(
+    @{ Key = 'B'; Titel = 'Fehlerkorrekturen'
+       Text = 'Korrigiert fehlerhafte Statistiken, Anzeigen und Texte' }
+    @{ Key = 'L'; Titel = 'Berechnungskorrekturen'
+       Text = 'Korrigiert fehlerhafte Berechnungen und Ereignisse' }
+    @{ Key = 'A'; Titel = 'Ansprache vor dem Spiel'
+       Text = 'Korrigiert die Wirkung der Ansprachen' }
+    @{ Key = 'S'; Titel = 'Spielerinfo-Optimierungen'
+       Text = 'Verbessert Berechnung und Anzeige der Werte' }
+    @{ Key = 'W'; Titel = 'Auf- und Abwertungen'
+       Text = 'Korrigiert die Auf- und Abwertung der Spieler' }
+    @{ Key = 'D'; Titel = 'Angepasste ddraw.dll'
+       Text = 'Behebt die Eingabeverzögerung nach Mausklicks' }
+)
+# Einträge für die Listen der Änderungen, in der Reihenfolge der Fehlerarten. Modul: Schlüssel der Module, die den
+# Eintrag zeigen.
 $Eintraege = @(
-    @{ Bereich = 'Statistik »Historisches«'; Art = 'Optische Änderung'; Seit = '1.41'; Titel = '»Beste Mannschaft«: Tabelle wurde ab der 21. Saison überschrieben'
+    @{ Modul = 'B'; Bereich = 'Statistik »Historisches«'; Art = 'Optische Änderung'; Seit = '1.41'; Titel = '»Beste Mannschaft«: Tabelle wurde ab der 21. Saison überschrieben'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Ab der 21. Saison wurde beim Weiterrücken der Tabelle der falsche Eintrag geleert. Ein Eintrag vervielfachte sich dadurch von Saison zu Saison, bis alle 20 Zeilen dieselbe Mannschaft zeigten.'
        Korrektur = 'Beim Weiterrücken wird wieder der letzte Eintrag freigemacht; die Tabelle wird saisonweise fortgeschrieben.'
        Auswirkung = 'Wirkt ab dem nächsten Saisonwechsel. Bereits mehrfach vorhandene Einträge werden nicht berichtigt; sie rücken mit jeder weiteren Saison aus der Tabelle.'
        Haeufigkeit = '' }
-    @{ Bereich = 'Statistik »Historisches«'; Art = 'Optische Änderung'; Seit = '1.41'; Titel = '»Beste Mannschaft«: zuletzt abgeschlossene Saison fehlte'
+    @{ Modul = 'B'; Bereich = 'Statistik »Historisches«'; Art = 'Optische Änderung'; Seit = '1.41'; Titel = '»Beste Mannschaft«: zuletzt abgeschlossene Saison fehlte'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Ab der 21. Saison zeigte der Bildschirm nur 19 der 20 Einträge; die zuletzt abgeschlossene Saison fehlte.'
        Korrektur = 'Der Bildschirm zeigt wieder alle 20 Einträge.'
        Auswirkung = 'Sofort sichtbar. Reine Anzeige.'
        Haeufigkeit = '' }
-    @{ Bereich = 'Statistik »Historisches«'; Art = 'Optische Änderung'; Seit = '1.41'; Titel = '»Rekordaufsteiger«: Aufstiege in die 2. Bundesliga doppelt gezählt'
+    @{ Modul = 'B'; Bereich = 'Statistik »Historisches«'; Art = 'Optische Änderung'; Seit = '1.41'; Titel = '»Rekordaufsteiger«: Aufstiege in die 2. Bundesliga doppelt gezählt'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Aufstiege aus den Regionalligen in die 2. Bundesliga wurden an zwei Stellen gemeldet und deshalb doppelt gezählt.'
        Korrektur = 'Die zweite Meldung zählt nicht mehr mit.'
        Auswirkung = 'Ab dem nächsten Saisonwechsel wird richtig gezählt. Bereits zu hoch gezählte Aufstiege bleiben stehen.'
        Haeufigkeit = '' }
-    @{ Bereich = 'Statistik »Historisches«'; Art = 'Optische Änderung'; Seit = '1.41'; Titel = '»Rekordaufsteiger«: Aufstiege in die Regionalliga Süd ohne Spalte'
+    @{ Modul = 'B'; Bereich = 'Statistik »Historisches«'; Art = 'Optische Änderung'; Seit = '1.41'; Titel = '»Rekordaufsteiger«: Aufstiege in die Regionalliga Süd ohne Spalte'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Aufstiege in die Regionalliga Süd wurden keiner Spalte zugeordnet; die Gesamtzahl wuchs, die Spalten nicht.'
        Korrektur = 'Sie werden wie die Aufstiege in die Regionalliga Nord in der dritten Spalte geführt.'
        Auswirkung = 'Ab dem nächsten Saisonwechsel. Frühere Aufstiege in die Regionalliga Süd fehlen weiterhin in den Spalten.'
        Haeufigkeit = '' }
-    @{ Bereich = 'Statistik »Historisches«'; Art = 'Optische Änderung'; Seit = '1.41'; Titel = '»Rekordabsteiger«: Spanien in der falschen Spalte'
+    @{ Modul = 'B'; Bereich = 'Statistik »Historisches«'; Art = 'Optische Änderung'; Seit = '1.41'; Titel = '»Rekordabsteiger«: Spanien in der falschen Spalte'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Abstiege aus der spanischen 1. Liga wurden in der Spalte der 2. Liga geführt.'
        Korrektur = 'Sie werden in der Spalte der 1. Liga geführt.'
        Auswirkung = 'Ab dem nächsten Saisonwechsel. Ältere Einträge bleiben in der falschen Spalte.'
        Haeufigkeit = '' }
-    @{ Bereich = 'Statistik »Historisches«'; Art = 'Optische Änderung'; Seit = '1.41'; Titel = '»Erfolgreichste Trainer«: Champions League und Europäischer Supercup fehlten'
+    @{ Modul = 'B'; Bereich = 'Statistik »Historisches«'; Art = 'Optische Änderung'; Seit = '1.41'; Titel = '»Erfolgreichste Trainer«: Champions League und Europäischer Supercup fehlten'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Im Eintrag eines menschlichen Managers zählte die Spalte »EPs« nur den Europapokal. Champions-League-Siege und Europäische Supercups fehlten, während sie bei Computertrainern gezählt wurden.'
        Korrektur = 'Champions-League-Siege zählen zu »EPs«, Europäische Supercups zu »Sonstige«, wie bei den Computertrainern.'
        Auswirkung = 'Der Eintrag eines Managers wird mit dessen nächstem Titelgewinn berichtigt.'
        Haeufigkeit = '' }
-    @{ Bereich = 'Statistik »Historisches«'; Art = 'Optische Änderung'; Seit = '1.42'; Titel = '»Erfolgreichste Trainer«: zuletzt gewonnener Titel fehlte'
+    @{ Modul = 'B'; Bereich = 'Statistik »Historisches«'; Art = 'Optische Änderung'; Seit = '1.42'; Titel = '»Erfolgreichste Trainer«: zuletzt gewonnener Titel fehlte'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Der Eintrag eines menschlichen Managers wurde geschrieben, bevor der Zähler des gerade gewonnenen Titels erhöht war. Er lag deshalb stets einen Titel zurück.'
        Korrektur = 'Der Zähler wird erhöht, bevor der Eintrag geschrieben wird.'
        Auswirkung = 'Mit dem nächsten Titelgewinn stimmt der Eintrag.'
        Haeufigkeit = '' }
-    @{ Bereich = 'Vereinsstatistik'; Art = 'Optische Änderung'; Seit = '1.42'; Titel = 'Vereinsliste »Meiste Spiele«: keine neuen Spieler nach 50 Einträgen'
+    @{ Modul = 'B'; Bereich = 'Vereinsstatistik'; Art = 'Optische Änderung'; Seit = '1.42'; Titel = 'Vereinsliste »Meiste Spiele«: keine neuen Spieler nach 50 Einträgen'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Das Kennzeichen »im Verein« wurde beim Abgang eines Spielers für diese Liste nie gelöscht. War die Liste mit 50 Spielern gefüllt, wurde kein weiterer Spieler aufgenommen.'
        Korrektur = 'Nach jedem Pflichtspiel werden die Kennzeichen aus dem aktuellen Kader neu gesetzt. Ehemalige Spieler können dadurch von Spielern des Kaders verdrängt werden.'
        Auswirkung = 'Wirkt ab dem nächsten Pflichtspiel. Einsätze, die vor der Installation nicht erfasst wurden, können nicht nachgetragen werden; neu aufgenommene Spieler beginnen mit dem ersten erfassten Einsatz.'
        Haeufigkeit = '' }
-    @{ Bereich = 'Liga-Statistik'; Art = 'Optische Änderung'; Seit = '1.43'; Titel = '»Tagesform«: Durchschnittsnote statt eines nicht erläuterten Werts'
+    @{ Modul = 'B'; Bereich = 'Liga-Statistik'; Art = 'Optische Änderung'; Seit = '1.43'; Titel = '»Tagesform«: Durchschnittsnote statt eines nicht erläuterten Werts'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Die Statistik beruht auf den Noten der Spieler im letzten Spiel ihrer Mannschaft, zeigte aber das Zwanzigfache der Durchschnittsnote unter der Überschrift »Form«. Spieler ohne Note gingen mit der Note 0 in den Durchschnitt ein, und die Mannschaft mit den schlechtesten Noten stand auf Platz 1.'
        Korrektur = 'Angezeigt wird die Durchschnittsnote der Mannschaft im letzten Spiel mit einer Nachkommastelle unter der Überschrift »Note«. Ein niedrigerer Wert ist besser, die beste Mannschaft steht oben; berücksichtigt werden nur Spieler, die in diesem Spiel eine Note erhalten haben. Für die Überschrift wird die Textdatei deb\MeineDialoge.rch angepasst.'
        Auswirkung = 'Reine Anzeige. Die Statistik wird nach jedem Spieltag neu berechnet; ein Spielstand, der vor der Installation gespeichert wurde, zeigt bis zum nächsten Spieltag unzutreffende Werte.'
        Haeufigkeit = '' }
-    @{ Bereich = 'Spielerdetails'; Art = 'Optische Änderung'; Seit = '1.43'; Titel = 'Seite »Noten«: Notenschnitt der Saison zu gut'
+    @{ Modul = 'B'; Bereich = 'Spielerdetails'; Art = 'Optische Änderung'; Seit = '1.43'; Titel = 'Seite »Noten«: Notenschnitt der Saison zu gut'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Der Notenschnitt der Saison wurde durch die Zahl aller Einsätze geteilt, auch der Einsätze ohne Note (zum Beispiel nach einer späten Einwechslung), und fiel dadurch zu gut aus.'
        Korrektur = 'Geteilt wird nur durch die benoteten Einsätze, wie in der Statistik »Notenschnitt Mannschaft«.'
        Auswirkung = 'Sofort sichtbar. Reine Anzeige. Beispiel: Bei fünf Einsätzen, davon einer ohne Note, stand 3,0 statt 3,8.'
        Haeufigkeit = '' }
-    @{ Bereich = 'Saisonabschluss'; Art = 'Optische Änderung'; Seit = '1.42'; Titel = 'Übersicht der Auf- und Absteiger: falsche Vereine unter »Aufsteiger 3. Liga«'
+    @{ Modul = 'B'; Bereich = 'Spielerdetails'; Art = 'Optische Änderung'; Seit = '1.50'; Titel = 'Spielerinfo, Seite »Saison«: Der Verlauf »Karten« zeigte Vorlagen'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
+       Fehler = 'Im Verlauf »Karten« wurde für ein Spiel ohne Karte die Zahl der Vorlagen dieses Spiels als Balken gezeichnet.'
+       Korrektur = 'Ohne Karte wird kein Balken gezeichnet.'
+       Auswirkung = 'Nur die Anzeige. Karten wurden schon bisher richtig gezeichnet und gezählt.'
+       Haeufigkeit = '' }
+    @{ Modul = 'B'; Bereich = 'Saisonabschluss'; Art = 'Optische Änderung'; Seit = '1.42'; Titel = 'Übersicht der Auf- und Absteiger: falsche Vereine unter »Aufsteiger 3. Liga«'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Unter »Aufsteiger 3. Liga« wurden die Aufsteiger in die 2. Bundesliga erneut aufgeführt; dadurch fehlten je Regionalliga zwei der vier Neulinge.'
        Korrektur = 'Die Liste führt nur noch die Aufsteiger in die Regionalligen.'
        Auswirkung = 'Ab dem nächsten Saisonwechsel. Die Zusammensetzung der Ligen ändert sich nicht.'
        Haeufigkeit = '' }
-    @{ Bereich = 'Trainer, Co-Trainer und Torwarttrainer'; Art = 'Berechnung (abwählbar)'; Seit = '1.41'; Titel = 'Ehemalige Spieler wurden nie Trainer oder Torwarttrainer'
+    @{ Modul = 'L'; Bereich = 'Trainer, Co-Trainer und Torwarttrainer'; Art = 'Berechnung'; Seit = '1.41'; Titel = 'Ehemalige Spieler wurden nie Trainer oder Torwarttrainer'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Das Spiel sieht vor, dass Spieler nach dem Karriereende auf eine Warteliste für Trainer und Torwarttrainer gelangen und frei werdende Stellen übernehmen. Wegen einer fehlerhaften Abfrage wurde nie ein Spieler eingetragen; ausscheidende Trainer wurden daher stets über das Ersatzverfahren des Spiels durch einen Nachfolger mit Mindestkompetenz (1 bis 3) ersetzt.'
        Korrektur = 'Die Abfrage ist berichtigt, die Warteliste arbeitet. Das Ersatzverfahren ist unverändert und greift weiterhin, wenn im jeweiligen Land niemand wartet.'
        Auswirkung = 'In zwei Prüfläufen über einen Saisonwechsel wurden 3 von 24 beziehungsweise 5 von 34 frei gewordenen Trainerstellen aus der Warteliste besetzt (Kompetenz 12 bis 14). Stellen für Torwarttrainer wurden in diesen Läufen nur in einem Land frei, in dem kein ehemaliger Torhüter wartete. Trainer aus der Warteliste erscheinen erst, wenn eine Stelle frei wird, und in der Angebotsliste erst, sobald das Spiel sie dort aufnimmt.'
        Haeufigkeit = '' }
-    @{ Bereich = 'Trainer, Co-Trainer und Torwarttrainer'; Art = 'Berechnung (abwählbar)'; Seit = '1.41'; Titel = 'Trainer aus der Warteliste übernahmen das Geburtsdatum des Vorgängers'
+    @{ Modul = 'L'; Bereich = 'Trainer, Co-Trainer und Torwarttrainer'; Art = 'Berechnung'; Seit = '1.41'; Titel = 'Trainer aus der Warteliste übernahmen das Geburtsdatum des Vorgängers'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Trainer, die aus der Warteliste übernommen werden, erhielten nicht ihr eigenes Geburtsdatum, sondern behielten das ihres Vorgängers.'
        Korrektur = 'Das Geburtsdatum wird übernommen, wie es das Spiel bei Torwarttrainern bereits tut.'
        Auswirkung = 'Betrifft ausschließlich die Trainer aus der Warteliste; ohne die vorstehende Korrektur blieb der Fehler ohne Wirkung.'
        Haeufigkeit = '' }
-    @{ Bereich = 'Trainer, Co-Trainer und Torwarttrainer'; Art = 'Berechnung (abwählbar)'; Seit = '1.41'; Titel = 'Jährliche Anhebung der Trainer- und Managerkompetenz wurde nicht gespeichert'
+    @{ Modul = 'L'; Bereich = 'Trainer, Co-Trainer und Torwarttrainer'; Art = 'Berechnung'; Seit = '1.41'; Titel = 'Jährliche Anhebung der Trainer- und Managerkompetenz wurde nicht gespeichert'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Das Spiel hebt einmal jährlich in Ländern, in denen die durchschnittliche Kompetenz der Trainer und Manager unter 6 liegt, jede zehnte Person um 1 bis 2 Punkte an. Der Zuschlag wurde berechnet, aber nicht im Wert der Person gespeichert.'
        Korrektur = 'Der Zuschlag wird gespeichert. Die übrigen Stufen dieses Ausgleichs, darunter die Absenkung bei einem Durchschnitt über 10, arbeiteten bereits und sind unverändert.'
        Auswirkung = 'Im Prüflauf über einen Saisonwechsel stieg der Wert bei 49 Trainern und Managern ab 46 Jahren um 1 oder 2 Punkte (Skala 0 bis 15); ohne die Korrektur waren es in zwei Vergleichsläufen 7 und 0. Das Spiel führt insgesamt rund 1 440 Trainer und Manager.'
        Haeufigkeit = '' }
-    @{ Bereich = 'Jugendspieler'; Art = 'Berechnung (abwählbar)'; Seit = '1.46'; Titel = 'Abgeworbene Jugendspieler erhielten keine Vertragslaufzeit'
+    @{ Modul = 'L'; Bereich = 'Jugendspieler'; Art = 'Berechnung'; Seit = '1.46'; Titel = 'Abgeworbene Jugendspieler erhielten keine Vertragslaufzeit'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Wird ein Jugendspieler ohne Vertrag über die Liste der vertragslosen Jugendspieler von einem anderen Verein in die eigene Jugend geholt, trug das Programm das Gehalt ein, nicht aber die Laufzeit des Jugendvertrags. Der Spieler stand mit einer Restlaufzeit von 0 Jahren in der Jugend. An den beiden vergleichbaren Stellen des Programms, darunter der Jugendvertrag im eigenen Jugendbereich, werden zusammen mit dem Gehalt zehn Jahre eingetragen. Ein Spieler ohne Restlaufzeit gilt im Profikader als abwesend: In der vierwöchigen Probezeit wurde er mit dem Symbol »abwesend« angezeigt und war nicht einsetzbar.'
        Korrektur = 'Beim Abwerben wird wie an den beiden anderen Stellen eine Laufzeit von zehn Jahren eingetragen.'
        Auswirkung = 'Betrifft nur Vereine menschlicher Manager und nur Jugendspieler, die nach der Installation abgeworben werden. Bereits abgeworbene Spieler in bestehenden Spielständen behalten die Restlaufzeit von 0 Jahren. Die Altersgrenze der Jugend und das Gehalt sind unverändert.'
        Haeufigkeit = '' }
-    @{ Bereich = 'Spieltag'; Art = 'Berechnung (abwählbar)'; Seit = '1.47'; Titel = 'Spielweise aus dem selbsttätig geöffneten Wechselfenster wurde nicht übernommen'
+    @{ Modul = 'L'; Bereich = 'Spieltag'; Art = 'Berechnung'; Seit = '1.47'; Titel = 'Spielweise aus dem selbsttätig geöffneten Wechselfenster wurde nicht übernommen'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Verlässt ein Spieler während einer Partie das Feld, zum Beispiel nach einem Platzverweis oder einer Verletzung, öffnet das Spiel das Fenster für Auswechslungen und Taktik selbsttätig. Eine dort geänderte Spielweise wurde in die Taktik der Partie eingetragen, nicht aber in den Wert des Managers, aus dem das Spiel die Spielweise während der Partie fortlaufend übernimmt und den auch der Regler des Spielbildschirms verwendet. Nach dem Schließen des Fensters galt deshalb wieder die vorherige Spielweise. Wird das Fenster über den Spielbildschirm aufgerufen, trägt das Programm beide Werte ein.'
        Korrektur = 'Nach dem selbsttätig geöffneten Fenster wird die Spielweise wie nach dem aufgerufenen Fenster in beide Werte eingetragen.'
        Auswirkung = 'Betrifft nur Mannschaften menschlicher Manager und nur die Spielweise; die übrigen Einstellungen des Fensters wurden bereits übernommen. Die Korrektur wirkt ab der nächsten Partie.'
        Haeufigkeit = '' }
-    @{ Bereich = 'Fans und Presse'; Art = 'Berechnung (abwählbar)'; Seit = '1.43'; Titel = 'Fan-Status »verhasst«: Einsätze ohne Note zählten mit'
+    @{ Modul = 'L'; Bereich = 'Fans und Presse'; Art = 'Berechnung'; Seit = '1.43'; Titel = 'Fan-Status »verhasst«: Einsätze ohne Note zählten mit'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Bei der Prüfung des Notenschnitts der letzten zehn Spieltage zählten Einsätze ohne Note als Einsätze mit der Note 0. Der Schnitt fiel dadurch zu gut aus, und die verlangte Mindestzahl von Einsätzen wurde auch durch Einsätze ohne Note erreicht.'
        Korrektur = 'Es zählen nur benotete Einsätze, wie in der Statistik »Notenschnitt Mannschaft«. Die Schwellen des Spiels (Schnitt 4,5 oder schlechter, bei bestimmten Spielereigenschaften 3,8 oder schlechter) sind unverändert.'
        Auswirkung = 'Nachgerechnet an einer vollständigen Saison der 1. Bundesliga (18 Vereine, 397 eingesetzte Spieler): Die Bedingung mit der Schwelle 4,5 war an 45 statt 33 von 13 498 Spieler-Spieltagen erfüllt, bei 16 statt 13 Spielern. Bei der Schwelle 3,8 steigt die Zahl der Fälle um etwa ein Viertel.'
        Haeufigkeit = '' }
-    @{ Bereich = 'Fans und Presse'; Art = 'Berechnung (abwählbar)'; Seit = '1.43'; Titel = 'Zeitungsmeldung »… erneut ein Totalausfall« konnte nie erscheinen'
+    @{ Modul = 'L'; Bereich = 'Fans und Presse'; Art = 'Berechnung'; Seit = '1.43'; Titel = 'Zeitungsmeldung »… erneut ein Totalausfall« konnte nie erscheinen'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Die Meldung ist im Spiel enthalten, konnte aber nie erscheinen. Der dafür berechnete Saisonschnitt eines Spielers wurde fehlerhaft ausgelesen und erreichte höchstens den Wert 3,5; die Meldung verlangt einen Schnitt schlechter als 4,0.'
        Korrektur = 'Der Saisonschnitt wird richtig ausgelesen; es gehen nur benotete Einsätze der laufenden Saison ein. Die Meldung erscheint unter den im Spiel festgelegten Bedingungen (letzte Note 5,0 oder schlechter, mehr als zehn Einsätze, Saisonschnitt schlechter als 4,0 sowie eine unveränderte Bedingung zum Abschneiden des Vereins) mit dem dort festgelegten Abzug von 6 Punkten beim Teilwert »Presse« der Motivation.'
        Auswirkung = 'Nachgerechnet an derselben Saison: Die Notenbedingungen waren 30-mal erfüllt, bei 13 von 383 benoteten Spielern, im Mittel also weniger als zweimal je Verein und Saison; die Bedingung zum Verein kommt hinzu. Der Abzug entspricht knapp einem Punkt der Gesamtmotivation (Skala 0 bis 100).'
        Haeufigkeit = '' }
-    @{ Bereich = 'Fans und Presse'; Art = 'Berechnung (abwählbar)'; Seit = '1.43'; Titel = 'Zeitungsmeldung »Goldkettchen und teure Autos«: falsche Noten, Abzug nie angewendet'
+    @{ Modul = 'L'; Bereich = 'Fans und Presse'; Art = 'Berechnung'; Seit = '1.43'; Titel = 'Zeitungsmeldung »Goldkettchen und teure Autos«: falsche Noten, Abzug nie angewendet'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Die Meldung gehört zu den Zufallsereignissen aus dem Privatleben eines Spielers. Der Notenschnitt der letzten drei Einsätze wurde fehlerhaft ausgelesen, sodass mittlere Noten (2,5 bis 3,5) die Meldung auslösten, schlechte Noten dagegen nicht. Der mit der Meldung übergebene Abzug von 2 Punkten beim Teilwert »Presse« der Motivation wurde nie angewendet.'
        Korrektur = 'Ausgewertet werden die letzten drei benoteten Einsätze der laufenden Saison; die Meldung setzt einen Schnitt schlechter als 4,0 voraus, und der Abzug wird angewendet. Die übrigen Bedingungen (Spielerstärke, Abschneiden des Vereins, Auslosung des Ereignisses) sind unverändert. Der Schwellenwert des Programms wird dabei wie bei der Meldung »Totalausfall« als Note 4,0 gelesen; aus dem Programm selbst ist diese Lesart nicht zweifelsfrei zu belegen.'
        Auswirkung = 'Nachgerechnet an derselben Saison: Die Notenbedingung galt an 14,7 % der Spieler-Spieltage. Die Meldung setzt zusätzlich die Auslosung des Ereignisses und die Bedingung zum Verein voraus. Der Abzug entspricht rund 0,3 Punkten der Gesamtmotivation.'
        Haeufigkeit = '' }
-    @{ Bereich = 'Finanzen'; Art = 'Berechnung (abwählbar)'; Seit = '1.44'; Titel = 'Bilanz: Bankguthaben bei laufenden Geldanlagen zu niedrig'
+    @{ Modul = 'L'; Bereich = 'Finanzen'; Art = 'Berechnung'; Seit = '1.44'; Titel = 'Bilanz: Bankguthaben bei laufenden Geldanlagen zu niedrig'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Das Vereinsvermögen führt eine Geldanlage mit dem eingezahlten Betrag; ihr Wertzuwachs wird erst beim Auflösen als Einnahme gebucht. Das Bankguthaben wurde dagegen als Vermögen abzüglich des aktuellen Werts der Anlagen berechnet. Mit jedem Wertzuwachs sank deshalb das Bankguthaben, obwohl kein Geld abgeflossen war, und das »Aktuelle Vereinsvermögen« enthielt den Zuwachs nicht. Beim Auflösen stieg das Bankguthaben um die Auszahlung und zusätzlich um den gesamten Zuwachs seit dem Anlegen.'
        Korrektur = 'Das Bankguthaben wird als Vermögen abzüglich der eingezahlten Beträge berechnet. Die Zeile »Aktuelles Vereinsvermögen« der Bilanz zeigt das Bankguthaben zuzüglich des aktuellen Werts der Anlagen und abzüglich der Kredite. Gespeicherte Werte, die Einnahmen und Ausgaben der Saison und die Besteuerung bleiben unverändert.'
        Auswirkung = 'Der bisher abgezogene Zuwachs steht sofort im Bankguthaben; beim Auflösen steigt es nur noch um die Auszahlung. Es entsteht und verschwindet kein Geld: Nach dem Auflösen aller Anlagen ergibt sich derselbe Betrag wie ohne die Korrektur. Das Bankguthaben ist auch für die Dispozinsen und für die Prüfung beim Anlegen maßgeblich; Dispozinsen fallen nur noch bei tatsächlichem Minus an. In einem Prüfspielstand stand das Bankguthaben zweier Vereine um 755 Mio. und 571 Mio. zu niedrig (Anlagen im Wert von 1,005 Mrd. und 871 Mio. bei eingezahlten 250 Mio. und 300 Mio.). Die Zeile »Vereinsvermögen am Anfang der Saison« ist unverändert und enthält den Zuwachs der Anlagen weiterhin nicht.'
        Haeufigkeit = '' }
-    @{ Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Meldung über zwei befreundete Spieler nannte die Namen der Ehefrauen nicht'
+    @{ Modul = 'B'; Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Meldung über zwei befreundete Spieler nannte die Namen der Ehefrauen nicht'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'In der Meldung »… Da auch ihre Frauen … sehr viel zusammen machen …« wurde anstelle des ersten Namens ein nicht belegter Speicherbereich ausgegeben, der zweite Name fehlte.'
        Korrektur = 'Es werden die Namen der beiden Ehefrauen eingesetzt.'
        Auswirkung = 'Nur der Text der Meldung. Das Ereignis setzt unverändert voraus, dass beide Spieler verheiratet sind.'
        Haeufigkeit = 'Etwa einmal in 10 Saisons, sofern zwei Spieler mit Partnerin im Kader stehen.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Schlagzeile zum Tod eines gedopten Spielers griff auf ungültige Managerdaten zu'
+    @{ Modul = 'B'; Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Schlagzeile zum Tod eines gedopten Spielers griff auf ungültige Managerdaten zu'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Beim Anlegen der Schlagzeile »Trauer in … – … stirbt vollgepumpt mit Drogen an Herzversagen« fehlte eine Angabe; der Wert −5 wurde als Managernummer gespeichert. Wurde die Schlagzeile die oberste des Tages, griff das Programm damit auf Daten außerhalb der Managertabellen zu.'
        Korrektur = 'Die Schlagzeile wird ohne Managernummer angelegt; der fehlerhafte Zugriff entfällt.'
        Auswirkung = 'Die Schlagzeile erscheint wie bisher. Es wird kein Wert verändert.'
        Haeufigkeit = 'Hängt vom Spielverlauf ab; aus den Lostabellen des Programms nicht bestimmbar.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Schlagzeile »… hat die Schnauze voll« speicherte einen zufälligen Wert'
+    @{ Modul = 'B'; Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Schlagzeile »… hat die Schnauze voll« speicherte einen zufälligen Wert'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Die Schlagzeile kündigte einen Wert an, der beim Anlegen nicht übergeben wurde; gespeichert wurde ein zufälliger Speicherinhalt. Der Wert wurde weder angezeigt noch angewendet.'
        Korrektur = 'Die Schlagzeile wird ohne Wert angelegt.'
        Auswirkung = 'Keine sichtbare Änderung.'
        Haeufigkeit = 'Hängt vom Spielverlauf ab; aus den Lostabellen des Programms nicht bestimmbar.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Randale nach einem Heimspiel: Entwarnung trotz Schadenersatz'
+    @{ Modul = 'B'; Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Randale nach einem Heimspiel: Entwarnung trotz Schadenersatz'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Im ungünstigen Verlauf werden 100 000 Schadenersatz gebucht; angezeigt wurde dennoch der Text des günstigen Verlaufs (»… schnell unter Kontrolle gebracht«).'
        Korrektur = 'Es wird der zugehörige Text angezeigt (»… auf mehr als 500 000 verklagt … auf 100 000 einigen«), mit beiden Beträgen.'
        Auswirkung = 'Nur der Text der Meldung. Buchung und Wahrscheinlichkeit der beiden Verläufe sind unverändert.'
        Haeufigkeit = 'Hängt vom Spielverlauf ab; aus den Lostabellen des Programms nicht bestimmbar.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Meldung »… hat … die Freundin ausgespannt« nannte die Spieler vertauscht'
+    @{ Modul = 'B'; Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Meldung »… hat … die Freundin ausgespannt« nannte die Spieler vertauscht'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Die Meldung nannte den Spieler, der seine Freundin verliert, als denjenigen, der sie ausgespannt hat, und umgekehrt.'
        Korrektur = 'Die Namen stehen in der richtigen Reihenfolge; die angezeigte Änderung des Teilwerts gehört zum erstgenannten Spieler.'
        Auswirkung = 'Nur der Text und die Anzeige der Meldung. Die Wirkung (beide Spieler +3, Wechsel der Partnerin) ist unverändert.'
        Haeufigkeit = 'Etwa einmal in 5 Saisons, sofern ein Spieler mit Freundin und ein Spieler ohne Beziehung im Kader stehen.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Meldung über die Klage eines Spielers bei seinem Freund nannte die Spieler vertauscht'
+    @{ Modul = 'B'; Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Meldung über die Klage eines Spielers bei seinem Freund nannte die Spieler vertauscht'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'In der Meldung »… erzählt ihm, was ihm zur Zeit bei diesem Verein alles stinkt. … muß ihm in einigen Punkten recht geben« stand der zufriedene Spieler als der klagende und umgekehrt.'
        Korrektur = 'Die Namen stehen in der richtigen Reihenfolge.'
        Auswirkung = 'Nur der Text der Meldung; die Wirkung auf die Motivation beider Spieler ist unverändert.'
        Haeufigkeit = 'Etwa einmal in 10 Saisons, sofern zwei befreundete Spieler mit unterschiedlicher Zufriedenheit im Kader stehen.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Name der früheren Partnerin konnte falsch sein'
+    @{ Modul = 'B'; Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Name der früheren Partnerin konnte falsch sein'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Der Name der früheren Partnerin wurde mit der Namensgruppe der jetzigen Partnerin gebildet; gehören beide zu verschiedenen Namensgruppen, erschien ein falscher Name.'
        Korrektur = 'Es wird die gespeicherte Namensgruppe der früheren Partnerin verwendet.'
        Auswirkung = 'Nur der angezeigte Name in den Meldungen, die die frühere Partnerin nennen.'
        Haeufigkeit = 'Hängt vom Spielverlauf ab; aus den Lostabellen des Programms nicht bestimmbar.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Drei Meldungen zeigten eine falsche Veränderung des Werts'
+    @{ Modul = 'B'; Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Drei Meldungen zeigten eine falsche Veränderung des Werts'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'In den Meldungen über die Trainingskiebitze, die Teenager nach dem Training und den Fehlpaß im Training wurde der Wert »vorher« mit Zu- und Abschlägen des Spielers angezeigt, der Wert »nachher« ohne. Bei Spielern mit einem solchen Zu- oder Abschlag stimmte die angezeigte Veränderung nicht.'
        Korrektur = 'Beide Werte werden gleich gebildet.'
        Auswirkung = 'Nur die Anzeige in der Meldung; die Wirkung selbst war und ist richtig.'
        Haeufigkeit = 'Je Meldung etwa einmal in 8 Saisons, vor den Bedingungen der einzelnen Meldung.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Vier Meldungen zeigten die Änderung unter der falschen Bezeichnung'
+    @{ Modul = 'B'; Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Vier Meldungen zeigten die Änderung unter der falschen Bezeichnung'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Die Meldungen über die Verehrerin und über den Besuch der Schwiegermutter (zwei Meldungen) zeigten die Änderung der Ablenkung unter »Mannschaft« beziehungsweise »Privates«; die Meldung über das veröffentlichte Tagebuch zeigte die Änderung der Stimmung unter »Beliebtheit Öffentlichkeit«.'
        Korrektur = 'Die Änderungen stehen unter »Ablenkung« beziehungsweise »Stimmung«.'
        Auswirkung = 'Nur die Beschriftung in der Meldung; die Werte selbst waren und sind richtig.'
        Haeufigkeit = 'Verehrerin: etwa einmal in 8 Saisons. Schwiegermutter: je Meldung etwa einmal in 4 Saisons bei verheirateten Spielern. Tagebuch: etwa einmal in 20 Saisons je Spieler mit dem zugehörigen Hobby.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Streit zweier Spieler derselben Position: falsche Meldung'
+    @{ Modul = 'B'; Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Streit zweier Spieler derselben Position: falsche Meldung'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Geraten zwei Spieler derselben Position in Streit, erschien die Meldung über zwei Spieler, die sich in dieselbe Frau verliebt haben, mit unvollständigen Namen.'
        Korrektur = 'Es erscheint die zugehörige Meldung (»… die die gleiche Position spielen, verstehen sich privat nicht besonders gut …«).'
        Auswirkung = 'Nur der Text der Meldung; der Streit wird wie bisher eingetragen.'
        Haeufigkeit = 'Etwa einmal in 50 Saisons.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Meldungen zum Namen des Kindes nannten die Frau des Spielers nicht'
+    @{ Modul = 'B'; Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Meldungen zum Namen des Kindes nannten die Frau des Spielers nicht'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Die Meldungen »…, die Frau Ihres Spielers … möchte unbedingt, daß ihr erstes (nächstes) Kind ›Kurt‹ heißen soll …« begannen ohne Namen.'
        Korrektur = 'Der Name der Partnerin wird eingesetzt.'
        Auswirkung = 'Nur der Text der Meldung.'
        Haeufigkeit = 'Je Spieler mit dem zugehörigen Hobby etwa einmal in 40 Saisons.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Meldung »… Seine Frau … fände diese Idee auch einfach großartig« ohne Namen'
+    @{ Modul = 'B'; Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Meldung »… Seine Frau … fände diese Idee auch einfach großartig« ohne Namen'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'In der Meldung, der Spieler wolle sein nächstes Kind nach dem Manager benennen, fehlte der Name der Ehefrau.'
        Korrektur = 'Der Name wird eingesetzt.'
        Auswirkung = 'Nur der Text der Meldung.'
        Haeufigkeit = 'Etwa einmal in 13 Saisons, sofern ein verheirateter Spieler im Kader steht.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Meldung zur geplatzten Hochzeit nannte die andere Freundin falsch'
+    @{ Modul = 'B'; Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Meldung zur geplatzten Hochzeit nannte die andere Freundin falsch'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Der Name der anderen Freundin wurde erst gelesen, nachdem sie zur Partnerin geworden war; es erschien ein falscher Name.'
        Korrektur = 'Es wird der Name der neuen Partnerin eingesetzt.'
        Auswirkung = 'Nur der Text der Meldung. Die vertauschte Nennung von Spieler und Freundin am Satzanfang wird mit der Textdatei berichtigt (Eintrag »Texte von 20 Meldungen berichtigt«).'
        Haeufigkeit = 'Etwa 0,8-mal je Saison, solange ein Spieler einen Hochzeitstermin und zugleich eine Affäre hat; diese Voraussetzung ist sehr selten.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Texte von 20 Meldungen berichtigt (Datei texte\Ereignis.saq)'
+    @{ Modul = 'B'; Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.48'; Titel = 'Ablehnung eines Schiedsrichters: Schlagzeile nannte einen anderen Schiedsrichter'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
+       Fehler = 'Lehnt ein Manager für einen Verein außerhalb des Hauptlandes der Karriere einen Schiedsrichter ab, wurde für die Schlagzeile ein anderer Schiedsrichter gelesen; die gespeicherte Ablehnung war richtig.'
+       Korrektur = 'Die Schlagzeile nennt den abgelehnten Schiedsrichter.'
+       Auswirkung = 'Nur der Text der Schlagzeile. Im Hauptland der Karriere war die Anzeige bereits richtig.'
+       Haeufigkeit = 'Bei jeder Ablehnung durch einen Verein außerhalb des Hauptlandes.' }
+    @{ Modul = 'B'; Bereich = 'Meldungen und Ereignisse: Anzeige und Texte'; Art = 'Optische Änderung'; Seit = '1.45'; Titel = 'Texte von 20 Meldungen berichtigt (Datei texte\Ereignis.saq)'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'In 20 Texten fehlten Namen (im Spiel erschien stattdessen »%s«), waren Namen vertauscht oder der Text nannte eine andere Wirkung als die tatsächliche, zum Beispiel einen Ausfall statt einer Beeinträchtigung.'
        Korrektur = 'Die Texte sind berichtigt: Platzhalter und Reihenfolge der Namen, Angaben zu Dauer und Wirkung. Die Länge der Datei bleibt unverändert, weil das Spiel sie sonst nicht lädt.'
        Auswirkung = 'Nur der Wortlaut der Meldungen. Die Datei wird nur angepasst, wenn alle 20 Texte im ursprünglichen Wortlaut vorliegen; andernfalls bleibt sie unverändert.'
        Haeufigkeit = 'Betrifft 20 Meldungen unterschiedlicher Häufigkeit; siehe die Einträge zu den einzelnen Meldungen.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Ereignis »Hochzeit platzt« traf nicht den Spieler mit Hochzeitstermin'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Ereignis »Hochzeit platzt« traf nicht den Spieler mit Hochzeitstermin'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Das Ereignis sucht im Kader die Spieler mit einem Hochzeitstermin, verwendete dann aber nicht einen dieser Spieler, sondern den Speicherplatz hinter dem letzten Kaderspieler. Dort steht je nach Verlauf ein früherer Kaderspieler oder kein gültiger Eintrag; die Meldung konnte einen Spieler ohne Hochzeitstermin treffen oder das Programm zum Absturz bringen.'
        Korrektur = 'Unter den Spielern mit Hochzeitstermin wird einer zufällig gewählt, wie es die übrigen Ereignisse dieser Gruppe tun.'
        Auswirkung = 'Die Meldungen »Hochzeit abgesagt« und »Freundin entdeckt die andere Freundin« betreffen den richtigen Spieler. Häufigkeit und Bedingungen des Ereignisses sind unverändert.'
        Haeufigkeit = 'Je Meldung etwa 0,8-mal je Saison, solange ein Spieler der eigenen Mannschaft einen Hochzeitstermin hat.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Ereignis »Kostenloser Kopierer«: Ersparnis wurde als Ausgabe gebucht'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Ereignis »Kostenloser Kopierer«: Ersparnis wurde als Ausgabe gebucht'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Die Meldung nennt eine Ersparnis von 12 000, gebucht wurde eine Ausgabe in dieser Höhe.'
        Korrektur = 'Der Betrag wird als Einnahme gebucht.'
        Auswirkung = '12 000 Einnahme statt 12 000 Ausgabe je Auftreten. Das Ereignis ist eines von 108 zufälligen Geld-Ereignissen und kann sich im Lauf der Jahre wiederholen.'
        Haeufigkeit = 'Hängt vom Spielverlauf ab; aus den Lostabellen des Programms nicht bestimmbar.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Ereignis »Preisausschreiben«: Kosten wurden als Einnahme gebucht'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Ereignis »Preisausschreiben«: Kosten wurden als Einnahme gebucht'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Die Meldung nennt Kosten von 8 000, gebucht wurde eine Einnahme in dieser Höhe.'
        Korrektur = 'Der Betrag wird als Ausgabe gebucht.'
        Auswirkung = '8 000 Ausgabe statt 8 000 Einnahme je Auftreten; sonst wie K05.'
        Haeufigkeit = 'Hängt vom Spielverlauf ab; aus den Lostabellen des Programms nicht bestimmbar.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Sponsorenangebot des Schokoladenherstellers: erfolgreiche Verhandlung brachte nicht den höheren Betrag'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Sponsorenangebot des Schokoladenherstellers: erfolgreiche Verhandlung brachte nicht den höheren Betrag'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Die Frage stellt bei erfolgreicher Verhandlung den doppelten Betrag in Aussicht (Chance 50 : 50, bei Misserfolg kein Vertrag). Bei Erfolg wurde nur der einfache Betrag gutgeschrieben, derselbe wie ohne Verhandlung.'
        Korrektur = 'Bei Erfolg wird der in der Frage genannte doppelte Betrag gutgeschrieben.'
        Auswirkung = '300 000 statt 150 000 bei erfolgreicher Verhandlung (in unteren Ligen 150 000 statt 75 000). Annehmen ohne Verhandlung und der Misserfolg sind unverändert.'
        Haeufigkeit = 'Hängt vom Spielverlauf ab; aus den Lostabellen des Programms nicht bestimmbar.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Straf-Frage, mildeste Stufe: Antworten und Wirkung passten nicht zusammen'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Straf-Frage, mildeste Stufe: Antworten und Wirkung passten nicht zusammen'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Bei den Antworten »1 Spiel interne Sperre«, »… Strafe« und »Nicht so schlimm« wurde ausgewertet: keine Sperre und 10 Punkte Abzug beim Trainer-Teilwert der Motivation; keine Geldstrafe und 2 Punkte Abzug; Geldstrafe. Die beiden strengeren Stufen der Frage werten ihre Antworten richtig aus.'
        Korrektur = 'Die Auswertung folgt den Antworten, mit den Werten der nächsten Stufe für dieselbe Antwort: Sperre für ein Spiel und 3 Punkte Abzug; Geldstrafe ohne Abzug; keine Folge.'
        Auswirkung = 'Betrifft jede Straf-Frage der mildesten Stufe. Die Bewertung der Strenge des Managers ist unverändert.'
        Haeufigkeit = 'Hängt vom Spielverlauf ab; aus den Lostabellen des Programms nicht bestimmbar.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Ende eines Streits löschte einen Freund aus der Freundesliste'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Ende eines Streits löschte einen Freund aus der Freundesliste'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Jeder Spieler führt eine Liste von bis zu drei Freunden und eine von bis zu drei Spielern, mit denen er Streit hat. Beim Streichen aus der Streit-Liste wurde der dritte Platz der Freundesliste gelöscht; der dritte Platz der Streit-Liste blieb stehen, bei voller Liste stand ein Spieler danach doppelt darin.'
        Korrektur = 'Der Platz wird in der Streit-Liste gelöscht.'
        Auswirkung = 'Die Listen erscheinen im Spielerdialog und bestimmen, welche Spieler für die Ereignisse zwischen zwei Spielern in Frage kommen; beide stimmen nach einem beendeten Streit wieder.'
        Haeufigkeit = 'Hängt vom Spielverlauf ab; aus den Lostabellen des Programms nicht bestimmbar.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Maulwurf-Affäre konnte in derselben Saison von vorn beginnen'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Maulwurf-Affäre konnte in derselben Saison von vorn beginnen'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Das Spiel zählt je Saison die Schlagzeilen der Maulwurf-Affäre und lässt je nach Stand weitere folgen. Der Zähler fasst die Werte 0 bis 7, wurde aber erst bei 15 begrenzt; bei der achten Erhöhung sprang er auf 0, und die Folge-Schlagzeilen konnten ein zweites Mal erscheinen.'
        Korrektur = 'Der Zähler bleibt bei 7 stehen.'
        Auswirkung = 'Nur in Saisons mit mindestens acht Schlagzeilen der Affäre. Die Affäre setzt einen Spieler mit Gesamtmotivation unter 70 voraus, der als Maulwurf bestimmt wurde; ohne ihn tritt sie nicht auf.'
        Haeufigkeit = 'Hängt vom Spielverlauf ab; aus den Lostabellen des Programms nicht bestimmbar.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Sieben Zeitungsmeldungen: vorgesehener Abzug beim Teilwert »Presse« wurde nie angewendet'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Sieben Zeitungsmeldungen: vorgesehener Abzug beim Teilwert »Presse« wurde nie angewendet'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Die Schlagzeilen »Frau von … bei Banküberfall erwischt«, »Schönheitsoperation bei …«, »… steht vor dem Nichts«, »… geht lieber Golfen«, »… pöbelt friedliche Passanten an«, »… mit schweren Vorwürfen gegen den Trainer« und »… kritisiert Trainer …« geben einen Abzug von 2 bis 4 Punkten beim Teilwert »Presse« der Motivation des Spielers mit. Angewendet wurde er nie, weil die Angabe des Spielers fehlte; die übrigen Schlagzeilen derselben Ereignisgruppen wenden ihren Abzug an.'
        Korrektur = 'Der Abzug wird beim betroffenen Spieler angewendet.'
        Auswirkung = 'Je Schlagzeile sinkt der Teilwert »Presse« eines Spielers um 2 bis 4 Punkte (Skala 0 bis 120); das entspricht etwa 0,3 bis 0,7 Punkten der Gesamtmotivation. Häufigkeit und Bedingungen der Meldungen sind unverändert.'
        Haeufigkeit = 'Je nach Schlagzeile: zwischen etwa einmal in 8 Saisons und praktisch nie (zwei der sieben Schlagzeilen werden rechnerisch nur einmal in mehreren tausend Saisons ausgelost).' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = '»Presse nutzen«: Artikel über den Manager änderte das Vertrauen des Vorstands nicht'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = '»Presse nutzen«: Artikel über den Manager änderte das Vertrauen des Vorstands nicht'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Lässt der Manager über die Presse einen lobenden Artikel über sich schreiben oder kritisiert er den Vorstand, gibt die Schlagzeile eine Änderung des Vertrauens mit (+5 beziehungsweise −10 Punkte). Wegen einer fehlenden Kennzeichnung wurde sie nie angewendet.'
        Korrektur = 'Die Kennzeichnung ist ergänzt; die Änderung wird angewendet, wenn die Schlagzeile die oberste des Tages ist, wie bei den übrigen Schlagzeilen dieser Funktion.'
        Auswirkung = 'Das im Hauptmenü angezeigte Vertrauen ändert sich um +5 beziehungsweise −10 Punkte. Die Funktion steht unverändert einmal je Saison und nur bei hoher Beliebtheit bei den Medien zur Verfügung.'
        Haeufigkeit = 'Hängt vom Spielverlauf ab; aus den Lostabellen des Programms nicht bestimmbar.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Abgesagte Hochzeit fand trotzdem statt'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Abgesagte Hochzeit fand trotzdem statt'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Die Meldung »… muß seine Hochzeit … absagen … Die beiden Frauen wollen nichts mehr von ihm wissen« strich den Hochzeitstermin mit einem unbestimmten Datum; der Termin blieb bestehen, der Spieler heiratete am vorgesehenen Tag und behielt seine Freundin.'
        Korrektur = 'Die Beziehung wird beendet, wie es das Spiel bei den übrigen Trennungen tut; der Hochzeitstermin entfällt damit.'
        Auswirkung = 'Der Spieler ist nach der Meldung ohne Beziehung. Häufigkeit und Bedingungen des Ereignisses sind unverändert.'
        Haeufigkeit = 'Etwa 0,8-mal je Saison, solange ein Spieler der eigenen Mannschaft einen Hochzeitstermin hat.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Meldung »Es kommt zur Trennung«: Beziehung blieb bestehen'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Meldung »Es kommt zur Trennung«: Beziehung blieb bestehen'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Will die Freundin eines Spielers nicht mit in die neue Stadt ziehen, meldet das Spiel die Trennung; die Beziehung wurde aber nicht beendet, nur ein Teilwert der Motivation gesenkt.'
        Korrektur = 'Die Beziehung wird beendet, wie bei der gleich gebauten Meldung über eine Trennung.'
        Auswirkung = 'Der Spieler ist nach der Meldung ohne Beziehung; der Abzug bei der Motivation ist unverändert.'
        Haeufigkeit = 'Etwa einmal in 4 Saisons, sofern ein Neuzugang mit Freundin im Kader steht.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Meldungen zur Ex-Freundin: Wirkungen waren vertauscht'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Meldungen zur Ex-Freundin: Wirkungen waren vertauscht'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Bei der Meldung, der Spieler spreche seine Freundin mit dem Namen der Ex-Freundin an, wechselte er zur Ex-Freundin zurück und galt danach als Spieler ohne Beziehung; die Namen in der Meldung waren dadurch vertauscht. Bei der Meldung, er sei auf dem Weg zu seiner Ex-Freundin, änderte sich nichts.'
        Korrektur = 'Die erste Meldung ändert die Beziehung nicht mehr und erscheint je Beziehung einmal; bei der zweiten kehrt der Spieler zu seiner früheren Partnerin zurück und hat danach den Status »Freundin«.'
        Auswirkung = 'Betrifft Spieler mit Freundin und früherer Partnerin im ersten Jahr der Beziehung. Häufigkeit der Auslosung unverändert.'
        Haeufigkeit = 'Je Meldung etwa einmal in 5 Saisons, sofern ein Spieler mit Freundin und früherer Partnerin im ersten Jahr der Beziehung im Kader steht.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Meldung »… die Frau von … ist zusammen mit dem gemeinsamen Kind zu ihrem neuen Freund gezogen« ohne Wirkung'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Meldung »… die Frau von … ist zusammen mit dem gemeinsamen Kind zu ihrem neuen Freund gezogen« ohne Wirkung'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Die Meldung konnte nur bei Spielern der Stärke 1 erscheinen, zeigte »%s« statt der Namen, und weder die Trennung noch der genannte Verlust eines Stärkepunkts fanden statt.'
        Korrektur = 'Die Meldung trifft Spieler mit einer Stärke über 1, wie die übrigen Meldungen mit Stärkeverlust. Der Spieler verliert einen Stärkepunkt, die Ehe endet, die Namen erscheinen.'
        Auswirkung = 'Betrifft nur Spieler der eigenen Mannschaft, die verheiratet sind, eine Affäre und genau ein Kind haben. Der Verlust des Stärkepunkts ist dauerhaft.'
        Haeufigkeit = 'Etwa einmal in 4 Saisons, sofern ein verheirateter Spieler mit genau einem Kind und einer Stärke über 1 im Kader steht (mit der Korrektur »Meldungen rund um die Ehefrau«; ohne sie praktisch nie).' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Autobiographie eines Spielers: Streit entstand zwischen den Falschen'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Autobiographie eines Spielers: Streit entstand zwischen den Falschen'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Nach der Meldung »… %2 und %3 mögen ihn jedenfalls jetzt nicht mehr« wurde ein Streit zwischen den beiden genannten Mitspielern eingetragen, nicht zwischen ihnen und dem Autor.'
        Korrektur = 'Der Streit wird zwischen dem Autor und jedem der beiden Mitspieler eingetragen.'
        Auswirkung = 'Betrifft die Streit-Listen der drei Spieler (Anzeige im Spielerdialog, Auswahl für spätere Ereignisse zwischen Spielern).'
        Haeufigkeit = 'Je Spieler mit dem zugehörigen Hobby etwa einmal in 90 Saisons.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Drei Verletzungsmeldungen: Ausfalldauer entsprach nicht der Meldung'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Drei Verletzungsmeldungen: Ausfalldauer entsprach nicht der Meldung'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Bei »Spaten in den Fuß … fällt drei Wochen aus« fiel der Spieler 112 Tage aus, bei »Hand verstaucht … die nächsten drei Wochen« 7 Tage und bei »Bänderriß … fällt vier Wochen aus« 35 Tage, weil jeweils die Vorgabedauer der Verletzungsart statt der genannten Dauer galt.'
        Korrektur = 'Die Dauer wird ausdrücklich gesetzt: 21, 21 und 28 Tage.'
        Auswirkung = 'Der Ausfall dauert so lange, wie die Meldung angibt. Häufigkeit der Ereignisse unverändert.'
        Haeufigkeit = 'Meldungen aus Hobbys: je Spieler mit dem zugehörigen Hobby etwa einmal in 30 bis 70 Saisons. Bänderriss beim Wehrdienst: etwa einmal in 3 Saisons, solange ein Spieler Wehrdienst leistet.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Stickstoffvergiftung und Autounfall: Spieler fiel nicht aus'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Stickstoffvergiftung und Autounfall: Spieler fiel nicht aus'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Nach den Meldungen »… kann daher die nächste Woche nicht trainieren« und »… fällt damit zwei Wochen aus« fiel der Spieler keinen Tag aus, weil für diese beiden Verletzungsarten keine Dauer hinterlegt war; eine laufende Verletzung wurde dabei sogar beendet.'
        Korrektur = 'Für beide Arten ist die Dauer hinterlegt: 7 und 14 Tage.'
        Auswirkung = 'Der Spieler fällt so lange aus, wie die Meldung angibt. Häufigkeit der Ereignisse unverändert.'
        Haeufigkeit = 'Je Spieler mit dem zugehörigen Hobby etwa einmal in 20 Saisons (Stickstoffvergiftung) beziehungsweise in 70 Saisons (Autounfall).' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Meldung »… verliert einen Frischepunkt« ohne Wirkung'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Meldung »… verliert einen Frischepunkt« ohne Wirkung'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Die Meldung über den müden Football-Fan kündigt den Verlust eines Frischepunkts an; abgezogen wurde nichts.'
        Korrektur = 'Der Spieler verliert einen Frischepunkt.'
        Auswirkung = 'Ein Frischepunkt bei einem Spieler je Meldung.'
        Haeufigkeit = 'Je Spieler mit dem zugehörigen Hobby etwa einmal in 20 Saisons.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Entzogener Führerschein kam nie zurück'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Entzogener Führerschein kam nie zurück'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Die Dauer des Entzugs wurde gespeichert, aber nie heruntergezählt. Ein Spieler, der den Führerschein einmal verloren hatte, bekam ihn nicht wieder: Die Führerschein-Meldungen konnten ihn nie mehr treffen, die Meldung über den Spieler ohne Führerschein dagegen immer wieder. Zusätzlich speicherte eine Meldung »für einen Monat« zwei Monate.'
        Korrektur = 'Gespeichert wird der Monat, in dem der Entzug endet; danach hat der Spieler den Führerschein wieder.'
        Auswirkung = 'Der Entzug dauert den Rest des laufenden Monats und die genannten vollen Monate. In bestehenden Spielständen erhalten Spieler ohne Führerschein ihn zurück.'
        Haeufigkeit = 'Entzug des Führerscheins: je Meldung etwa einmal in 26 Saisons, aus Hobbys etwa einmal in 70 Saisons je Spieler mit dem Hobby. Meldung über den Spieler ohne Führerschein: etwa 0,4-mal je Saison während des Entzugs.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Schüler und Anführer einer Gruppe teilten sich einen Merker; Abitur mehrfach bestanden'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Schüler und Anführer einer Gruppe teilten sich einen Merker; Abitur mehrfach bestanden'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Der Merker für Spieler, die noch zur Schule gehen, und der Merker »Anführer einer Gruppe« benutzten dasselbe Bit. Ein Schüler mit einem wohlgesinnten Klassenlehrer galt dadurch als Anführer einer Gruppe und umgekehrt. Nach der Meldung über das bestandene Abitur wurde zudem nicht vermerkt, dass die Schule beendet ist; die Meldung und die übrigen Schul-Meldungen konnten sich wiederholen.'
        Korrektur = 'Der Schüler-Merker liegt auf eigenen Bits. Nach dem Abitur gilt die Schule als beendet.'
        Auswirkung = 'In bestehenden Spielständen beginnen Schüler ohne Merker; die Meldung über den Klassenlehrer kann bei ihnen einmal erneut erscheinen.'
        Haeufigkeit = 'Abitur: etwa einmal in 240 Saisons je Schüler im Kader (nur im Juni).' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Enttarnter Spitzel blieb Spitzel'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Enttarnter Spitzel blieb Spitzel'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Nach der Meldung, der Spitzel werde dem Manager ab jetzt nichts mehr sagen, blieb der Spieler als Spitzel vermerkt; er konnte weiter Verdächtige melden, und die Enttarnung mit ihrem Abzug für den ganzen Kader konnte sich wiederholen.'
        Korrektur = 'Der Vermerk wird bei der Enttarnung gelöscht.'
        Auswirkung = 'Der Spieler ist nach der Enttarnung kein Spitzel mehr; der Manager kann einen neuen bestimmen.'
        Haeufigkeit = 'Etwa einmal in 6 Saisons, solange ein Spieler als Spitzel eingesetzt ist.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Ereignis »Kein Weihnachtsgeschenk« meldete sich als nicht eingetreten'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Ereignis »Kein Weihnachtsgeschenk« meldete sich als nicht eingetreten'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Nach der Meldung gab das Ereignis an die Ereignisverteilung zurück, es sei nichts geschehen.'
        Korrektur = 'Es meldet sich wie die übrigen Ereignisse als eingetreten.'
        Auswirkung = 'Betrifft nur die Ereignisverteilung dieses Tages.'
        Haeufigkeit = 'Praktisch nie: nur am 24. Dezember und nur bei einem verheirateten Spieler (rechnerisch einmal in mehreren tausend Saisons).' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Konditionsbonus des privaten Trainers wirkte nicht'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Konditionsbonus des privaten Trainers wirkte nicht'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Engagiert ein Spieler privat einen Trainer, meldet das Spiel einen Konditionsbonus von 5 %. Der Bonus wurde beim Spieler vermerkt und angezeigt, aber nie gerechnet.'
        Korrektur = 'Spieler mit privatem Trainer haben fünf Punkte mehr Kondition (höchstens 100), entsprechend dem Abzug von fünf Punkten bei Rauchern.'
        Auswirkung = 'Betrifft Anzeige und Berechnung der Kondition dieser Spieler, auch in bestehenden Spielständen.'
        Haeufigkeit = 'Ein Spieler engagiert etwa einmal in 9 Saisons einen privaten Trainer.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Angekündigtes Karriereende fand nicht statt'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Angekündigtes Karriereende fand nicht statt'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Nach der Meldung, ein Spieler beende seine Karriere, um sich ganz seiner Computerfirma zu widmen, blieb er im Kader.'
        Korrektur = 'Der Spieler scheidet nach der Meldung aus, wie bei den übrigen Meldungen über ein Karriereende.'
        Auswirkung = 'Der Spieler verlässt den Kader endgültig und ohne Ablöse. Betrifft nur Spieler der eigenen Mannschaft, deren Firma die letzte Stufe erreicht hat.'
        Haeufigkeit = 'Praktisch nie: Die Firma eines Spielers muss über mehrere seltene Ereignisse die letzte Stufe erreichen.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Die Affäre eines verheirateten Spielers konnte nie auffliegen'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Die Affäre eines verheirateten Spielers konnte nie auffliegen'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Nach der Meldung über eine heimliche Affäre sind vier Folgemeldungen vorgesehen, in denen die Ehefrau dahinterkommt. Sie setzen einen Vermerk »Affäre läuft« voraus, der nie gesetzt wurde; die Meldungen kamen deshalb nie. In einer von ihnen wäre außerdem der Name der Freundin falsch gewesen, in einer anderen waren die Namen vertauscht.'
        Korrektur = 'Der Vermerk wird mit dem Beginn der Affäre gesetzt; die Namen stimmen.'
        Auswirkung = 'Bei verheirateten Spielern der eigenen Mannschaft kann eine neue Affäre auffliegen, mit den vorgesehenen Folgen (Abzug bei der Motivation, Ende der Affäre, Ehekrise bis zur Scheidung). Affären aus bestehenden Spielständen sind nicht betroffen.'
        Haeufigkeit = 'Eine Affäre beginnt bei verheirateten Spielern etwa einmal in 4 Saisons. Solange sie läuft, erscheint etwa 2,3-mal je Saison eine der vier Folgemeldungen.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Meldungen rund um die Ehefrau eines Spielers kamen praktisch nie'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Meldungen rund um die Ehefrau eines Spielers kamen praktisch nie'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Die Meldungen über die Ehefrau (Besuch der Schwiegermutter, neue Haarfarbe, Banküberfall, Auszug mit dem Kind, vergessenes Weihnachtsgeschenk) konnten nur Spieler treffen, die verheiratet sind und zugleich eine Affäre haben, obwohl nur eine einzige dieser Meldungen von einer Affäre handelt.'
        Korrektur = 'Für diese Meldungen genügt es, dass der Spieler verheiratet ist.'
        Auswirkung = 'Bei verheirateten Spielern der eigenen Mannschaft erscheint etwa eine dieser Meldungen je Saison; sie verändern wie vorgesehen Teilwerte der Motivation.'
        Haeufigkeit = 'Je Meldung etwa einmal in 4 Saisons (Banküberfall: einmal in 13 Saisons), sofern ein verheirateter Spieler im Kader steht.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Zwei Meldungen zu Computerspielen als Hobby kamen nie'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Zwei Meldungen zu Computerspielen als Hobby kamen nie'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Von vier vorgesehenen Meldungen wurden nur zwei ausgelost. Es fehlten die Meldung, die Ehefrau ziehe wegen eines Computerspiels zu ihren Eltern, und die Meldung über den Armbruch bei Aufnahmen für ein Computerspiel.'
        Korrektur = 'Alle vier Meldungen werden ausgelost.'
        Auswirkung = 'Die beiden neuen Meldungen wirken wie vorgesehen (Abzug bei der Motivation; drei Wochen Verletzung). Die beiden bisherigen Meldungen erscheinen entsprechend seltener.'
        Haeufigkeit = 'Je Meldung etwa einmal in 40 Saisons je Spieler mit dem zugehörigen Hobby.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Zwei Gründe für eine Bauverzögerung im Stadion kamen nie'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Zwei Gründe für eine Bauverzögerung im Stadion kamen nie'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Von zwölf vorgesehenen Gründen wurden nur zehn ausgelost; »Fanblockade« und »schlechtes Wetter« fehlten.'
        Korrektur = 'Alle zwölf Gründe werden ausgelost.'
        Auswirkung = 'Nur der genannte Grund; Häufigkeit und Dauer der Verzögerungen sind unverändert.'
        Haeufigkeit = 'Bei 2 von 12 Bauverzögerungen wird einer der beiden Gründe genannt.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Meldung »… veröffentlicht ein Handbuch für Fußballprofis« kam nie'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Meldung »… veröffentlicht ein Handbuch für Fußballprofis« kam nie'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Von vier vorgesehenen Meldungen wurden nur drei ausgelost.'
        Korrektur = 'Alle vier werden ausgelost.'
        Auswirkung = 'Die neue Meldung hat keine Wirkung; die drei bisherigen erscheinen entsprechend seltener.'
        Haeufigkeit = 'Je Spieler mit dem zugehörigen Hobby etwa einmal in 90 Saisons.' }
-    @{ Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung (abwählbar)'; Seit = '1.45'; Titel = 'Hinweis vor Vertragsverhandlungen mit jungen Spielern kam nie'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.45'; Titel = 'Hinweis vor Vertragsverhandlungen mit jungen Spielern kam nie'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Der Hinweis, der Spielervermittler wolle den jungen Spieler noch eine Weile beim Verein lassen, war an eine Altersbedingung geknüpft, die an ihrer Stelle nie erfüllt sein konnte.'
        Korrektur = 'Die Bedingung steht an der richtigen Stelle.'
        Auswirkung = 'Junge Stammspieler unter 20 mit Spielervermittler erhalten diesen Hinweis statt der Forderung nach einer Ausstiegsklausel.'
        Haeufigkeit = 'Bei jeder Vertragsverhandlung mit einem Spielervermittler, wenn der Spieler jünger als 20 ist und mehr als 10 Einsätze in der Saison hat.' }
-    @{ Bereich = 'Allgemein'; Art = 'allgemein'; Seit = '1.47'; Titel = 'Versionsangabe 1.47'
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.48'; Titel = 'Anschlag auf einen Spieler: Fischvergiftung wurde als Ermüdungsbruch eingetragen'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
+       Fehler = 'Im Spiel mit mehreren Managern kann ein Manager einen Spieler eines anderen Managers verletzen lassen. In einem der beiden möglichen Fälle meldet das Spiel »… hat sich eine Fischvergiftung zugezogen und fällt drei Wochen aus«, eingetragen wurde jedoch die Verletzung »Ermüdungsbruch« mit 112 Tagen Ausfall.'
+       Korrektur = 'Eingetragen wird die Verletzung »Fischvergiftung« mit 21 Tagen Ausfall, wie in der Meldung angegeben.'
+       Auswirkung = 'Betrifft nur das Spiel mit mehreren Managern. Der zweite Fall (Sturz auf der Rolltreppe, vier Wochen) und die übrigen Folgen eines Anschlags sind unverändert.'
+       Haeufigkeit = 'Bei jedem Anschlag dieser Art in etwa 4 von 10 Fällen.' }
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.48'; Titel = 'Ereignis »Malariainfektion«: möglicher Absturz, wenn kein Spieler ausgelost wurde'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
+       Fehler = 'Das Ereignis lost einen nicht verletzten Spieler aus. Ist der ausgeloste Spieler gerade abwesend, zum Beispiel bei der Nationalmannschaft, liefert die Auslosung keinen Spieler. Das Ereignis verwendete das Ergebnis ohne Prüfung; das Programm konnte dabei abstürzen.'
+       Korrektur = 'Wird kein Spieler ausgelost, findet das Ereignis an diesem Tag nicht statt, wie bei den übrigen nicht erfüllten Bedingungen des Ereignisses.'
+       Auswirkung = 'Ist ein Spieler ausgelost, verläuft das Ereignis unverändert.'
+       Haeufigkeit = 'Das Ereignis kommt nur für deutsche Vereine und in den ersten 31 Tagen einer Saison in Frage, etwa einmal in 70 bis 90 Saisons; der fehlerhafte Fall ist darunter selten.' }
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.48'; Titel = 'Ereignis »Wechselabsichten unterstellt«: möglicher Absturz, wenn kein Spieler ausgelost wurde'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
+       Fehler = 'Das Ereignis lost einen Spieler des Kaders aus. Ist der ausgeloste Spieler gerade abwesend, zum Beispiel bei der Nationalmannschaft, liefert die Auslosung keinen Spieler. Das Ereignis verwendete das Ergebnis ohne Prüfung; das Programm konnte dabei abstürzen.'
+       Korrektur = 'Wird kein Spieler ausgelost, findet das Ereignis an diesem Tag nicht statt, wie bei den übrigen nicht erfüllten Bedingungen des Ereignisses.'
+       Auswirkung = 'Ist ein Spieler ausgelost, verläuft das Ereignis unverändert.'
+       Haeufigkeit = 'Das Ereignis kommt etwa einmal in 30 Saisons; in den geprüften Spielständen waren im Mittel 4 % der Spieler abwesend.' }
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.48'; Titel = 'Ereignis »noch immer kein neuer Vertrag«: möglicher Absturz, wenn kein Spieler ausgelost wurde'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
+       Fehler = 'Das Ereignis lost in bis zu fünf Versuchen einen Spieler mit auslaufendem Vertrag aus. Ist der ausgeloste Spieler gerade abwesend, zum Beispiel bei der Nationalmannschaft, liefert die Auslosung keinen Spieler. Das Ereignis verwendete das Ergebnis ohne Prüfung; das Programm konnte dabei abstürzen.'
+       Korrektur = 'Wird kein Spieler ausgelost, folgt der nächste Versuch, wie wenn der ausgeloste Spieler die Bedingungen nicht erfüllt.'
+       Auswirkung = 'Die Zahl der Versuche und die Bedingungen des Ereignisses sind unverändert.'
+       Haeufigkeit = 'Das Ereignis kommt nur im Mai und Juni in Frage, etwa einmal in 60 bis 80 Saisons; der fehlerhafte Fall ist darunter selten, bei Welt- und Europameisterschaften häufiger.' }
+    @{ Modul = 'L'; Bereich = 'Meldungen und Ereignisse: Wirkung'; Art = 'Berechnung'; Seit = '1.48'; Titel = 'Termin nach mehreren Trainingslagern: möglicher Absturz, wenn kein Spieler ausgelost wurde'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
+       Fehler = 'Beginnt innerhalb weniger Monate das vierte Trainingslager, kann das Spiel vor dem 42. Tag der Saison einen Termin mit einem ausgelosten Spieler anlegen. Ist der ausgeloste Spieler gerade abwesend, zum Beispiel bei der Nationalmannschaft, liefert die Auslosung keinen Spieler. Das Ereignis verwendete das Ergebnis ohne Prüfung; das Programm konnte dabei abstürzen.'
+       Korrektur = 'Wird kein Spieler ausgelost, wird kein Termin angelegt.'
+       Auswirkung = 'Ist ein Spieler ausgelost, verläuft das Ereignis unverändert.'
+       Haeufigkeit = 'Nur beim vierten Trainingslager kurz nacheinander, dann in 1 von 15 Fällen; praktisch nie.' }
+    @{ Modul = 'A'; Bereich = 'Ansprache vor dem Spiel'; Art = 'Eigene Option'; Seit = '1.49'; Titel = 'Ansprache vor dem Spiel: Wirkung auf Abwehr und Angriff wurde nie angewendet'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
+       Fehler = 'Für jede Ansprache vor dem Spiel ist im Programm hinterlegt, um wie viel Prozent sie Abwehr und Angriff der Mannschaft verändert, bei drei Ansprachen auch eine Taktikvorgabe. Die Routine, die diese Werte anwendet, wird vom Programm nie aufgerufen. Eine passende Ansprache bewirkte deshalb nur, dass eine Unterschätzung des Gegners aufgehoben wurde; »Wir werden heute offensiv spielen.« stellt außerdem die Spielweise um.'
+       Korrektur = 'Nach jeder Berechnung der Mannschaftsstärke während des Spiels wird die hinterlegte Wirkung der gehaltenen Ansprache angewendet, für beide Mannschaften. Die Taktikvorgabe wird einmal bei der Ansprache gesetzt; eine spätere Änderung im Taktikfenster bleibt erhalten.'
+       Auswirkung = 'Nur nach einer passenden Ansprache: Abwehr und Angriff steigen meist um 3 bis 5 Prozent, bei einzelnen Ansprachen um bis zu 15 Prozent. Einige Ansprachen verschieben das Gewicht, zum Beispiel »Ich erwarte heute Tore, Tore, Tore« (Angriff +10, Abwehr −10 Prozent); »Ein Unentschieden genügt heute« wirkt nur, solange die Mannschaft nicht zurückliegt. Unpassende Ansprachen bleiben ohne Abzug. Das Programm enthielt die Routine bereits; sie war nicht angeschlossen.'
+       Haeufigkeit = 'Bei jedem Spiel nach einer passenden Ansprache des Managers.' }
+    @{ Modul = 'S'; Bereich = 'Spielerinfo-Optimierungen'; Art = 'Eigene Option'; Seit = '1.50'; Titel = 'Spielerinfo, »Bisherige Vereine«: Einsätze und Tore aus allen Wettbewerben'
+       LFehler = 'Bisher'; LKorrektur = 'Änderung'
+       Fehler = 'Die Tabelle zählte je Verein nur die Ligaspiele und die Ligatore.'
+       Korrektur = 'Pokal- und Europapokalspiele und die dort erzielten Tore werden beim aktuellen Verein mitgezählt.'
+       Auswirkung = 'Nur die Anzeige. Gezählt wird ab der Installation; frühere Vereine und bisherige Spiele behalten ihre Ligazahlen. Die Summe der Vereine stimmt danach nicht mehr mit den Ligazeilen der Seite »Historisch« überein, die unverändert nur Ligaspiele zeigen.'
+       Haeufigkeit = '' }
+    @{ Modul = 'S'; Bereich = 'Spielerinfo-Optimierungen'; Art = 'Eigene Option'; Seit = '1.50'; Titel = 'Spielerinfo, Seite »Saison«: »Einsätze« mit allen Pflichtspielen'
+       LFehler = 'Bisher'; LKorrektur = 'Änderung'
+       Fehler = 'Das Feld »Einsätze« zeigte nur die Ligaspiele der Saison.'
+       Korrektur = 'Das Feld zeigt die Einsätze in Liga, Pokal und Europapokal zusammen und dahinter die Ligaspiele, zum Beispiel »30 (Liga 23)«. Dafür wird das Feld in der Datei deb\MeineDialoge.rch verbreitert.'
+       Auswirkung = 'Nur die Anzeige. Die Europapokal-Einsätze der Saison stimmen in laufenden Spielständen ab dem nächsten Saisonwechsel. Liegt die Datei deb\MeineDialoge.rch in einer abweichenden Fassung vor, bleibt das Feld schmal und der Text kann abgeschnitten erscheinen.'
+       Haeufigkeit = '' }
+    @{ Modul = 'SW'; Bereich = 'Auf- und Abwertungen'; Art = 'Eigene Option'; Seit = '1.50'; Titel = 'Europapokal-Einsätze der Saison wurden nie zurückgesetzt'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
+       Fehler = 'Das Programm führt für jeden Spieler die Europapokal-Einsätze der Saison. Es verwendet sie bei der einsatzbedingten Aufwertung, bei zwei Ereignissen und überall, wo es die Einsätze der Saison je Wettbewerb abfragt. Der Zähler wurde aber weder zum Saisonwechsel noch beim Vereinswechsel zurückgesetzt und enthielt deshalb die Einsätze der ganzen Laufbahn.'
+       Korrektur = 'Der Zähler wird wie die Zähler für Liga und Pokal zum Saisonwechsel, beim Vereinswechsel und beim Transfer aus einem anderen Land zurückgesetzt. Die Einsätze der Laufbahn führt das Programm getrennt; sie bleiben unverändert.'
+       Auswirkung = 'Die einsatzbedingte Aufwertung (Stärke 1 bis 6, nur Vereine menschlicher Manager) rechnet mit den Europapokal-Einsätzen der Saison; Spieler mit vielen früheren Europapokal-Einsätzen werden nicht mehr bevorzugt. In laufenden Spielständen stimmt der Zähler ab dem nächsten Saisonwechsel. Die Korrektur wird mit jeder der beiden Optionen »Spielerinfo-Optimierungen« und »Auf- und Abwertungen« installiert.'
+       Haeufigkeit = '' }
+    @{ Modul = 'W'; Bereich = 'Auf- und Abwertungen'; Art = 'Eigene Option'; Seit = '1.50'; Titel = 'Abwertung »keine Spielpraxis«: Pokal- und Europapokal-Einsätze zählen mit (Anpassung)'
+       LFehler = 'Bisher'; LKorrektur = 'Änderung'
+       Fehler = 'Die Abwertung zum Saisonende zählte bei Spielern ab Stärke 11 nur Ligaspiele, bei schwächeren Spielern Liga und Pokal, Europapokalspiele nie. Die einsatzbedingte Aufwertung zählt dagegen alle drei Wettbewerbe. Das Programm arbeitete hier wie angelegt; es handelt sich um eine Anpassung der Spielregel, nicht um eine Fehlerkorrektur.'
+       Korrektur = 'Alle drei Prüfungen zählen die Einsätze der Saison in Liga, Pokal und Europapokal. Die Schwellen bleiben unverändert: kein Einsatz; nur Einwechslungen und weniger als fünf Einsätze; ab Stärke 11 weniger Einsätze als ein Drittel der Ligaspieltage. Auch die Ausnahmen für Torhüter bleiben.'
+       Auswirkung = 'Betrifft nur Vereine menschlicher Manager und Spieler ab 20 Jahren. Es gibt weniger Abwertungen als bisher, nie mehr: Wer die Schwelle mit Pokal- und Europapokalspielen erreicht, wird nicht mehr abgewertet. Einwechslungen zählt das Programm nur in der Liga; ein Pokal- oder Europapokalspiel gilt deshalb nicht als bloße Einwechslung. Alle anderen Auf- und Abwertungen (Alter, Form, Tore, Boni) bleiben unverändert.'
+       Haeufigkeit = '' }
+    @{ Modul = 'B'; Bereich = 'Allgemein'; Art = 'allgemein'; Seit = '1.50'; Titel = 'Versionsangabe 1.50'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = ''
-       Korrektur = 'Die Versionsangabe des Spiels lautet 1.47.'
+       Korrektur = 'Die Versionsangabe des Spiels lautet 1.50.'
        Auswirkung = 'An der Versionsangabe ist die installierte Fassung des Patches erkennbar.'
        Haeufigkeit = '' }
-    @{ Bereich = 'Darstellung'; Art = 'optional'; Seit = '1.41'; Titel = 'Eingabeverzögerung nach Mausklicks (optional, nur GOG-Ausgabe)'
+    @{ Modul = 'D'; Bereich = 'Darstellung'; Art = 'Eigene Option'; Seit = '1.41'; Titel = 'Eingabeverzögerung nach Mausklicks (nur GOG-Ausgabe)'
+       LFehler = 'Fehler'; LKorrektur = 'Korrektur'
        Fehler = 'Mit aktuellen Grafikkarten kann das Spiel nach jedem Mausklick 2 bis 3 Sekunden verzögert reagieren (festgestellt mit einer Radeon RX 6800 XT). Die ddraw.dll der GOG-Ausgabe schaltet auf eine langsame Verarbeitung im Hauptprozessor um, wenn der Grafiktreiber eine bestimmte Fähigkeit nicht meldet.'
        Korrektur = 'Die Umschaltung unterbleibt (Komponente »Angepasste ddraw.dll«).'
-       Auswirkung = 'Auf Systemen ohne dieses Verhalten bleibt die Anpassung ohne Wirkung. Geprüft wurde sie in der 2D-Oberfläche des Spiels. Treten Darstellungsfehler auf, kann die Option abgewählt werden; die Datei wird dann auf ihren ursprünglichen Stand zurückgesetzt.'
+       Auswirkung = 'Auf Systemen ohne dieses Verhalten bleibt die Anpassung ohne Wirkung. Geprüft wurde sie in der 2D-Oberfläche des Spiels. Treten Darstellungsfehler auf, kann die Option abgewählt werden; die Datei wird dann auf ihren ursprünglichen Stand zurückgesetzt. Die Komponente ist nicht mit der HD-Modifikation »Anstoss 3 HD + UI Update« verträglich.'
        Haeufigkeit = '' }
 )
 
@@ -707,6 +901,7 @@ function SaqText($z) {
 }
 
 $KeinZugriff = "Auf den Installationsordner kann nicht schreibend zugegriffen werden. Bitte starten Sie die Datei Anstoss3-Patch-$Version.cmd über das Kontextmenü mit der Option »Als Administrator ausführen«."
+$OptionName = @{ A = 'Ansprache vor dem Spiel'; S = 'Spielerinfo-Optimierungen'; W = 'Auf- und Abwertungen' }
 function FehlerText($fehler) {
     $e = $fehler.Exception
     while ($e.InnerException) { $e = $e.InnerException }
@@ -762,20 +957,25 @@ function ExeText($z) {
     if ($z.Status -eq 'fremd') { return 'anstoss3.exe: Unbekannte Dateifassung. Der Patch setzt Version 1.40 voraus; die Datei wird nicht verändert.' }
     if ($z.Status -eq 'original') { return 'anstoss3.exe: Version 1.40, Fehler-Patch nicht installiert.' }
     $l = $z.Gruppe['L']
+    $mitA = ''
+    $da = @(foreach ($g in 'A', 'S', 'W') { if ($z.Gruppe[$g].Status -eq 'fertig') { "»$($OptionName[$g])«" } })
+    $halb = @(foreach ($g in 'A', 'S', 'W') { if ($z.Gruppe[$g].Status -eq 'teilweise') { "»$($OptionName[$g])«" } })
+    if ($da.Count -gt 0) { $mitA += " Installierte Optionen: $($da -join ', ')." }
+    if ($halb.Count -gt 0) { $mitA += " Unvollständig installiert: $($halb -join ', ')." }
     if ($z.Gruppe['B'].Status -eq 'fertig') {
-        if ($l.Status -eq 'fertig') { return "anstoss3.exe: Patch $Version ist installiert, einschließlich der Berechnungskorrekturen und -änderungen." }
-        if ($l.Status -eq 'original') { return "anstoss3.exe: Patch $Version ist installiert, ohne die Berechnungskorrekturen und -änderungen." }
-        return "anstoss3.exe: Patch $Version ist installiert; die Berechnungskorrekturen und -änderungen sind unvollständig ($($l.Neu) von $($l.Gesamt) Änderungen)."
+        if ($l.Status -eq 'fertig') { return "anstoss3.exe: Patch $Version ist installiert, einschließlich der Berechnungskorrekturen und -änderungen.$mitA" }
+        if ($l.Status -eq 'original') { return "anstoss3.exe: Patch $Version ist installiert, ohne die Berechnungskorrekturen und -änderungen.$mitA" }
+        return "anstoss3.exe: Patch $Version ist installiert; die Berechnungskorrekturen und -änderungen sind unvollständig ($($l.Neu) von $($l.Gesamt) Änderungen).$mitA"
     }
-    if ($z.Vorversion) { return "anstoss3.exe: Patch $($z.Vorversion) ist installiert ($($z.Neu) von $($z.Gesamt) Änderungen der Version $Version). »Installieren« aktualisiert auf Version $Version." }
-    return "anstoss3.exe: Der Patch ist unvollständig installiert ($($z.Neu) von $($z.Gesamt) Änderungen). Mit »Installieren« wird Version $Version vollständig installiert."
+    if ($z.Vorversion) { return "anstoss3.exe: Patch $($z.Vorversion) ist installiert ($($z.Neu) von $($z.Gesamt) Änderungen der Version $Version). »Auswahl installieren« aktualisiert auf Version $Version." }
+    return "anstoss3.exe: Der Patch ist unvollständig installiert ($($z.Neu) von $($z.Gesamt) Änderungen). Mit »Auswahl installieren« wird Version $Version vollständig installiert."
 }
 function RchText($z) {
     switch ($z.Status) {
         'fehlt'     { 'deb\MeineDialoge.rch: Nicht vorhanden. Die Spaltenüberschrift der Tagesform bleibt »Form«.' }
         'original'  { 'deb\MeineDialoge.rch: Originalfassung.' }
-        'fertig'    { 'deb\MeineDialoge.rch: Die Anpassung ist installiert.' }
-        'teilweise' { 'deb\MeineDialoge.rch: Die Anpassung ist unvollständig installiert.' }
+        'fertig'    { 'deb\MeineDialoge.rch: Alle Anpassungen sind installiert (Überschrift der Tagesform, Feld »Einsätze« der Spielerinfo).' }
+        'teilweise' { 'deb\MeineDialoge.rch: Angepasst (ohne das breitere Feld »Einsätze« der Option »Spielerinfo-Optimierungen« oder unvollständig).' }
         default     { 'deb\MeineDialoge.rch: Unbekannte Fassung, wird nicht verändert. Die Spaltenüberschrift der Tagesform bleibt »Form«.' }
     }
 }
@@ -797,13 +997,15 @@ function LogikAbgewaehlt($z) {
 }
 
 # Führt Installation oder Deinstallation aus und gibt die Meldungen zurück.
-function Ausfuehren([string]$ordner, [bool]$mitDdraw, [bool]$mitLogik, [bool]$entfernen) {
+# $wahl: gewählte Module (L, A, S, W, D -> $true / $false).
+function Ausfuehren([string]$ordner, $wahl, [bool]$entfernen) {
     $m = New-Object System.Collections.ArrayList
     if (SpielLaeuft) { throw 'ANSTOSS 3 wird derzeit ausgeführt. Bitte beenden Sie das Spiel und wiederholen Sie den Vorgang.' }
     $ze = Zustand $ordner $Exe; $zr = Zustand $ordner $Rch; $zd = Zustand $ordner $Dd; $zs = SaqZustand $ordner
     if ($ze.Status -eq 'fehlt') { throw 'Im angegebenen Ordner wurde keine anstoss3.exe gefunden.' }
     if ($ze.Status -eq 'fremd') { throw 'Die Datei anstoss3.exe entspricht nicht Version 1.40 oder wurde anderweitig verändert. Es wurden keine Änderungen vorgenommen.' }
-    $an = @{ B = 'neu'; L = 'neu' }; $aus = @{ B = 'original'; L = 'original' }
+    $an = @{ B = 'neu' }
+    $aus = @{ B = 'original'; L = 'original'; A = 'original'; S = 'original'; W = 'original'; E = 'original' }
     if ($entfernen) {
         [void]$m.Add((Anwenden $ordner $Exe $aus $false))
         if (Geaendert $zr) { [void]$m.Add((Anwenden $ordner $Rch $aus $false)) }
@@ -811,22 +1013,28 @@ function Ausfuehren([string]$ordner, [bool]$mitDdraw, [bool]$mitLogik, [bool]$en
         if (Geaendert $zs) { [void]$m.Add((SaqAnwenden $ordner 'original' $false)) }
         [void]$m.Add('Die Deinstallation ist abgeschlossen.')
     } else {
-        $sollExe = @{ B = 'neu'; L = 'neu' }
-        if (-not $mitLogik) { $sollExe.L = 'original' }
+        $sollExe = @{ B = 'neu' }
+        foreach ($g in 'L', 'A', 'S', 'W') { if ($wahl[$g]) { $sollExe[$g] = 'neu' } else { $sollExe[$g] = 'original' } }
+        # gemeinsame Stellen von »Spielerinfo-Optimierungen« und »Auf- und Abwertungen«
+        if ($wahl['S'] -or $wahl['W']) { $sollExe['E'] = 'neu' } else { $sollExe['E'] = 'original' }
         [void]$m.Add((Anwenden $ordner $Exe $sollExe $true))
-        if ($zr.Status -eq 'fehlt' -or $zr.Status -eq 'fremd') { [void]$m.Add((RchText $zr)) }
-        else { [void]$m.Add((Anwenden $ordner $Rch $an $true)) }
+        if ($zr.Status -eq 'fehlt' -or $zr.Status -eq 'fremd') {
+            [void]$m.Add((RchText $zr))
+            if ($wahl['S']) { [void]$m.Add('deb\MeineDialoge.rch: Das Feld »Einsätze« der Spielerinfo wurde nicht verbreitert; sein Text kann abgeschnitten erscheinen.') }
+        } else { [void]$m.Add((Anwenden $ordner $Rch @{ B = 'neu'; S = $sollExe['S'] } $true)) }
         if ($zs.Status -eq 'fehlt' -or $zs.Status -eq 'fremd') { [void]$m.Add((SaqText $zs)) }
         else { [void]$m.Add((SaqAnwenden $ordner 'neu' $true)) }
         if ($zd.Status -eq 'fehlt' -or $zd.Status -eq 'fremd') {
-            if ($mitDdraw) { [void]$m.Add((DdText $zd)) }
-        } elseif ($mitDdraw) {
+            if ($wahl['D']) { [void]$m.Add((DdText $zd)) }
+        } elseif ($wahl['D']) {
             [void]$m.Add((Anwenden $ordner $Dd $an $true))
         } elseif ($zd.Status -ne 'original') {
             [void]$m.Add((Anwenden $ordner $Dd $aus $false))
         }
-        if ($mitLogik) { [void]$m.Add("Die Installation von Patch $Version ist abgeschlossen (einschließlich der Berechnungskorrekturen und -änderungen).") }
-        else { [void]$m.Add("Die Installation von Patch $Version ist abgeschlossen (ohne die Berechnungskorrekturen und -änderungen).") }
+        if ($wahl['L']) { $was = 'einschließlich der Berechnungskorrekturen und -änderungen' } else { $was = 'ohne die Berechnungskorrekturen und -änderungen' }
+        $mit = @(foreach ($g in 'A', 'S', 'W') { if ($wahl[$g]) { "»$($OptionName[$g])«" } })
+        if ($mit.Count -gt 0) { $was += "; Optionen: $($mit -join ', ')" } else { $was += '; ohne weitere Optionen' }
+        [void]$m.Add("Die Installation von Patch $Version ist abgeschlossen ($was).")
     }
     return $m
 }
@@ -837,7 +1045,8 @@ if ($Still) {
         if (-not $Ordner) { $Ordner = SpielSuchen }
         if (-not $Ordner) { throw 'Der Installationsordner wurde nicht gefunden. Bitte geben Sie ihn mit -Ordner an.' }
         "Installationsordner: $Ordner"
-        Ausfuehren $Ordner ([bool]$Ddraw) (-not [bool]$OhneSpiellogik) ([bool]$Entfernen)
+        $wahl = @{ L = (-not [bool]$OhneSpiellogik); A = [bool]$MitAnsprachen; S = [bool]$MitSpielerinfo; W = [bool]$MitAufAbwertung; D = [bool]$Ddraw }
+        Ausfuehren $Ordner $wahl ([bool]$Entfernen)
         exit 0
     } catch {
         FehlerText $_
@@ -845,129 +1054,189 @@ if ($Still) {
     }
 }
 
-# ---------- Fenster ----------
+# ---------- Fenster (Launcher) ----------
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 [System.Windows.Forms.Application]::EnableVisualStyles()
 
+function Farbe([int]$r, [int]$g, [int]$b) { return [System.Drawing.Color]::FromArgb($r, $g, $b) }
+$Gruen = Farbe 0 122 61; $GruenDunkel = Farbe 0 92 46; $GruenHell = Farbe 232 245 236; $GruenText = Farbe 214 240 224
+$Weiss = [System.Drawing.Color]::White; $Dunkel = Farbe 33 37 41; $Grau = Farbe 108 117 125
+$Linie = Farbe 222 226 230; $Flaeche = Farbe 248 249 250; $Warnung = Farbe 176 96 0
+
 $Schrift = New-Object System.Drawing.Font('Segoe UI', 9)
-$Fett = New-Object System.Drawing.Font('Segoe UI', 9, [System.Drawing.FontStyle]::Bold)
+$Fett = New-Object System.Drawing.Font('Segoe UI', 9.75, [System.Drawing.FontStyle]::Bold)
 $Gross = New-Object System.Drawing.Font('Segoe UI', 12, [System.Drawing.FontStyle]::Bold)
+$Titel = New-Object System.Drawing.Font('Segoe UI', 20, [System.Drawing.FontStyle]::Bold)
+$Unter = New-Object System.Drawing.Font('Segoe UI', 10)
 
+$Breite = 1000                                                    # Breite der Fensterfläche
 $f = New-Object System.Windows.Forms.Form
-$f.Text = "ANSTOSS 3 - Inoffizieller Patch $Version"
-$f.ClientSize = New-Object System.Drawing.Size(1040, 860)
+$f.Text = "ANSTOSS 3 Launcher - Inoffizieller Patch $Version"
 $f.StartPosition = 'CenterScreen'
-$f.FormBorderStyle = 'Sizable'
-$f.MinimumSize = New-Object System.Drawing.Size(860, 640)
-$f.Font = $Schrift
+$f.FormBorderStyle = 'FixedSingle'; $f.MaximizeBox = $false
+$f.Font = $Schrift; $f.BackColor = $Weiss; $f.ForeColor = $Dunkel
 
-# $anker: Seiten, an denen das Element beim Vergrößern des Fensters hängt
-function Neu($typ, $x, $y, $w, $h, $text, $anker = 'Top,Left') {
+function Neu($typ, $x, $y, $w, $h, $text, $eltern = $f) {
     $c = New-Object "System.Windows.Forms.$typ"
     $c.Location = New-Object System.Drawing.Point($x, $y)
     $c.Size = New-Object System.Drawing.Size($w, $h)
     if ($null -ne $text) { $c.Text = $text }
-    $c.Anchor = [System.Windows.Forms.AnchorStyles]$anker
-    $f.Controls.Add($c)
+    $eltern.Controls.Add($c)
     return $c
 }
-
-$kopf = Neu 'Label' 16 12 1008 24 "ANSTOSS 3 - Inoffizieller Patch $Version" 'Top,Left,Right'
-$kopf.Font = $Gross
-[void](Neu 'Label' 16 40 1008 18 'Behebt Programmfehler der Version 1.40. Es werden ausschließlich einzelne Stellen und Texte vorhandener Dateien geändert; zuvor werden Sicherungskopien angelegt.' 'Top,Left,Right')
-
-[void](Neu 'Label' 16 68 400 18 'Installationsordner:')
-$tb = Neu 'TextBox' 16 88 880 24 '' 'Top,Left,Right'
-$suche = Neu 'Button' 904 86 120 27 'Durchsuchen ...' 'Top,Right'
-$lblExe = Neu 'Label' 16 120 1008 18 '' 'Top,Left,Right'
-$lblRch = Neu 'Label' 16 140 1008 18 '' 'Top,Left,Right'
-$lblDd = Neu 'Label' 16 160 1008 18 '' 'Top,Left,Right'
-$lblSaq = Neu 'Label' 16 180 1008 18 '' 'Top,Left,Right'
-$lblBal = Neu 'Label' 16 204 1008 18 '' 'Top,Left,Right'
-$lblHd = Neu 'Label' 16 224 1008 18 '' 'Top,Left,Right'
-
-$cbL = Neu 'CheckBox' 16 252 1008 22 'Berechnungskorrekturen und -änderungen installieren (abwählbar)' 'Top,Left,Right'
-$cbL.Font = $Fett
-[void](Neu 'Label' 34 274 990 52 'Die Berechnungskorrekturen und -änderungen greifen in den Spielverlauf ein. Sie betreffen Funktionen und Ereignisse, die im Spiel angelegt sind, wegen eines Programmfehlers aber nie, zu selten oder fehlerhaft gearbeitet haben; einige Ereignisse treten dadurch erstmals oder häufiger ein. Die geschätzte Häufigkeit steht bei den Einträgen unter »Details ...«. Diese Gruppe kann abgewählt werden; die optischen Änderungen (Anzeigen, Statistiken, Texte) werden immer installiert.' 'Top,Left,Right')
-
-$cb = Neu 'CheckBox' 16 332 1008 22 'Angepasste ddraw.dll installieren (optional, nur GOG-Ausgabe; nicht zusammen mit der HD-Modifikation)' 'Top,Left,Right'
-$cb.Font = $Fett
-[void](Neu 'Label' 34 354 990 36 'Behebt eine Eingabeverzögerung von 2 bis 3 Sekunden nach Mausklicks, die mit aktuellen Grafikkarten auftreten kann. Nicht zusammen mit der HD-Modifikation »Anstoss 3 HD + UI Update« verwenden; die beiden sind nicht verträglich.' 'Top,Left,Right')
-
-$lblListe = Neu 'Label' 16 404 500 18 "Behobene Fehler ($($Eintraege.Count) Einträge)"
-$lblListe.Font = $Fett
-$lblHinweis = Neu 'Label' 424 404 600 18 'Eintrag auswählen und »Details ...« wählen oder doppelt anklicken.' 'Top,Right'
-$lblHinweis.TextAlign = 'TopRight'
-$lv = Neu 'ListView' 16 426 1008 298 $null 'Top,Bottom,Left,Right'
-$lv.View = 'Details'; $lv.FullRowSelect = $true; $lv.MultiSelect = $false; $lv.HideSelection = $false
-$lv.ShowGroups = $true; $lv.HeaderStyle = 'Nonclickable'; $lv.ShowItemToolTips = $true
-[void]$lv.Columns.Add('Behobener Fehler', 700)
-[void]$lv.Columns.Add('Art', 180)
-[void]$lv.Columns.Add('Seit Version', 90)
-$bereiche = @{}
-for ($i = 0; $i -lt $Eintraege.Count; $i++) {
-    $e = $Eintraege[$i]
-    if (-not $bereiche.ContainsKey($e.Bereich)) {
-        $g = New-Object System.Windows.Forms.ListViewGroup($e.Bereich)
-        [void]$lv.Groups.Add($g)
-        $bereiche[$e.Bereich] = $g
+# Flache Schaltfläche: $haupt = grün gefüllt, sonst weiß mit grünem Rand
+function Knopf($b, [bool]$haupt) {
+    $b.FlatStyle = 'Flat'; $b.Cursor = [System.Windows.Forms.Cursors]::Hand
+    if ($haupt) {
+        $b.BackColor = $Gruen; $b.ForeColor = $Weiss; $b.Font = $Fett
+        $b.FlatAppearance.BorderColor = $GruenDunkel; $b.FlatAppearance.MouseOverBackColor = $GruenDunkel
+    } else {
+        $b.BackColor = $Weiss; $b.ForeColor = $GruenDunkel
+        $b.FlatAppearance.BorderColor = $Gruen; $b.FlatAppearance.MouseOverBackColor = $GruenHell
     }
-    $it = New-Object System.Windows.Forms.ListViewItem($e.Titel)
-    [void]$it.SubItems.Add($e.Art)
-    [void]$it.SubItems.Add($e.Seit)
-    $it.Tag = $i
-    $it.Group = $bereiche[$e.Bereich]
-    [void]$lv.Items.Add($it)
 }
-function SpaltenAnpassen { $lv.Columns[0].Width = [Math]::Max(300, $lv.ClientSize.Width - $lv.Columns[1].Width - $lv.Columns[2].Width - 4) }
-$lv.Add_Resize({ SpaltenAnpassen })
 
-$det = Neu 'Button' 16 732 150 30 'Details ...' 'Bottom,Left'
-$det.Enabled = $false
-$ok = Neu 'Button' 554 732 150 30 'Installieren' 'Bottom,Right'
-$weg = Neu 'Button' 714 732 150 30 'Deinstallieren' 'Bottom,Right'
-$zu = Neu 'Button' 874 732 150 30 'Schließen' 'Bottom,Right'
-$log = Neu 'TextBox' 16 772 1008 72 '' 'Bottom,Left,Right'
+# Kopf: Titel und Spielstart
+$kopf = Neu 'Panel' 0 0 $Breite 88 $null
+$kopf.BackColor = $Gruen
+$t1 = Neu 'Label' 20 8 560 42 'ANSTOSS 3' $kopf
+$t1.Font = $Titel; $t1.ForeColor = $Weiss
+$t2 = Neu 'Label' 25 54 640 22 "Launcher  |  Inoffizieller Patch $Version" $kopf
+$t2.Font = $Unter; $t2.ForeColor = $GruenText
+$start = Neu 'Button' ($Breite - 24 - 210) 22 210 44 'Spiel starten' $kopf
+$start.FlatStyle = 'Flat'; $start.Cursor = [System.Windows.Forms.Cursors]::Hand; $start.Font = $Gross
+$start.BackColor = $Weiss; $start.ForeColor = $GruenDunkel
+$start.FlatAppearance.BorderSize = 0; $start.FlatAppearance.MouseOverBackColor = $GruenHell
+
+# Ordner und Zustand
+$l = Neu 'Label' 24 100 400 18 'Installationsordner'
+$l.ForeColor = $Grau
+$tb = Neu 'TextBox' 24 120 ($Breite - 48 - 252) 24 ''
+$suche = Neu 'Button' ($Breite - 24 - 244) 118 120 28 'Durchsuchen ...'
+Knopf $suche $false
+$stat = Neu 'Button' ($Breite - 24 - 118) 118 118 28 'Dateistatus ...'
+Knopf $stat $false
+$lblExe = Neu 'Label' 24 156 ($Breite - 48) 18 ''
+$lblExe.AutoEllipsis = $true
+$lblMod = Neu 'Label' 24 176 ($Breite - 48) 18 ''
+$lblMod.ForeColor = $Grau
+$tr = Neu 'Label' 24 202 ($Breite - 48) 1 ''
+$tr.BackColor = $Linie
+
+# Module: je Zeile Auswahl, Beschreibung, Zustand und die Liste der Änderungen
+$lm = Neu 'Label' 24 212 400 24 'Module'
+$lm.Font = $Gross; $lm.ForeColor = $GruenDunkel
+$cbs = @{}; $lblStatus = @{}
+$y = 244
+$breiteText = $Breite - 48 - 19 - 280
+foreach ($mo in $Module) {
+    $cbm = Neu 'CheckBox' 24 $y ($Breite - 48 - 280) 22 $mo.Titel
+    $cbm.Font = $Fett; $cbm.Tag = $mo.Key
+    if ($mo.Key -eq 'B') { $cbm.AutoCheck = $false; $cbm.Checked = $true }
+    else { $cbm.Add_Click({ $script:gesetzt[[string]$this.Tag] = $true }) }
+    $d = Neu 'Label' 43 ($y + 24) $breiteText 18 $mo.Text
+    $d.ForeColor = $Grau; $d.UseMnemonic = $false
+    $h = $d.GetPreferredSize((New-Object System.Drawing.Size($breiteText, 0))).Height
+    $d.Height = $h
+    $s = Neu 'Label' ($Breite - 24 - 268) ($y + 3) 130 20 ''
+    $s.TextAlign = 'MiddleRight'
+    $anzahl = @($Eintraege | Where-Object { $_.Modul.Contains($mo.Key) }).Count
+    $k = Neu 'Button' ($Breite - 24 - 128) $y 128 28 "Änderungen ($anzahl)"
+    Knopf $k $false
+    $k.Tag = $mo.Key
+    $k.Add_Click({ ModulZeigen ([string]$this.Tag) })
+    $cbs[$mo.Key] = $cbm; $lblStatus[$mo.Key] = $s
+    $y += 24 + $h + 14
+    $tr = Neu 'Label' 24 ($y - 6) ($Breite - 48) 1 ''
+    $tr.BackColor = $Linie
+    $y += 4
+}
+
+$y += 6
+$ok = Neu 'Button' 24 $y 220 38 'Auswahl installieren'
+Knopf $ok $true
+$weg = Neu 'Button' 254 $y 150 38 'Deinstallieren'
+Knopf $weg $false
+$zu = Neu 'Button' ($Breite - 24 - 130) $y 130 38 'Schließen'
+Knopf $zu $false
+$y += 50
+$log = Neu 'TextBox' 24 $y ($Breite - 48) 78 ''
 $log.Multiline = $true; $log.ReadOnly = $true; $log.ScrollBars = 'Vertical'; $log.TabStop = $false
+$log.BackColor = $Flaeche; $log.BorderStyle = 'FixedSingle'
+$y += 78 + 16
+$f.ClientSize = New-Object System.Drawing.Size($Breite, $y)
 
-# Ein Textabsatz im Details-Dialog; gibt die nächste freie Höhe zurück.
-function Absatz($flaeche, [int]$y, [string]$text, $schrift, [int]$breite, [int]$abstand, $farbe = $null) {
-    $l = New-Object System.Windows.Forms.Label
-    $l.UseMnemonic = $false; $l.AutoSize = $false; $l.Font = $schrift; $l.Text = $text
-    if ($farbe) { $l.ForeColor = $farbe }
-    $h = $l.GetPreferredSize((New-Object System.Drawing.Size($breite, 0))).Height
-    $l.Location = New-Object System.Drawing.Point(20, $y)
-    $l.Size = New-Object System.Drawing.Size($breite, $h)
-    $flaeche.Controls.Add($l)
-    return ($y + $h + $abstand)
+# Ein Textabsatz in der Detailfläche; gibt die nächste freie Höhe zurück.
+function Absatz($flaeche, [int]$py, [string]$text, $schrift, [int]$breite, [int]$abstand, $farbe) {
+    $ab = New-Object System.Windows.Forms.Label
+    $ab.UseMnemonic = $false; $ab.AutoSize = $false; $ab.Font = $schrift; $ab.Text = $text; $ab.ForeColor = $farbe
+    $hoehe = $ab.GetPreferredSize((New-Object System.Drawing.Size($breite, 0))).Height
+    $ab.Location = New-Object System.Drawing.Point(2, $py)
+    $ab.Size = New-Object System.Drawing.Size($breite, $hoehe)
+    $flaeche.Controls.Add($ab)
+    return ($py + $hoehe + $abstand)
 }
-# Details eines Eintrags: Fehler, Korrektur, Auswirkung. Mit $bild wird der Dialog nur als Bild gespeichert.
-function DetailsZeigen([int]$nr, [string]$bild = '') {
-    $e = $Eintraege[$nr]
+# Änderungen eines Moduls: Liste nach Fehlerart, darunter Fehler, Korrektur und Auswirkung des gewählten Eintrags.
+# Mit $bild wird der Dialog nur als Bild gespeichert.
+function ModulZeigen([string]$key, [string]$bild = '') {
+    $mo = $Module | Where-Object { $_.Key -eq $key }
+    $liste = @($Eintraege | Where-Object { $_.Modul.Contains($key) })
     $d = New-Object System.Windows.Forms.Form
-    $d.Text = "Details zum Eintrag $($nr + 1) von $($Eintraege.Count)"
-    $d.ClientSize = New-Object System.Drawing.Size(820, 600)
+    $d.Text = "Änderungen: $($mo.Titel)"
+    $d.ClientSize = New-Object System.Drawing.Size(900, 680)
     $d.StartPosition = 'CenterParent'; $d.FormBorderStyle = 'FixedDialog'
-    $d.MaximizeBox = $false; $d.MinimizeBox = $false; $d.ShowInTaskbar = $false; $d.Font = $Schrift
-    $fl = New-Object System.Windows.Forms.Panel
-    $fl.Location = New-Object System.Drawing.Point(0, 0)
-    $fl.Size = New-Object System.Drawing.Size(820, 548)
-    $fl.AutoScroll = $true; $fl.BackColor = [System.Drawing.SystemColors]::Window
-    $d.Controls.Add($fl)
-    $breite = 820 - 40 - [System.Windows.Forms.SystemInformation]::VerticalScrollBarWidth
-    $y = Absatz $fl 16 $e.Titel $Gross $breite 4
-    $y = Absatz $fl $y "$($e.Bereich)  |  $($e.Art)  |  seit Version $($e.Seit)" $Schrift $breite 16 ([System.Drawing.SystemColors]::GrayText)
-    foreach ($teil in @(@('Fehler', $e.Fehler), @('Korrektur', $e.Korrektur), @('Auswirkung', $e.Auswirkung), @('Geschätzte Häufigkeit', $e.Haeufigkeit))) {
-        if (-not $teil[1]) { continue }
-        $y = Absatz $fl $y $teil[0] $Fett $breite 2
-        $y = Absatz $fl $y $teil[1] $Schrift $breite 16
+    $d.MaximizeBox = $false; $d.MinimizeBox = $false; $d.ShowInTaskbar = $false
+    $d.Font = $Schrift; $d.BackColor = $Weiss; $d.ForeColor = $Dunkel
+    $k = Neu 'Panel' 0 0 900 60 $null $d
+    $k.BackColor = $Gruen
+    $t = Neu 'Label' 18 8 864 26 $mo.Titel $k
+    $t.Font = $Gross; $t.ForeColor = $Weiss
+    $u = Neu 'Label' 20 34 864 18 "$($liste.Count) Einträge" $k
+    $u.ForeColor = $GruenText
+    $v = Neu 'ListView' 20 72 860 222 $null $d
+    $v.View = 'Details'; $v.FullRowSelect = $true; $v.MultiSelect = $false; $v.HideSelection = $false
+    $v.ShowGroups = $true; $v.HeaderStyle = 'Nonclickable'; $v.BorderStyle = 'FixedSingle'; $v.ShowItemToolTips = $true
+    [void]$v.Columns.Add('Änderung', 860 - 96 - 4 - [System.Windows.Forms.SystemInformation]::VerticalScrollBarWidth)
+    [void]$v.Columns.Add('Seit Version', 96)
+    $bereiche = @{}
+    for ($i = 0; $i -lt $liste.Count; $i++) {
+        $e = $liste[$i]
+        if (-not $bereiche.ContainsKey($e.Bereich)) {
+            $g = New-Object System.Windows.Forms.ListViewGroup($e.Bereich)
+            [void]$v.Groups.Add($g)
+            $bereiche[$e.Bereich] = $g
+        }
+        $it = New-Object System.Windows.Forms.ListViewItem($e.Titel)
+        [void]$it.SubItems.Add($e.Seit)
+        $it.Tag = $i
+        $it.Group = $bereiche[$e.Bereich]
+        [void]$v.Items.Add($it)
     }
-    $zuD = New-Object System.Windows.Forms.Button
-    $zuD.Text = 'Schließen'; $zuD.Size = New-Object System.Drawing.Size(150, 30)
-    $zuD.Location = New-Object System.Drawing.Point(654, 559)
+    $fl = Neu 'Panel' 20 306 860 316 $null $d
+    $fl.AutoScroll = $true; $fl.BackColor = $Weiss
+    $breite = 860 - 12 - [System.Windows.Forms.SystemInformation]::VerticalScrollBarWidth
+    $zeige = {
+        if ($v.SelectedItems.Count -eq 0) { return }
+        $e = $liste[[int]$v.SelectedItems[0].Tag]
+        $fl.SuspendLayout()
+        foreach ($alt in @($fl.Controls)) { $fl.Controls.Remove($alt); $alt.Dispose() }
+        $fl.AutoScrollPosition = New-Object System.Drawing.Point(0, 0)
+        $py = Absatz $fl 4 $e.Titel $Gross $breite 2 $GruenDunkel
+        $py = Absatz $fl $py "$($e.Bereich)  |  $($e.Art)  |  seit Version $($e.Seit)" $Schrift $breite 14 $Grau
+        foreach ($teil in @(@($e.LFehler, $e.Fehler), @($e.LKorrektur, $e.Korrektur), @('Auswirkung', $e.Auswirkung), @('Geschätzte Häufigkeit', $e.Haeufigkeit))) {
+            if (-not $teil[1]) { continue }
+            $py = Absatz $fl $py $teil[0] $Fett $breite 2 $Dunkel
+            $py = Absatz $fl $py $teil[1] $Schrift $breite 14 $Dunkel
+        }
+        $fl.ResumeLayout()
+    }
+    $v.Add_SelectedIndexChanged({ & $zeige })
+    $zuD = Neu 'Button' (900 - 20 - 130) 632 130 36 'Schließen' $d
+    Knopf $zuD $false
     $zuD.DialogResult = 'Cancel'
-    $d.Controls.Add($zuD); $d.AcceptButton = $zuD; $d.CancelButton = $zuD
+    $d.AcceptButton = $zuD; $d.CancelButton = $zuD
+    if ($liste.Count -gt 0) { $v.Items[0].Selected = $true; & $zeige }
     if ($bild) {
         $d.StartPosition = 'Manual'; $d.Location = New-Object System.Drawing.Point(-4000, -4000)
         $d.Show(); [System.Windows.Forms.Application]::DoEvents()
@@ -979,74 +1248,105 @@ function DetailsZeigen([int]$nr, [string]$bild = '') {
     [void]$d.ShowDialog($f)
     $d.Dispose()
 }
-function DetailsGewaehlt { if ($lv.SelectedItems.Count -gt 0) { DetailsZeigen ([int]$lv.SelectedItems[0].Tag) } }
-$lv.Add_SelectedIndexChanged({ $det.Enabled = $lv.SelectedItems.Count -gt 0 })
-$lv.Add_DoubleClick({ DetailsGewaehlt })
-$lv.Add_KeyDown({ if ($_.KeyCode -eq 'Return') { DetailsGewaehlt; $_.Handled = $true } })
-$det.Add_Click({ DetailsGewaehlt })
 
-# gesetzt / gesetztL: Der Benutzer hat die Option selbst gewählt; sie wird dann nicht mehr vorbelegt.
-$gesetzt = $false
-$gesetztL = $false
+# gesetzt: Module, die der Benutzer selbst gewählt hat; sie werden dann nicht mehr vorbelegt.
+$gesetzt = @{}
+$dateien = @()
+function StatusText($z) {
+    switch ($z.Status) { 'fertig' { 'installiert' } 'teilweise' { 'unvollständig' } 'original' { 'nicht installiert' } default { '' } }
+}
+function StatusSetzen([string]$key, [string]$text) {
+    $s = $lblStatus[$key]
+    $s.Text = $text
+    if ($text -eq 'installiert') { $s.ForeColor = $Gruen } elseif ($text -eq 'unvollständig') { $s.ForeColor = $Warnung } else { $s.ForeColor = $Grau }
+}
 function Auffrischen {
     $o = $tb.Text.Trim().TrimEnd('\')
     $ze = Zustand $o $Exe; $zr = Zustand $o $Rch; $zd = Zustand $o $Dd; $zs = SaqZustand $o
-    $lblExe.Text = ExeText $ze
-    $lblRch.Text = RchText $zr
-    $lblDd.Text = DdText $zd
-    $lblSaq.Text = SaqText $zs
-    $lblBal.Text = BalText $ze
-    $lblHd.Text = HdText $o
+    # die Optionen stehen in den Zeilen der Module; die vollständige Angabe zeigt »Dateistatus ...«
+    $lblExe.Text = (ExeText $ze) -replace ' (Installierte Optionen|Unvollständig installiert):.*$', ''
+    $lblMod.Text = (BalText $ze) + '   |   ' + (HdText $o)
+    $script:dateien = @((ExeText $ze), (RchText $zr), (SaqText $zs), (DdText $zd), (BalText $ze), (HdText $o))
     $geht = $ze.Status -eq 'original' -or $ze.Status -eq 'teilweise' -or $ze.Status -eq 'fertig'
     $ok.Enabled = $geht
+    if ($geht) { $ok.BackColor = $Gruen } else { $ok.BackColor = $Linie }
     $weg.Enabled = $geht -and ($ze.Status -ne 'original' -or (Geaendert $zr) -or (Geaendert $zd) -or (Geaendert $zs))
-    # Spiellogik: vorausgewählt, außer sie wurde bei einer früheren Installation abgewählt
-    $cbL.Enabled = $geht
-    if (-not $geht) { $cbL.Checked = $false }
-    elseif (-not $script:gesetztL) { $cbL.Checked = -not (LogikAbgewaehlt $ze) }
+    $start.Enabled = ($ze.Status -ne 'fehlt')
+    foreach ($key in 'B', 'L', 'A', 'S', 'W') {
+        if ($geht) { StatusSetzen $key (StatusText $ze.Gruppe[$key]) } else { StatusSetzen $key '' }
+    }
+    # Grundpaket einer früheren Fassung des Patches: Version nennen statt »unvollständig«
+    if ($geht -and $ze.Vorversion -and $ze.Gruppe['B'].Status -ne 'fertig') { StatusSetzen 'B' "Version $($ze.Vorversion)" }
+    if ($zd.Status -eq 'fehlt') { StatusSetzen 'D' 'nicht vorhanden' } elseif ($zd.Status -eq 'fremd') { StatusSetzen 'D' 'unbekannte Fassung' } else { StatusSetzen 'D' (StatusText $zd) }
+    # Berechnung: vorausgewählt, außer sie wurde bei einer früheren Installation abgewählt.
+    # Eigene Optionen: nicht vorausgewählt; sie bleiben gesetzt, wenn sie bereits installiert sind.
+    $vor = @{ L = -not (LogikAbgewaehlt $ze) }
+    foreach ($key in 'A', 'S', 'W') { $vor[$key] = ($ze.Gruppe[$key].Status -eq 'fertig' -or $ze.Gruppe[$key].Status -eq 'teilweise') }
+    foreach ($key in 'L', 'A', 'S', 'W') {
+        $c = $cbs[$key]
+        $c.Enabled = $geht
+        if (-not $geht) { $c.Checked = $false } elseif (-not $script:gesetzt[$key]) { $c.Checked = [bool]$vor[$key] }
+    }
     $ddGeht = $geht -and ($zd.Status -eq 'original' -or (Geaendert $zd))
-    $cb.Enabled = $ddGeht
-    # ddraw.dll: nicht vorausgewählt; bleibt gesetzt, wenn die Anpassung bereits installiert ist
-    if (-not $ddGeht) { $cb.Checked = $false } elseif (-not $script:gesetzt) { $cb.Checked = (Geaendert $zd) }
+    $cbs['D'].Enabled = $ddGeht
+    if (-not $ddGeht) { $cbs['D'].Checked = $false } elseif (-not $script:gesetzt['D']) { $cbs['D'].Checked = (Geaendert $zd) }
 }
-$tb.Add_TextChanged({ $script:gesetzt = $false; $script:gesetztL = $false; Auffrischen })
-$cb.Add_Click({ $script:gesetzt = $true })
-$cbL.Add_Click({ $script:gesetztL = $true })
+$tb.Add_TextChanged({ $script:gesetzt = @{}; Auffrischen })
 $suche.Add_Click({
     $d = New-Object System.Windows.Forms.FolderBrowserDialog
     $d.Description = 'Bitte wählen Sie den Ordner, in dem die Datei anstoss3.exe liegt.'
     if ($tb.Text -and (Test-Path -LiteralPath $tb.Text)) { $d.SelectedPath = $tb.Text }
     if ($d.ShowDialog() -eq 'OK') { $tb.Text = $d.SelectedPath }
 })
+$stat.Add_Click({
+    [void][System.Windows.Forms.MessageBox]::Show($f, ($script:dateien -join "`r`n`r`n"), 'Dateistatus', 'OK', 'Information')
+})
 function Los([bool]$entfernen) {
     $o = $tb.Text.Trim().TrimEnd('\')
     try {
-        $m = Ausfuehren $o $cb.Checked $cbL.Checked $entfernen
+        $wahl = @{ L = $cbs['L'].Checked; A = $cbs['A'].Checked; S = $cbs['S'].Checked; W = $cbs['W'].Checked; D = $cbs['D'].Checked }
+        $m = Ausfuehren $o $wahl $entfernen
         $log.AppendText(($m -join "`r`n") + "`r`n")
     } catch {
         $log.AppendText((FehlerText $_) + "`r`n")
     }
     # nach einer Installation bleibt die Auswahl stehen; nach einer Deinstallation gilt wieder die Vorbelegung
-    $script:gesetzt = -not $entfernen; $script:gesetztL = -not $entfernen
+    $script:gesetzt = @{}
+    if (-not $entfernen) { foreach ($key in 'L', 'A', 'S', 'W', 'D') { $script:gesetzt[$key] = $true } }
     Auffrischen
 }
 $ok.Add_Click({ Los $false })
 $weg.Add_Click({ Los $true })
 $zu.Add_Click({ $f.Close() })
+# Spielstart: startet anstoss3.exe im gewählten Ordner; der Launcher bleibt geöffnet.
+$start.Add_Click({
+    $o = $tb.Text.Trim().TrimEnd('\')
+    $exe = Join-Path $o 'anstoss3.exe'
+    try {
+        if (-not $o -or -not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'Im angegebenen Ordner wurde keine anstoss3.exe gefunden.' }
+        if (SpielLaeuft) { throw 'ANSTOSS 3 wird bereits ausgeführt.' }
+        Start-Process -FilePath $exe -WorkingDirectory $o
+        $log.AppendText("ANSTOSS 3 wurde gestartet.`r`n")
+    } catch {
+        $log.AppendText((FehlerText $_) + "`r`n")
+    }
+})
 
-# Fenster nie größer als der nutzbare Bildschirm; die Liste nimmt den übrigen Platz ein
+# Fenster nie höher als der nutzbare Bildschirm: dann mit Bildlauf
 $platz = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
-if ($f.Width -gt $platz.Width) { $f.Width = $platz.Width }
-if ($f.Height -gt $platz.Height) { $f.Height = $platz.Height }
-SpaltenAnpassen
+if ($f.Height -gt $platz.Height) {
+    $f.AutoScroll = $true
+    $f.Width = $f.Width + [System.Windows.Forms.SystemInformation]::VerticalScrollBarWidth
+    $f.Height = $platz.Height
+}
 
 if ($Ordner) { $tb.Text = $Ordner } else { $tb.Text = SpielSuchen }
 if (-not $tb.Text) { $log.AppendText("Der Installationsordner wurde nicht automatisch ermittelt. Bitte wählen Sie ihn über »Durchsuchen ...« aus.`r`n") }
 Auffrischen
 if ($Probe) {
     if ($ProbeEintrag -ge 0) {
-        DetailsZeigen $ProbeEintrag $Probe
-        "Details-Dialog für Eintrag $ProbeEintrag ($($Eintraege[$ProbeEintrag].Titel))"
+        ModulZeigen $Module[$ProbeEintrag].Key $Probe
+        "Änderungen des Moduls $ProbeEintrag ($($Module[$ProbeEintrag].Titel))"
         exit 0
     }
     $f.StartPosition = 'Manual'; $f.Location = New-Object System.Drawing.Point(-4000, -4000); $f.ShowInTaskbar = $false
@@ -1054,9 +1354,10 @@ if ($Probe) {
     $bild = New-Object System.Drawing.Bitmap($f.Width, $f.Height)
     $f.DrawToBitmap($bild, (New-Object System.Drawing.Rectangle(0, 0, $f.Width, $f.Height)))
     $bild.Save($Probe)
-    "Ordner: $($tb.Text)"; $lblExe.Text; $lblRch.Text; $lblDd.Text; $lblSaq.Text; $lblBal.Text; $lblHd.Text
-    "Spiellogik-Option: gesetzt=$($cbL.Checked) wählbar=$($cbL.Enabled) | ddraw-Option: gesetzt=$($cb.Checked) wählbar=$($cb.Enabled) | Installieren=$($ok.Enabled) Deinstallieren=$($weg.Enabled)"
-    "Liste: $($lv.Items.Count) Einträge in $($lv.Groups.Count) Gruppen | Fenster $($f.Width)x$($f.Height)"
+    "Ordner: $($tb.Text)"; $script:dateien
+    "Spiellogik-Option: gesetzt=$($cbs['L'].Checked) wählbar=$($cbs['L'].Enabled) | Ansprache-Option: gesetzt=$($cbs['A'].Checked) wählbar=$($cbs['A'].Enabled) | ddraw-Option: gesetzt=$($cbs['D'].Checked) wählbar=$($cbs['D'].Enabled) | Installieren=$($ok.Enabled) Deinstallieren=$($weg.Enabled)"
+    "Spielerinfo-Option: gesetzt=$($cbs['S'].Checked) wählbar=$($cbs['S'].Enabled) | Aufabwertung-Option: gesetzt=$($cbs['W'].Checked) wählbar=$($cbs['W'].Enabled) | Spielstart=$($start.Enabled)"
+    "Liste: $($Eintraege.Count) Einträge in $($Module.Count) Modulen | Fenster $($f.Width)x$($f.Height)"
     $f.Close()
     exit 0
 }

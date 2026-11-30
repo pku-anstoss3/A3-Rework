@@ -17,8 +17,8 @@ TARGETS = {
         'versionsanzeige': [
             # Format string "%s Version 1.40/%s" (VA 0x00882378, used once at 0x004C5ADB to build a window caption
             # together with Simuversion() of the simulation DLL); the only "1.40" in the file. Shows the patch version.
-            # Earlier patches wrote "1.41" ... "1.45" here (tools/patch_bauen.py accepts them as former states).
-            (0x00482378, '25732056657273696F6E20312E34302F257300', '25732056657273696F6E20312E34372F257300'),
+            # Earlier patches wrote "1.41" ... "1.49" here (tools/patch_bauen.py accepts them as former states).
+            (0x00482378, '25732056657273696F6E20312E34302F257300', '25732056657273696F6E20312E35302F257300'),
         ],
         'beste-mannschaft-anzeige': [
             # Screen Historisches/Beste Mannschaft (0x004665DD): rows = current year - start year, but from the 21st
@@ -961,6 +961,189 @@ TARGETS = {
              'EB17'              # jmp 004130E8
              + '90' * 23),
         ],
+        # Candidates from the comparison with the A2G patch (docs/befund-a2g-abgleich.md, 26.11.2026), not released.
+        'fischvergiftung-732': [
+            # K51: the attack on a player of another human manager (0x006571FF) enters injury kind 67 "Ermuedungsbruch"
+            # (112 days) for text 732 "Fischvergiftung ... faellt drei Wochen aus". Kind table 0x008AC6F8: 67 -> 73
+            # ("Fischvergiftung", text 1304).
+            (0x004AC6F8, '4300', '4900'),
+            # 0x0076719A (only caller 0x0065729D) took the days from the kind table (kind 73: 14). Rewritten: case 0
+            # gets 21 days as in the text (like K21 / K22); case 1 (text 734, kind 20, 28 days) is unchanged.
+            (0x0036719A,
+             '558BEC0FBF450C8B4D088A1445F8C68A0088512E0FBF450C0FBF0C45F8C68A006BC90A660FB69141C38A008B4508668950'
+             '2C8B4D08668B15D4CBB5006689512A5DC3',
+             '55'                # push ebp
+             '8BEC'              # mov ebp,esp
+             '0FBF450C'          # movsx eax,word ptr [ebp+0Ch]      case
+             '8B4D08'            # mov ecx,dword ptr [ebp+8]         player
+             '668B1445F8C68A00'  # mov dx,word ptr [eax*2+008AC6F8h] kind
+             '88512E'            # mov byte ptr [ecx+2Eh],dl
+             '0FBFD2'            # movsx edx,dx
+             '6BD20A'            # imul edx,edx,0Ah
+             '0FB69241C38A00'    # movzx edx,byte ptr [edx+008AC341h] days of the kind
+             '85C0'              # test eax,eax
+             '7505'              # jne +5
+             'BA15000000'        # mov edx,15h                       case 0: 21 days
+             '6689512C'          # mov word ptr [ecx+2Ch],dx
+             '668B15D4CBB500'    # mov dx,word ptr ds:[00B5CBD4h]
+             '6689512A'          # mov word ptr [ecx+2Ah],dx
+             '5D'                # pop ebp
+             'C3'                # ret
+             + '90' * 6),
+        ],
+        'spieler-pruefen-244': [
+            # K52: text 244 (Malaria, 0x005F3BAF case 6): 0x005EB4AA may return 0 (drawn player absent, +0x6A != 0);
+            # the pointer went to the message and to 0x00766B92 unchecked. New: 0 -> leave like the other failed
+            # conditions of this case (0x005F3E6A: return 0). mov [ebp-408h],eax / test / je / push 2 / push eax.
+            (0x001F3E80, '8985F8FBFFFF6A028B8DF8FBFFFF51', '8985F8FBFFFF85C074E06A02509090'),
+        ],
+        'spieler-pruefen-321': [
+            # K53: text 321 (0x00602594 lot 29): 0x005EBBF6 result used at once by 0x006FF037. New: 0 -> 0x00603757
+            # (the case's own "condition not met" exit, return 0).
+            (0x0020373E, '8985F0FDFFFF8B8DF0FDFFFF', '8985F0FDFFFF85C0740F8BC8'),
+        ],
+        'spieler-pruefen-366': [
+            # K54: text 366 (0x00602594 lot 56): loop of up to 5 draws, result used at once by 0x006FF01B. New: 0 ->
+            # next draw (0x00604EDF); after 5 draws the loop ends at 0x00604EE8 without using the pointer.
+            (0x00204EB2, '8985F0FDFFFF8B8DF0FDFFFF', '8985F0FDFFFF85C074238BC8'),
+        ],
+        'spieler-pruefen-termin': [
+            # K55: 0x006A7A7D (4th training camp within a few months, before day 42, 1 in 15): drawn player read at once
+            # (movsx edx,word ptr [ecx]). New: 0 -> 0x006A7BD9 (end, no appointment). [ebp-14h] is not read later.
+            (0x002A7BC1, '8945EC8B4DEC0FBF11', '85C074140FBF109090'),
+        ],
+        'schiri-name-1750': [
+            # K56: dialog "reject referee" 0x0053CBDF: the list value is already the full referee number (land
+            # ordinal x 40 + i, 0x0053CAA5); on OK 0x0053CC7C added the land ordinal again (wrong name in headlines
+            # 1750 / 1751 for clubs outside the career's main land). add edx,eax -> mov edx,eax.
+            (0x0013CC79, '03D0', '8BD0'),
+        ],
+        # Candidate (29.11.2026), not released: the talk percentages never reach the match. The talk (order 0xC5,
+        # queued in the match routine 0x006EF296 after the kickoff setup 0x006F6FC7) writes the team block of the
+        # Partie: +F8h = 1, +F9h = talk, factor +1Ch = 100 (this undoes an underestimation 70/90/98 % and works).
+        # The percentages for defence +10h / attack +16h (table 0x00884C90 +0Ch / +0Dh) are only applied by
+        # 0x00515C3A, which has no caller. New: call it after every strength calculation for both blocks.
+        'kartenbalken': [
+            # Released by the user on 30.11.2026 (optical correction; docs/befund-spielerinfo.md sections 4 and 12; not
+            # confirmed in the game). Player info, page "Saison", bar "Karten" (drawing code in 0x00560D30): the block
+            # 0x00561EEA-0x00561F4E loads the low nibble of the per-match byte (assists of the match) as bar height;
+            # only a card (bits 0-1 of the second byte) replaces it by 2. Without a card the assists were drawn as a
+            # bar. New: height 0 and jump to the card test; 0x00561EF5-0x00561F4E is no longer executed.
+            (0x00161EEA, '8B8DDFFDFFFF81E1FF0000',
+             '66C785DCFDFFFF0000'   # mov word ptr [ebp-224h],0
+             'EB5A'),               # jmp 0x00561F4F
+        ],
+        # Player info and up-/downgrades, released by the user on 30.11.2026 one by one (docs/befund-spielerinfo.md
+        # sections 9 to 12; none confirmed in the game). The rewritten blocks come from
+        # 'python tools/asm_spielerinfo.py original/anstoss3.exe' (listing with comments there).
+        'ep-saisonzaehler': [
+            # Runtime +5Fh (European cup appearances) is read as a season value everywhere (rating 0x0040FA91,
+            # 0x0051307D, two events in 0x00602594) but was never cleared; +60h is the career value. Shared by the
+            # installer options "Spielerinfo-Optimierungen" and "Auf- und Abwertungen" (user's decision).
+            # Season change 0x007762CC: the second, redundant "mov byte [edx+62h],0" (VA 0x007763EE) clears +5Fh.
+            (0x003763EE, 'C6426200', 'C6425F00'),
+            # Change of club 0x00706821: the same eleven bytes and +5Fh.
+            (0x00306828,
+             '8B45FCC64045008B4DFCC64144008B55FCC64243008B45FCC64042008B4DFCC64149008B55FCC64248008B45FCC64046008B4DFCC64156008B55FCC64255008B45FCC64054008B4DFCC6415900',
+             '8B45FCC6404500C6404400C6404300C6404200C6404900C6404800C6404600C6405600C6405500C6405400C6405900C6405F00EB18909090909090909090909090909090909090909090909090'),
+            # Transfer 0x0070DA5B (no former club / other country): the same ten bytes and +5Fh.
+            (0x0030DA5E,
+             '8B4508C64032008B4D08C64134008B5508C64233008B4508C64035008B4D08C64136008B5508C64237008B4508C64038008B4D08C6413F008B5508C64254008B4508C6405900',
+             '8B4508C6403200C6403400C6403300C6403500C6403600C6403700C6403800C6403F00C6405400C6405900C6405F00EB15909090909090909090909090909090909090909090'),
+        ],
+        'spielpraxis-einsaetze': [
+            # Downgrade "keine Spielpraxis" (0x0041044B-0x00410552, only clubs with a human manager): all three
+            # tests count league + cup + European cup of the season (was: league + cup / league / league);
+            # thresholds and the goalkeeper lottery unchanged. An adjustment, not a bug fix (user's wording).
+            # Needs 'ep-saisonzaehler'.
+            # VA 0x0041044B
+            (0x0001044B,
+             '8B45F833C98A480283F90B0F8DAD0000000FBF55E283E20185D20F859C0000008B45F833C98A48548B55F833C08A425903C885C975338B4DF833D28A510383FA01750E6A02E87BA3370083C40485C074160FBF45CA0C20668945CA668B4DF66683E90166894DF6EB538B55F833C08A42548B4DF833D28A51553BC2753F8B45F833C98A485483F9057D328B55F833C08A420383F801750E6A05E827A3370083C40485C075170FBF4DCA83C92066894DCA668B55F66683EA01668955F6EB4A8B45F833C98A48540FBF45D099BE03000000F7FE3BC87D328B55F833C08A420383F801750E6A05E8DBA2370083C40485C075170FBF4DCA83C92066894DCA668B55F66683EA01668955F6',
+             '8B45F80FB648540FB6505903CA0FB6505F03CA8078020B732FF645E201755285C9751680780301753F6A02E895A3370083C40485C0743AEB2F0FB650553BCA753083F9057D2BEB0C8D4C49030FBF55D03BCA7F1D80780301750E6A05E864A3370083C40485C0750966834DCA2066FF4DF6E9920000009090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090'),
+        ],
+        'stationen-alle-spiele': [
+            # Table "Bisherige Vereine": appearances and goals of the last station also count cup and European cup
+            # (0x00704C20 / 0x00704B2A with league -1 touch only the station). Old stations keep league numbers.
+            # cup appearance, VA 0x00744B2D
+            (0x00344B2D,
+             '8B55FC8A425904018B4DFC8841590FBF55F68B45FC8A4C105A80C1010FBF55F68B45FC884C105A',
+             '8B4DFCFE41590FBF55F6FE44115A6A016AFFE8DC00FCFFEB0E9090909090909090909090909090'),
+            # European cup appearance, VA 0x00745066
+            (0x00345066,
+             '8B55088A425F04018B4D0888415F8B55088A426004018B4D08884160',
+             '8B4D08FE415FFE41606A016AFFE8A8FBFBFFEB089090909090909090'),
+            # cup goal, routine 0x00704D10
+            (0x00304D10,
+             '558BEC51894DFC8B45FC8A483F80C1018B55FC884A3F8B45FC8A88C100000080C1018B55FC888AC10000008B45FC8A88C400000080C1018B55FC888AC40000008B45FC0FBF0869C9540300008A918F27C00080C2018B45FC0FBF0869C95403000088918F27C0008BE55DC3',
+             'FE413FFE81C1000000FE81C40000000FBF0169C054030000FE808F27C0006A016AFFE8F3FDFFFFC390909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090'),
+            # European cup goal, routine 0x00704E51
+            (0x00304E51,
+             '558BEC51894DFC8B45FC8A484080C1018B55FC884A408B45FC8A88C500000080C1018B55FC888AC50000008B45FC0FBF0869C9540300008A919027C00080C2018B45FC0FBF0869C95403000088919027C0008BE55DC3',
+             'FE4140FE81C50000000FBF0169C054030000FE809027C0006A016AFFE8B8FCFFFFC390909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090'),
+        ],
+        'einsaetze-anzeige': [
+            # Page "Saison", field "Einsätze" (0x12FE): "30 (Liga 23)" = league + cup + European cup of the season
+            # and the league number. The added block lies in the room that 'kartenbalken' leaves unused
+            # (0x00561EF5-0x00561F4A, text "%d (Liga %d)" at 0x00561F3E) and needs that patch, 'ep-saisonzaehler'
+            # and 'einsaetze-feld' (wider field in deb/MeineDialoge.rch).
+            # VA 0x005610FE: jmp 0x00561EF5
+            (0x001610FE,
+             '8B85E4FDFFFF33C98A48545168FE1200008B8DB0FBFFFFE8FE3D2500',
+             'E9F20D00009090909090909090909090909090909090909090909090'),
+            # VA 0x00561EF5
+            (0x00161EF5,
+             '0083E10F66898DDCFDFFFF0FBF95DCFDFFFF83FA057E0966C785DCFDFFFF05000FBF85DCFDFFFF6BC0120FBF0D6E8C880099F7F9668985E2FDFFFF0FBF95DCFDFFFF85D274140FBF85E2FDFFFF85C0750966C785E2FD',
+             '8B85E4FDFFFF0FB64854510FB6505903CA0FB6505F03CA51683E1F56008D95ECFDFFFF52FF15B8D5800083C4108D85ECFDFFFF5068FE1200008B8DB0FBFFFFE87A2E2500E9DCF1FFFF256420284C6967612025642900'),
+        ],
+        'ansprache-wirkung': [
+            # 0x005141C9, suitable talk (0x00515B1B..0x00515B3F): same writes, done in 0x00515D58, plus block +31h
+            # (from table byte +0Eh, 99 = none) once, so a later change in the tactics window is kept.
+            (0x00115B1B,
+             '8B4510C680F8000000018B4D108B55088A82E21100008881F90000008B4D1066C7411C6400',
+             '8B4D10'            # mov ecx,[ebp+10h]            (team block)
+             '8B5508'            # mov edx,[ebp+8]              (club)
+             'E832020000'        # call 0x00515D58
+             'EB18' + '90' * 24),  # jmp 0x00515B40
+            # 0x00515C3A: never write block +31h on a recalculation (set once above).
+            (0x00115D16, '74', 'EB'),
+            # 0x00515D28..0x00515D84: start of the dead function 0x00515D28 (no caller) becomes the new code.
+            (0x00115D28,
+             '558BEC83EC088B45080FBF88E211000085C90F84A10000008B5508660FB6828A00000050E81AE5180083C4048945FC8B4D08'
+             '0FBF91E21100006BD21881C2904C88008955F88B45F88B481081E10080000085C974580FBF551085D27429',
+             # 0x00515D28, called at 0x006F51A1 at the end of the strength calculation 0x006F4744 (defence +6Ch /
+             # attack +72h etc. are recomputed from the raw values each time, so nothing accumulates)
+             '58'                # pop eax                      (return address)
+             '83C404'            # add esp,4                    (replaced instruction)
+             '50'                # push eax
+             '8B4508'            # mov eax,[ebp+8]              (Partie)
+             '6A01'              # push 1                       (home; score Partie +0Eh / +10h)
+             '50'                # push eax
+             '83C05C'            # add eax,5Ch
+             '50'                # push eax                     (home block)
+             'E8FEFEFFFF'        # call 0x00515C3A              (returns at once if block +F9h = 0)
+             '83C40C'            # add esp,0Ch
+             '8B4508'            # mov eax,[ebp+8]
+             '6A00'              # push 0                       (away)
+             '50'                # push eax
+             '0550020000'        # add eax,250h
+             '50'                # push eax                     (away block)
+             'E8EAFEFFFF'        # call 0x00515C3A
+             '83C40C'            # add esp,0Ch
+             '837DEC00'          # cmp dword ptr [ebp-14h],0    (replaced instruction; flags survive ret)
+             'C3'                # ret
+             # 0x00515D58 (ecx = team block, edx = club)
+             '0FBF82E2110000'    # movsx eax,word ptr [edx+11E2h]   (talk 1..54, checked before)
+             'C681F800000001'    # mov byte ptr [ecx+0F8h],1
+             '8881F9000000'      # mov [ecx+0F9h],al
+             '66C7411C6400'      # mov word ptr [ecx+1Ch],64h
+             '6BC018'            # imul eax,eax,18h
+             '0FB6809E4C8800'    # movzx eax,byte ptr [eax+884C9Eh]
+             '83F863'            # cmp eax,63h
+             '7403'              # je 0x00515D84
+             '884131'            # mov [ecx+31h],al
+             'C3'),              # ret
+            (0x002F51A1, '83C404837DEC00', 'E8820BE2FF9090'),   # call 0x00515D28, nop, nop
+        ],
     },
     # D3D_Dll.dll (SGL engine) shipped with 1.40 (GOG)
     '16830FBB5CE0B43E514791BD81BCB1B99B3E9D7D2294E9A4FE25098A57377032': {
@@ -1011,6 +1194,14 @@ TARGETS = {
     # deb/MeineDialoge.rch (GOG): dialogs and interface texts, loaded by 0x004318FA. String table entries are
     # [id word][text, zero-terminated]; "\t" is written out as backslash + t.
     'AA68E14E697CE944CBF3AF4F8AE1769965597B3BB6087A9BE01B32006E927536': {
+        'einsaetze-feld': [
+            # Dialog of the player info, page "Saison": field IDC_SPINFO_SAISON_EINSAETZE (id 0x12FE) x 212 -> 166,
+            # width 33 -> 79 (right edge stays at 245) for the text "30 (Liga 23)" of 'einsaetze-anzeige'. The site
+            # covers the entry from the rectangle to the end of the name. Released by the user on 30.11.2026.
+            (0x00077F19,
+             'D4000000BA000000210000000D0000000200000000003130300000000000000000FE124944435F5350494E464F5F534149534F4E5F45494E534145545A4500',
+             'A6000000BA0000004F0000000D0000000200000000003130300000000000000000FE124944435F5350494E464F5F534149534F4E5F45494E534145545A4500'),
+        ],
         'tagesform-ueberschrift': [
             # Text 4746 "Pl.\tVerein\tForm" (header of the league statistic "Tagesform"): the column holds the team's
             # average grade (see 'tagesform' above), not the players' form. "Form" -> "Note", same length.

@@ -9,8 +9,220 @@ Gruppen mit dem Zusatz „Berechnung, abwählbar“ (bis Version 1.44: „Spiell
 Berechnungskorrekturen und -änderungen greifen in den Spielverlauf ein. Sie betreffen Funktionen und
 Ereignisse, die im Spiel angelegt sind, wegen eines Programmfehlers aber nie, zu selten oder
 fehlerhaft gearbeitet haben; einige Ereignisse treten dadurch erstmals oder häufiger ein. Die
-geschätzte Häufigkeit steht bei den Einträgen unter „Details ...“. Diese Gruppe kann abgewählt
-werden; die optischen Änderungen (Anzeigen, Statistiken, Texte) werden immer installiert.
+geschätzte Häufigkeit steht bei den Einträgen in der Liste „Änderungen“. Die optischen Änderungen
+(Anzeigen, Statistiken, Texte) werden immer installiert.
+
+
+Version 1.50 (30.11.2026)
+=========================
+
+Spielerdetails
+--------------
+  * Spielerinfo, Seite „Saison“: Der Verlauf „Karten“ zeigte Vorlagen
+      Fehler:     Im Verlauf „Karten“ wurde für ein Spiel ohne Karte die Zahl der Vorlagen dieses
+                  Spiels als Balken gezeichnet.
+      Korrektur:  Ohne Karte wird kein Balken gezeichnet.
+      Auswirkung: Nur die Anzeige. Karten wurden schon bisher richtig gezeichnet und gezählt.
+
+Spielerinfo-Optimierungen (eigene Option)
+-----------------------------------------
+  * Spielerinfo, „Bisherige Vereine“: Einsätze und Tore aus allen Wettbewerben
+      Bisher:     Die Tabelle zählte je Verein nur die Ligaspiele und die Ligatore.
+      Änderung:   Pokal- und Europapokalspiele und die dort erzielten Tore werden beim aktuellen
+                  Verein mitgezählt.
+      Auswirkung: Nur die Anzeige. Gezählt wird ab der Installation; frühere Vereine und bisherige
+                  Spiele behalten ihre Ligazahlen. Die Summe der Vereine stimmt danach nicht mehr
+                  mit den Ligazeilen der Seite „Historisch“ überein, die unverändert nur Ligaspiele
+                  zeigen.
+
+  * Spielerinfo, Seite „Saison“: „Einsätze“ mit allen Pflichtspielen
+      Bisher:     Das Feld „Einsätze“ zeigte nur die Ligaspiele der Saison.
+      Änderung:   Das Feld zeigt die Einsätze in Liga, Pokal und Europapokal zusammen und dahinter
+                  die Ligaspiele, zum Beispiel „30 (Liga 23)“. Dafür wird das Feld in der Datei
+                  deb\MeineDialoge.rch verbreitert.
+      Auswirkung: Nur die Anzeige. Die Europapokal-Einsätze der Saison stimmen in laufenden
+                  Spielständen ab dem nächsten Saisonwechsel. Liegt die Datei deb\MeineDialoge.rch
+                  in einer abweichenden Fassung vor, bleibt das Feld schmal und der Text kann
+                  abgeschnitten erscheinen.
+
+Auf- und Abwertungen (eigene Option)
+------------------------------------
+  * Europapokal-Einsätze der Saison wurden nie zurückgesetzt
+      Fehler:     Das Programm führt für jeden Spieler die Europapokal-Einsätze der Saison. Es
+                  verwendet sie bei der einsatzbedingten Aufwertung, bei zwei Ereignissen und
+                  überall, wo es die Einsätze der Saison je Wettbewerb abfragt. Der Zähler wurde
+                  aber weder zum Saisonwechsel noch beim Vereinswechsel zurückgesetzt und enthielt
+                  deshalb die Einsätze der ganzen Laufbahn.
+      Korrektur:  Der Zähler wird wie die Zähler für Liga und Pokal zum Saisonwechsel, beim
+                  Vereinswechsel und beim Transfer aus einem anderen Land zurückgesetzt. Die
+                  Einsätze der Laufbahn führt das Programm getrennt; sie bleiben unverändert.
+      Auswirkung: Die einsatzbedingte Aufwertung (Stärke 1 bis 6, nur Vereine menschlicher Manager)
+                  rechnet mit den Europapokal-Einsätzen der Saison; Spieler mit vielen früheren
+                  Europapokal-Einsätzen werden nicht mehr bevorzugt. In laufenden Spielständen
+                  stimmt der Zähler ab dem nächsten Saisonwechsel. Die Korrektur wird mit jeder der
+                  beiden Optionen „Spielerinfo-Optimierungen“ und „Auf- und Abwertungen“
+                  installiert.
+
+  * Abwertung „keine Spielpraxis“: Pokal- und Europapokal-Einsätze zählen mit (Anpassung)
+      Bisher:     Die Abwertung zum Saisonende zählte bei Spielern ab Stärke 11 nur Ligaspiele, bei
+                  schwächeren Spielern Liga und Pokal, Europapokalspiele nie. Die einsatzbedingte
+                  Aufwertung zählt dagegen alle drei Wettbewerbe. Das Programm arbeitete hier wie
+                  angelegt; es handelt sich um eine Anpassung der Spielregel, nicht um eine
+                  Fehlerkorrektur.
+      Änderung:   Alle drei Prüfungen zählen die Einsätze der Saison in Liga, Pokal und Europapokal.
+                  Die Schwellen bleiben unverändert: kein Einsatz; nur Einwechslungen und weniger
+                  als fünf Einsätze; ab Stärke 11 weniger Einsätze als ein Drittel der
+                  Ligaspieltage. Auch die Ausnahmen für Torhüter bleiben.
+      Auswirkung: Betrifft nur Vereine menschlicher Manager und Spieler ab 20 Jahren. Es gibt
+                  weniger Abwertungen als bisher, nie mehr: Wer die Schwelle mit Pokal- und
+                  Europapokalspielen erreicht, wird nicht mehr abgewertet. Einwechslungen zählt das
+                  Programm nur in der Liga; ein Pokal- oder Europapokalspiel gilt deshalb nicht als
+                  bloße Einwechslung. Alle anderen Auf- und Abwertungen (Alter, Form, Tore, Boni)
+                  bleiben unverändert.
+
+Installationsprogramm
+---------------------
+  * Das Installationsprogramm ist als Launcher neu gestaltet: Statt der Liste aller Korrekturen
+    zeigt das Fenster die wählbaren Module; die Schaltfläche „Änderungen“ eines Moduls öffnet die
+    Liste seiner Einträge mit Fehler, Korrektur und Auswirkung. „Spiel starten“ startet ANSTOSS 3
+    aus dem gewählten Ordner. „Dateistatus ...“ nennt den Zustand der einzelnen Dateien.
+
+  * Zwei neue Optionen, beide nicht vorausgewählt: „Spielerinfo-Optimierungen“ und „Auf- und
+    Abwertungen“; ohne Fenster mit den Schaltern -MitSpielerinfo und -MitAufAbwertung. Beide
+    installieren die Korrektur der Europapokal-Einsätze der Saison; sie wird zurückgenommen, wenn
+    keine der beiden Optionen gewählt ist.
+
+  * Die Option „Auf- und Abwertungen“ enthält neben einer Fehlerkorrektur eine Anpassung der
+    Spielregel (Abwertung „keine Spielpraxis“); sie ist im Eintrag als Anpassung gekennzeichnet.
+
+  * Auch die neuen Stellen haben in der Programmdatei von „Balancing Patch“ 0.4 den ursprünglichen
+    Inhalt. Die Modifikation ändert dieselbe Routine der Auf- und Abwertungen an anderer Stelle (644
+    Bytes entfernt); das Zusammenspiel wurde nicht geprüft.
+
+Allgemein
+---------
+  * Versionsangabe 1.50
+      Korrektur:  Die Versionsangabe des Spiels lautet 1.50.
+      Auswirkung: An der Versionsangabe ist die installierte Fassung des Patches erkennbar.
+
+
+Version 1.49 (29.11.2026)
+=========================
+
+Ansprache vor dem Spiel (eigene Option)
+---------------------------------------
+  * Ansprache vor dem Spiel: Wirkung auf Abwehr und Angriff wurde nie angewendet
+      Fehler:     Für jede Ansprache vor dem Spiel ist im Programm hinterlegt, um wie viel Prozent
+                  sie Abwehr und Angriff der Mannschaft verändert, bei drei Ansprachen auch eine
+                  Taktikvorgabe. Die Routine, die diese Werte anwendet, wird vom Programm nie
+                  aufgerufen. Eine passende Ansprache bewirkte deshalb nur, dass eine Unterschätzung
+                  des Gegners aufgehoben wurde; „Wir werden heute offensiv spielen.“ stellt außerdem
+                  die Spielweise um.
+      Korrektur:  Nach jeder Berechnung der Mannschaftsstärke während des Spiels wird die
+                  hinterlegte Wirkung der gehaltenen Ansprache angewendet, für beide Mannschaften.
+                  Die Taktikvorgabe wird einmal bei der Ansprache gesetzt; eine spätere Änderung im
+                  Taktikfenster bleibt erhalten.
+      Auswirkung: Nur nach einer passenden Ansprache: Abwehr und Angriff steigen meist um 3 bis 5
+                  Prozent, bei einzelnen Ansprachen um bis zu 15 Prozent. Einige Ansprachen
+                  verschieben das Gewicht, zum Beispiel „Ich erwarte heute Tore, Tore, Tore“
+                  (Angriff +10, Abwehr −10 Prozent); „Ein Unentschieden genügt heute“ wirkt nur,
+                  solange die Mannschaft nicht zurückliegt. Unpassende Ansprachen bleiben ohne
+                  Abzug. Das Programm enthielt die Routine bereits; sie war nicht angeschlossen.
+      Häufigkeit: Bei jedem Spiel nach einer passenden Ansprache des Managers.
+
+Installationsprogramm
+---------------------
+  * Neue Option „Ansprache vor dem Spiel“ neben den Berechnungskorrekturen und -änderungen. Sie ist
+    nicht vorausgewählt und kann jederzeit gesetzt oder wieder entfernt werden; ohne Fenster mit dem
+    Schalter -MitAnsprachen.
+
+  * Die Stellen der Option haben in der Programmdatei von „Balancing Patch“ 0.4 den ursprünglichen
+    Inhalt; die nächste Änderung der Modifikation liegt mehr als 6000 Bytes entfernt. Die
+    Modifikation schaltet die Abnutzung bei zu häufigen Ansprachen ab; mit ihr ist daher jede
+    passende Ansprache wirksam.
+
+
+Version 1.48 (26.11.2026)
+=========================
+
+Meldungen und Ereignisse: Anzeige und Texte
+-------------------------------------------
+  * Ablehnung eines Schiedsrichters: Schlagzeile nannte einen anderen Schiedsrichter
+      Fehler:     Lehnt ein Manager für einen Verein außerhalb des Hauptlandes der Karriere einen
+                  Schiedsrichter ab, wurde für die Schlagzeile ein anderer Schiedsrichter gelesen;
+                  die gespeicherte Ablehnung war richtig.
+      Korrektur:  Die Schlagzeile nennt den abgelehnten Schiedsrichter.
+      Auswirkung: Nur der Text der Schlagzeile. Im Hauptland der Karriere war die Anzeige bereits
+                  richtig.
+      Häufigkeit: Bei jeder Ablehnung durch einen Verein außerhalb des Hauptlandes.
+
+Meldungen und Ereignisse: Wirkung (Berechnung, abwählbar)
+---------------------------------------------------------
+  * Anschlag auf einen Spieler: Fischvergiftung wurde als Ermüdungsbruch eingetragen
+      Fehler:     Im Spiel mit mehreren Managern kann ein Manager einen Spieler eines anderen
+                  Managers verletzen lassen. In einem der beiden möglichen Fälle meldet das Spiel „…
+                  hat sich eine Fischvergiftung zugezogen und fällt drei Wochen aus“, eingetragen
+                  wurde jedoch die Verletzung „Ermüdungsbruch“ mit 112 Tagen Ausfall.
+      Korrektur:  Eingetragen wird die Verletzung „Fischvergiftung“ mit 21 Tagen Ausfall, wie in der
+                  Meldung angegeben.
+      Auswirkung: Betrifft nur das Spiel mit mehreren Managern. Der zweite Fall (Sturz auf der
+                  Rolltreppe, vier Wochen) und die übrigen Folgen eines Anschlags sind unverändert.
+      Häufigkeit: Bei jedem Anschlag dieser Art in etwa 4 von 10 Fällen.
+
+  * Ereignis „Malariainfektion“: möglicher Absturz, wenn kein Spieler ausgelost wurde
+      Fehler:     Das Ereignis lost einen nicht verletzten Spieler aus. Ist der ausgeloste Spieler
+                  gerade abwesend, zum Beispiel bei der Nationalmannschaft, liefert die Auslosung
+                  keinen Spieler. Das Ereignis verwendete das Ergebnis ohne Prüfung; das Programm
+                  konnte dabei abstürzen.
+      Korrektur:  Wird kein Spieler ausgelost, findet das Ereignis an diesem Tag nicht statt, wie
+                  bei den übrigen nicht erfüllten Bedingungen des Ereignisses.
+      Auswirkung: Ist ein Spieler ausgelost, verläuft das Ereignis unverändert.
+      Häufigkeit: Das Ereignis kommt nur für deutsche Vereine und in den ersten 31 Tagen einer
+                  Saison in Frage, etwa einmal in 70 bis 90 Saisons; der fehlerhafte Fall ist
+                  darunter selten.
+
+  * Ereignis „Wechselabsichten unterstellt“: möglicher Absturz, wenn kein Spieler ausgelost wurde
+      Fehler:     Das Ereignis lost einen Spieler des Kaders aus. Ist der ausgeloste Spieler gerade
+                  abwesend, zum Beispiel bei der Nationalmannschaft, liefert die Auslosung keinen
+                  Spieler. Das Ereignis verwendete das Ergebnis ohne Prüfung; das Programm konnte
+                  dabei abstürzen.
+      Korrektur:  Wird kein Spieler ausgelost, findet das Ereignis an diesem Tag nicht statt, wie
+                  bei den übrigen nicht erfüllten Bedingungen des Ereignisses.
+      Auswirkung: Ist ein Spieler ausgelost, verläuft das Ereignis unverändert.
+      Häufigkeit: Das Ereignis kommt etwa einmal in 30 Saisons; in den geprüften Spielständen waren
+                  im Mittel 4 % der Spieler abwesend.
+
+  * Ereignis „noch immer kein neuer Vertrag“: möglicher Absturz, wenn kein Spieler ausgelost wurde
+      Fehler:     Das Ereignis lost in bis zu fünf Versuchen einen Spieler mit auslaufendem Vertrag
+                  aus. Ist der ausgeloste Spieler gerade abwesend, zum Beispiel bei der
+                  Nationalmannschaft, liefert die Auslosung keinen Spieler. Das Ereignis verwendete
+                  das Ergebnis ohne Prüfung; das Programm konnte dabei abstürzen.
+      Korrektur:  Wird kein Spieler ausgelost, folgt der nächste Versuch, wie wenn der ausgeloste
+                  Spieler die Bedingungen nicht erfüllt.
+      Auswirkung: Die Zahl der Versuche und die Bedingungen des Ereignisses sind unverändert.
+      Häufigkeit: Das Ereignis kommt nur im Mai und Juni in Frage, etwa einmal in 60 bis 80 Saisons;
+                  der fehlerhafte Fall ist darunter selten, bei Welt- und Europameisterschaften
+                  häufiger.
+
+  * Termin nach mehreren Trainingslagern: möglicher Absturz, wenn kein Spieler ausgelost wurde
+      Fehler:     Beginnt innerhalb weniger Monate das vierte Trainingslager, kann das Spiel vor dem
+                  42. Tag der Saison einen Termin mit einem ausgelosten Spieler anlegen. Ist der
+                  ausgeloste Spieler gerade abwesend, zum Beispiel bei der Nationalmannschaft,
+                  liefert die Auslosung keinen Spieler. Das Ereignis verwendete das Ergebnis ohne
+                  Prüfung; das Programm konnte dabei abstürzen.
+      Korrektur:  Wird kein Spieler ausgelost, wird kein Termin angelegt.
+      Auswirkung: Ist ein Spieler ausgelost, verläuft das Ereignis unverändert.
+      Häufigkeit: Nur beim vierten Trainingslager kurz nacheinander, dann in 1 von 15 Fällen;
+                  praktisch nie.
+
+Installationsprogramm
+---------------------
+  * Neu sind sechs Korrekturen aus einem Abgleich mit den Fehlern, die für Anstoss 2 Gold bekannt
+    sind: Die Stellen wurden im Programm von Anstoss 3 einzeln geprüft; übernommen wurden nur
+    Fehler, die dort ebenfalls vorliegen.
+
+  * Auch die neuen Stellen haben in der Programmdatei von „Balancing Patch“ 0.4 den ursprünglichen
+    Inhalt; die nächste Änderung der Modifikation liegt mindestens 596 Bytes entfernt.
 
 
 Version 1.47.1 (23.11.2026)
@@ -60,12 +272,6 @@ Spieltag (Berechnung, abwählbar)
       Auswirkung: Betrifft nur Mannschaften menschlicher Manager und nur die Spielweise; die übrigen
                   Einstellungen des Fensters wurden bereits übernommen. Die Korrektur wirkt ab der
                   nächsten Partie.
-
-Allgemein
----------
-  * Versionsangabe 1.47
-      Korrektur:  Die Versionsangabe des Spiels lautet 1.47.
-      Auswirkung: An der Versionsangabe ist die installierte Fassung des Patches erkennbar.
 
 
 Version 1.46 (18.11.2026)
@@ -787,7 +993,7 @@ Trainer, Co-Trainer und Torwarttrainer (Berechnung, abwählbar)
 
 Darstellung (optional)
 ----------------------
-  * Eingabeverzögerung nach Mausklicks (optional, nur GOG-Ausgabe)
+  * Eingabeverzögerung nach Mausklicks (nur GOG-Ausgabe)
       Fehler:     Mit aktuellen Grafikkarten kann das Spiel nach jedem Mausklick 2 bis 3 Sekunden
                   verzögert reagieren (festgestellt mit einer Radeon RX 6800 XT). Die ddraw.dll der
                   GOG-Ausgabe schaltet auf eine langsame Verarbeitung im Hauptprozessor um, wenn der
@@ -796,4 +1002,5 @@ Darstellung (optional)
       Auswirkung: Auf Systemen ohne dieses Verhalten bleibt die Anpassung ohne Wirkung. Geprüft
                   wurde sie in der 2D-Oberfläche des Spiels. Treten Darstellungsfehler auf, kann die
                   Option abgewählt werden; die Datei wird dann auf ihren ursprünglichen Stand
-                  zurückgesetzt.
+                  zurückgesetzt. Die Komponente ist nicht mit der HD-Modifikation „Anstoss 3 HD + UI
+                  Update“ verträglich.

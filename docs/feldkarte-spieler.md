@@ -46,7 +46,7 @@ Sicherheit: **G** = im Code gelesen, **V** = Vermutung aus Wertebereich und Edit
 | 0x25D | u8 | 23 | Import 0x6E | 0…10, vermutlich Konstanz | V |
 | 0x262 | u8 Bits | 18, 21, 25, 27, 28 | Zeile 21 (Wert), Zeile 18 << 2, Bit 7/6/5/4 aus Zeilen 25/28/27/Nationalität | Flags | G (Ort) |
 | 0x26F–0x276 | u8 × 8 | – | beim Laden 100 | Teilwerte der Motivation (0–120 gespeichert, 0–100 angezeigt): 0x26F Trainer (G), 0x270 Team, 0x271 Verein, 0x272 Presse (V stark), 0x273 Privat, 0x274 Ablenk., 0x275 Angebote (V, aus der Reihenfolge der Spielerdetails); 0x276 offen. Siehe `befund-notenschnitt.md` | G / V |
-| 0x2CB | u8 × 46 | – | – | je Spieltag zwei Halbbytes (weitere Balken der Seite „Noten“) | G (Ort) |
+| 0x2CB | u8 × 46 | – | – | je Spieltag zwei Halbbytes: oben Tore, unten Vorlagen des Spiels (Balken der Spielerinfo-Seite „Saison“; `befund-spielerinfo.md`) | G |
 | 0x2F9 | u8 × 46 | – | – | je Spieltag: Bits 6–7 Einsatz (0x40 durchgespielt, 0x80 eingewechselt, 0xC0 ausgewechselt), Bits 2–5 Note × 2 (0 = keine Note), Bits 0–1 Karte; wird beim Saisonwechsel nicht gelöscht | G |
 
 Stammdaten-Zeilen gezählt ab der ersten Zeile nach `%SECT%SPIELER` (1 = Nachname, 2 = Vorname).

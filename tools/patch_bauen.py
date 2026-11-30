@@ -16,7 +16,8 @@ All texts shipped with the patch are defined in this file. Rules of the user: fa
 change log grouped by kind of error. Every entry has a short title and three parts: the error, the correction and its
 effect. Entries of the messages and events (since 1.45, tools/patch_meldungen.py) have a fourth part: the estimated
 frequency of the message (wish of the user, 18.11.2026).
-The window shows the entries as a list; "Details ..." opens the three parts of the selected entry (wish of the user,
+Since 1.50 the window is a launcher: modules with a button "Änderungen" that lists their entries, and "Spiel starten".
+Until 1.49 the window showed the entries as a list; "Details ..." opened the three parts of the selected entry (wish of the user,
 16.11.2026: larger window, clean list, details per entry).
 """
 import hashlib
@@ -28,23 +29,22 @@ import struct
 import a3patch
 from patch_meldungen import MELDUNGEN
 
-VERSION = '1.47.1'            # version of the installer
-EXE_VERSION = '1.47'        # version shown by the game (the text in the exe has room for four characters only)
+VERSION = '1.50'              # version of the installer
+EXE_VERSION = '1.50'       # version shown by the game (the text in the exe has room for four characters only)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, f'patch-{VERSION}')
 REF = os.path.join(ROOT, 'build', f'endpaket-{VERSION}')
 EXE_SHA = '89B88EF522574098014E9F1E68448593E2A992A8EBD0318760E552C3B15F6B2A'
 RCH_SHA = 'AA68E14E697CE944CBF3AF4F8AE1769965597B3BB6087A9BE01B32006E927536'
 DDRAW_SHA = 'B2CB0FD03C1D1A0401E0468DAADE7B6D2A33D3EA75897F3E836D68E1E85C3440'
-RCH_IDS = ['tagesform-ueberschrift']
+RCH_IDS = ['tagesform-ueberschrift', 'einsaetze-feld']
 DDRAW_IDS = ['hw-vertexverarbeitung']
 # Former contents that are accepted in addition to the original bytes: file offset -> [(patch version, hex string)].
 # "%s Version 1.4x/%s" was written by the earlier patches.
 FRUEHER = {0x00482378: [(v, '25732056657273696F6E20' + v.encode('ascii').hex().upper() + '2F257300')
-                        for v in ('1.41', '1.42', '1.43', '1.44', '1.45', '1.46')]}
-# Test build of 23.11.2026: the installer was first built as "1.48" and installed by the user before it was renamed
-# to 1.47.1. Accepted so that this state is updated (version text back to 1.47); never published.
-FRUEHER[0x00482378].append(('1.48 (Testfassung)', '25732056657273696F6E20312E34382F257300'))
+                        for v in ('1.41', '1.42', '1.43', '1.44', '1.45', '1.46', '1.47', '1.48', '1.49')]}
+# The test build of 23.11.2026 (first built as "1.48", renamed to 1.47.1) wrote "1.48" here; since installer 1.48
+# that is the regular new content, so it needs no entry of its own any more.
 # Second known base of anstoss3.exe: the program file written by the third-party mod "Balancing Patch" 0.4 (version
 # 1.40 plus its changes; all sites of this patch still have their original content there). The installer names it and
 # confirms the result against it. For the check at build time put the file into build/balancing-0.4/ (optional).
@@ -66,6 +66,13 @@ NB = chr(0xA0)      # no line break here in wrapped texts; written as a normal s
 # Empty since 1.45: all points of docs/korrekturliste-meldungen.md released by the user are part of the installer;
 # 'jugend-abwerben-vertrag' was a candidate on 18.11.2026 and is part of 1.46.
 # 'spielweise-ereignisfenster' was a candidate on 19.11.2026 and is part of 1.47 (user: group "Berechnung").
+# The six candidates from the comparison with the A2G patch (docs/befund-a2g-abgleich.md, test file
+# build/kandidat-a2g/anstoss3.exe) were released by the user on 26.11.2026 ("korrektur für alle"), part of 1.48:
+# 'fischvergiftung-732', 'spieler-pruefen-244', 'spieler-pruefen-321', 'spieler-pruefen-366',
+# 'spieler-pruefen-termin', 'schiri-name-1750'.
+# 'ansprache-wirkung' (K57, 29.11.2026) is part of 1.49 as an own option of the installer (user: "ein eigener punkt").
+# 'kartenbalken', 'ep-saisonzaehler', 'spielpraxis-einsaetze', 'stationen-alle-spiele', 'einsaetze-anzeige'
+# (released one by one on 30.11.2026) are part of 1.50; the last four belong to two new own options.
 KANDIDATEN = set()
 
 # Kinds of error: (title, belongs to the game-logic group of the installer)
@@ -74,15 +81,38 @@ GRUPPEN = [('Statistik „Historisches“', False), ('Vereinsstatistik', False),
            ('Trainer, Co-Trainer und Torwarttrainer', True), ('Fans und Presse', True), ('Finanzen', True),
            ('Allgemein', False), ('Darstellung', False),
            ('Meldungen und Ereignisse: Anzeige und Texte', False), ('Meldungen und Ereignisse: Wirkung', True),
-           ('Jugendspieler', True), ('Spieltag', True)]
+           ('Jugendspieler', True), ('Spieltag', True), ('Ansprache vor dem Spiel', False),
+           ('Spielerinfo-Optimierungen', False), ('Auf- und Abwertungen', False)]
 G_ALLGEMEIN, G_DARSTELLUNG, G_MELD_OPTISCH, G_MELD_LOGIK, G_JUGEND, G_SPIELTAG = 8, 9, 10, 11, 12, 13
-REIHENFOLGE = [0, 1, 2, 3, 4, 5, G_JUGEND, G_SPIELTAG, 6, 7, G_MELD_OPTISCH, G_MELD_LOGIK, G_ALLGEMEIN, G_DARSTELLUNG]    # order of the lists
+G_ANSPRACHE = 14    # own option of the installer (installer group 'A', not preselected), user's decision 29.11.2026
+G_SPIELERINFO, G_AUFAB = 15, 16    # own options since 1.50 (installer groups 'S' and 'W', not preselected)
+REIHENFOLGE = [0, 1, 2, 3, 4, 5, G_JUGEND, G_SPIELTAG, 6, 7, G_MELD_OPTISCH, G_MELD_LOGIK, G_ANSPRACHE,
+               G_SPIELERINFO, G_AUFAB, G_ALLGEMEIN, G_DARSTELLUNG]    # order of the lists
+# Installer group of the own options; every other kind of error is 'L' (game logic) or 'B' (always installed).
+OPTION = {G_ANSPRACHE: 'A', G_SPIELERINFO: 'S', G_AUFAB: 'W'}
+# 'E': sites shared by the options S and W (installed as soon as one of them is chosen), user's decision 30.11.2026.
+GEMEINSAM = {'ep-saisonzaehler': 'E'}
+# Modules of the launcher window: (key, title, one short line). 'B' cannot be deselected, 'D' is ddraw.dll.
+# User's rule (30.11.2026): one short line per module that names the goal of the module, not one of the things it
+# does; no hints or remarks, nothing that repeats the entries behind "Änderungen".
+MODULE = [
+    ('B', 'Fehlerkorrekturen', 'Korrigiert fehlerhafte Statistiken, Anzeigen und Texte'),
+    ('L', 'Berechnungskorrekturen', 'Korrigiert fehlerhafte Berechnungen und Ereignisse'),
+    ('A', 'Ansprache vor dem Spiel', 'Korrigiert die Wirkung der Ansprachen'),
+    ('S', 'Spielerinfo-Optimierungen', 'Verbessert Berechnung und Anzeige der Werte'),
+    ('W', 'Auf- und Abwertungen', 'Korrigiert die Auf- und Abwertung der Spieler'),
+    ('D', 'Angepasste ddraw.dll', 'Behebt die Eingabeverzögerung nach Mausklicks'),
+]
+OPTION_MARKE = ' (eigene Option)'
+ANSPRACHE_TEXT = ('Wendet die Wirkung einer passenden Ansprache vor dem Spiel auf Abwehr und Angriff an, wie sie im '
+                  'Spiel für jede Ansprache hinterlegt ist (je nach Ansprache etwa 3 bis 15 Prozent). Ohne diese '
+                  'Option bleibt eine passende Ansprache dafür ohne Wirkung.')
 LOGIK_MARKE = ' (Berechnung, abwählbar)'
 LOGIK_TEXT = ('Die Berechnungskorrekturen und -änderungen greifen in den Spielverlauf ein. Sie betreffen Funktionen und '
               'Ereignisse, die im Spiel angelegt sind, wegen eines Programmfehlers aber nie, zu selten oder fehlerhaft '
               'gearbeitet haben; einige Ereignisse treten dadurch erstmals oder häufiger ein. Die geschätzte Häufigkeit '
-              'steht bei den Einträgen unter „Details ...“. Diese Gruppe kann abgewählt werden; die optischen Änderungen '
-              '(Anzeigen, Statistiken, Texte) werden immer installiert.')
+              'steht bei den Einträgen in der Liste „Änderungen“. Die optischen Änderungen (Anzeigen, Statistiken, Texte) werden '
+              'immer installiert.')
 
 # One entry per corrected error: patch ids, kind of error, version of introduction, short title, and the three parts
 # shown under "Details": fehler (the error), korrektur (what the correction does), auswirkung (effect and extent).
@@ -281,19 +311,147 @@ EINTRAEGE = [
          korrektur=f'Die Versionsangabe des Spiels lautet {EXE_VERSION}.',
          auswirkung='An der Versionsangabe ist die installierte Fassung des Patches erkennbar.'),
     dict(ids=['hw-vertexverarbeitung'], gruppe=G_DARSTELLUNG, seit='1.41', ziel='ddraw',
-         titel='Eingabeverzögerung nach Mausklicks (optional, nur GOG-Ausgabe)',
+         titel='Eingabeverzögerung nach Mausklicks (nur GOG-Ausgabe)',
          fehler='Mit aktuellen Grafikkarten kann das Spiel nach jedem Mausklick 2 bis 3 Sekunden verzögert reagieren '
          '(festgestellt mit einer Radeon RX 6800 XT). Die ddraw.dll der GOG-Ausgabe schaltet auf eine langsame '
          'Verarbeitung im Hauptprozessor um, wenn der Grafiktreiber eine bestimmte Fähigkeit nicht meldet.',
          korrektur='Die Umschaltung unterbleibt (Komponente „Angepasste ddraw.dll“).',
          auswirkung='Auf Systemen ohne dieses Verhalten bleibt die Anpassung ohne Wirkung. Geprüft wurde sie in der '
          '2D-Oberfläche des Spiels. Treten Darstellungsfehler auf, kann die Option abgewählt werden; die Datei wird '
-         'dann auf ihren ursprünglichen Stand zurückgesetzt.'),
+         'dann auf ihren ursprünglichen Stand zurückgesetzt. Die Komponente ist nicht mit der HD-Modifikation '
+         '„Anstoss 3 HD + UI Update“ verträglich.'),
 ]
 # Messages and events (docs/korrekturliste-meldungen.md), with the estimated frequency as a fourth part
 EINTRAEGE += [dict(ids=m['ids'], gruppe=G_MELD_LOGIK if m['logik'] else G_MELD_OPTISCH, seit='1.45', titel=m['titel'],
                    fehler=m['fehler'], korrektur=m['korrektur'], auswirkung=m['auswirkung'], haeufigkeit=m['haeufigkeit'])
               for m in MELDUNGEN]
+# Points K51-K56 from the comparison with the A2G patch (docs/befund-a2g-abgleich.md, released 26.11.2026).
+# Frequencies: section 1 of that document and docs/korrekturliste-meldungen.md.
+_OHNE_SPIELER = ('Ist der ausgeloste Spieler gerade abwesend, zum Beispiel bei der Nationalmannschaft, liefert die '
+                 'Auslosung keinen Spieler. Das Ereignis verwendete das Ergebnis ohne Prüfung; das Programm konnte '
+                 'dabei abstürzen.')
+EINTRAEGE += [
+    dict(ids=['fischvergiftung-732'], gruppe=G_MELD_LOGIK, seit='1.48',
+         titel='Anschlag auf einen Spieler: Fischvergiftung wurde als Ermüdungsbruch eingetragen',
+         fehler='Im Spiel mit mehreren Managern kann ein Manager einen Spieler eines anderen Managers verletzen lassen. '
+         'In einem der beiden möglichen Fälle meldet das Spiel „… hat sich eine Fischvergiftung zugezogen und fällt '
+         'drei Wochen aus“, eingetragen wurde jedoch die Verletzung „Ermüdungsbruch“ mit 112 Tagen Ausfall.',
+         korrektur='Eingetragen wird die Verletzung „Fischvergiftung“ mit 21 Tagen Ausfall, wie in der Meldung '
+         'angegeben.',
+         auswirkung='Betrifft nur das Spiel mit mehreren Managern. Der zweite Fall (Sturz auf der Rolltreppe, vier '
+         'Wochen) und die übrigen Folgen eines Anschlags sind unverändert.',
+         haeufigkeit='Bei jedem Anschlag dieser Art in etwa 4 von 10 Fällen.'),
+    dict(ids=['spieler-pruefen-244'], gruppe=G_MELD_LOGIK, seit='1.48',
+         titel='Ereignis „Malariainfektion“: möglicher Absturz, wenn kein Spieler ausgelost wurde',
+         fehler='Das Ereignis lost einen nicht verletzten Spieler aus. ' + _OHNE_SPIELER,
+         korrektur='Wird kein Spieler ausgelost, findet das Ereignis an diesem Tag nicht statt, wie bei den übrigen '
+         'nicht erfüllten Bedingungen des Ereignisses.',
+         auswirkung='Ist ein Spieler ausgelost, verläuft das Ereignis unverändert.',
+         haeufigkeit='Das Ereignis kommt nur für deutsche Vereine und in den ersten 31 Tagen einer Saison in Frage, '
+         'etwa einmal in 70 bis 90 Saisons; der fehlerhafte Fall ist darunter selten.'),
+    dict(ids=['spieler-pruefen-321'], gruppe=G_MELD_LOGIK, seit='1.48',
+         titel='Ereignis „Wechselabsichten unterstellt“: möglicher Absturz, wenn kein Spieler ausgelost wurde',
+         fehler='Das Ereignis lost einen Spieler des Kaders aus. ' + _OHNE_SPIELER,
+         korrektur='Wird kein Spieler ausgelost, findet das Ereignis an diesem Tag nicht statt, wie bei den übrigen '
+         'nicht erfüllten Bedingungen des Ereignisses.',
+         auswirkung='Ist ein Spieler ausgelost, verläuft das Ereignis unverändert.',
+         haeufigkeit='Das Ereignis kommt etwa einmal in 30 Saisons; in den geprüften Spielständen waren im Mittel 4 % '
+         'der Spieler abwesend.'),
+    dict(ids=['spieler-pruefen-366'], gruppe=G_MELD_LOGIK, seit='1.48',
+         titel='Ereignis „noch immer kein neuer Vertrag“: möglicher Absturz, wenn kein Spieler ausgelost wurde',
+         fehler='Das Ereignis lost in bis zu fünf Versuchen einen Spieler mit auslaufendem Vertrag aus. '
+         + _OHNE_SPIELER,
+         korrektur='Wird kein Spieler ausgelost, folgt der nächste Versuch, wie wenn der ausgeloste Spieler die '
+         'Bedingungen nicht erfüllt.',
+         auswirkung='Die Zahl der Versuche und die Bedingungen des Ereignisses sind unverändert.',
+         haeufigkeit='Das Ereignis kommt nur im Mai und Juni in Frage, etwa einmal in 60 bis 80 Saisons; der '
+         'fehlerhafte Fall ist darunter selten, bei Welt- und Europameisterschaften häufiger.'),
+    dict(ids=['spieler-pruefen-termin'], gruppe=G_MELD_LOGIK, seit='1.48',
+         titel='Termin nach mehreren Trainingslagern: möglicher Absturz, wenn kein Spieler ausgelost wurde',
+         fehler='Beginnt innerhalb weniger Monate das vierte Trainingslager, kann das Spiel vor dem 42. Tag der Saison '
+         'einen Termin mit einem ausgelosten Spieler anlegen. ' + _OHNE_SPIELER,
+         korrektur='Wird kein Spieler ausgelost, wird kein Termin angelegt.',
+         auswirkung='Ist ein Spieler ausgelost, verläuft das Ereignis unverändert.',
+         haeufigkeit='Nur beim vierten Trainingslager kurz nacheinander, dann in 1 von 15 Fällen; praktisch nie.'),
+    dict(ids=['schiri-name-1750'], gruppe=G_MELD_OPTISCH, seit='1.48',
+         titel='Ablehnung eines Schiedsrichters: Schlagzeile nannte einen anderen Schiedsrichter',
+         fehler='Lehnt ein Manager für einen Verein außerhalb des Hauptlandes der Karriere einen Schiedsrichter ab, '
+         'wurde für die Schlagzeile ein anderer Schiedsrichter gelesen; die gespeicherte Ablehnung war richtig.',
+         korrektur='Die Schlagzeile nennt den abgelehnten Schiedsrichter.',
+         auswirkung='Nur der Text der Schlagzeile. Im Hauptland der Karriere war die Anzeige bereits richtig.',
+         haeufigkeit='Bei jeder Ablehnung durch einen Verein außerhalb des Hauptlandes.'),
+]
+# K57 (docs/befund-a2g-abgleich.md section 5): own option, user's decision 29.11.2026.
+EINTRAEGE.append(dict(
+    ids=['ansprache-wirkung'], gruppe=G_ANSPRACHE, seit='1.49',
+    titel='Ansprache vor dem Spiel: Wirkung auf Abwehr und Angriff wurde nie angewendet',
+    fehler='Für jede Ansprache vor dem Spiel ist im Programm hinterlegt, um wie viel Prozent sie Abwehr und Angriff '
+    'der Mannschaft verändert, bei drei Ansprachen auch eine Taktikvorgabe. Die Routine, die diese Werte '
+    'anwendet, wird vom Programm nie aufgerufen. Eine passende Ansprache bewirkte deshalb nur, dass eine Unterschätzung '
+    'des Gegners aufgehoben wurde; „Wir werden heute offensiv spielen.“ stellt außerdem die Spielweise um.',
+    korrektur='Nach jeder Berechnung der Mannschaftsstärke während des Spiels wird die hinterlegte Wirkung der '
+    'gehaltenen Ansprache angewendet, für beide Mannschaften. Die Taktikvorgabe wird einmal bei der Ansprache '
+    'gesetzt; eine spätere Änderung im Taktikfenster bleibt erhalten.',
+    auswirkung='Nur nach einer passenden Ansprache: Abwehr und Angriff steigen meist um 3 bis 5 Prozent, bei '
+    'einzelnen Ansprachen um bis zu 15 Prozent. Einige Ansprachen verschieben das Gewicht, zum Beispiel „Ich erwarte '
+    'heute Tore, Tore, Tore“ (Angriff +10, Abwehr −10 Prozent); „Ein Unentschieden genügt heute“ wirkt nur, solange die '
+    'Mannschaft nicht zurückliegt. Unpassende Ansprachen bleiben ohne Abzug. Das Programm enthielt die Routine bereits; '
+    'sie war nicht angeschlossen.',
+    haeufigkeit='Bei jedem Spiel nach einer passenden Ansprache des Managers.'))
+# Player info and up-/downgrades (docs/befund-spielerinfo.md sections 4 and 9 to 12), released one by one on 30.11.2026.
+# 'bisher': the entry is no bug fix; the first two parts are labelled "Bisher" / "Änderung" instead of "Fehler" / "Korrektur".
+EINTRAEGE.append(dict(
+    ids=['kartenbalken'], gruppe=3, seit='1.50',
+    titel='Spielerinfo, Seite „Saison“: Der Verlauf „Karten“ zeigte Vorlagen',
+    fehler='Im Verlauf „Karten“ wurde für ein Spiel ohne Karte die Zahl der Vorlagen dieses Spiels als Balken '
+    'gezeichnet.',
+    korrektur='Ohne Karte wird kein Balken gezeichnet.',
+    auswirkung='Nur die Anzeige. Karten wurden schon bisher richtig gezeichnet und gezählt.'))
+EINTRAEGE.append(dict(
+    ids=['ep-saisonzaehler'], gruppe=G_AUFAB, seit='1.50', module='SW',
+    titel='Europapokal-Einsätze der Saison wurden nie zurückgesetzt',
+    fehler='Das Programm führt für jeden Spieler die Europapokal-Einsätze der Saison. Es verwendet sie bei der '
+    'einsatzbedingten Aufwertung, bei zwei Ereignissen und überall, wo es die Einsätze der Saison je Wettbewerb '
+    'abfragt. Der Zähler wurde aber weder zum Saisonwechsel noch beim Vereinswechsel zurückgesetzt und enthielt '
+    'deshalb die Einsätze der ganzen Laufbahn.',
+    korrektur='Der Zähler wird wie die Zähler für Liga und Pokal zum Saisonwechsel, beim Vereinswechsel und beim '
+    'Transfer aus einem anderen Land zurückgesetzt. Die Einsätze der Laufbahn führt das Programm getrennt; sie '
+    'bleiben unverändert.',
+    auswirkung='Die einsatzbedingte Aufwertung (Stärke 1 bis 6, nur Vereine menschlicher Manager) rechnet mit den '
+    'Europapokal-Einsätzen der Saison; Spieler mit vielen früheren Europapokal-Einsätzen werden nicht mehr '
+    'bevorzugt. In laufenden Spielständen stimmt der Zähler ab dem nächsten Saisonwechsel. Die Korrektur wird mit '
+    'jeder der beiden Optionen „Spielerinfo-Optimierungen“ und „Auf- und Abwertungen“ installiert.'))
+EINTRAEGE.append(dict(
+    ids=['spielpraxis-einsaetze'], gruppe=G_AUFAB, seit='1.50', bisher=True,
+    titel='Abwertung „keine Spielpraxis“: Pokal- und Europapokal-Einsätze zählen mit (Anpassung)',
+    fehler='Die Abwertung zum Saisonende zählte bei Spielern ab Stärke 11 nur Ligaspiele, bei schwächeren Spielern '
+    'Liga und Pokal, Europapokalspiele nie. Die einsatzbedingte Aufwertung zählt dagegen alle drei Wettbewerbe. Das '
+    'Programm arbeitete hier wie angelegt; es handelt sich um eine Anpassung der Spielregel, nicht um eine '
+    'Fehlerkorrektur.',
+    korrektur='Alle drei Prüfungen zählen die Einsätze der Saison in Liga, Pokal und Europapokal. Die Schwellen '
+    'bleiben unverändert: kein Einsatz; nur Einwechslungen und weniger als fünf Einsätze; ab Stärke 11 weniger '
+    'Einsätze als ein Drittel der Ligaspieltage. Auch die Ausnahmen für Torhüter bleiben.',
+    auswirkung='Betrifft nur Vereine menschlicher Manager und Spieler ab 20 Jahren. Es gibt weniger Abwertungen als '
+    'bisher, nie mehr: Wer die Schwelle mit Pokal- und Europapokalspielen erreicht, wird nicht mehr abgewertet. '
+    'Einwechslungen zählt das Programm nur in der Liga; ein Pokal- oder Europapokalspiel gilt deshalb nicht als '
+    'bloße Einwechslung. Alle anderen Auf- und Abwertungen (Alter, Form, Tore, Boni) bleiben unverändert.'))
+EINTRAEGE.append(dict(
+    ids=['stationen-alle-spiele'], gruppe=G_SPIELERINFO, seit='1.50', bisher=True,
+    titel='Spielerinfo, „Bisherige Vereine“: Einsätze und Tore aus allen Wettbewerben',
+    fehler='Die Tabelle zählte je Verein nur die Ligaspiele und die Ligatore.',
+    korrektur='Pokal- und Europapokalspiele und die dort erzielten Tore werden beim aktuellen Verein mitgezählt.',
+    auswirkung='Nur die Anzeige. Gezählt wird ab der Installation; frühere Vereine und bisherige Spiele behalten '
+    'ihre Ligazahlen. Die Summe der Vereine stimmt danach nicht mehr mit den Ligazeilen der Seite „Historisch“ '
+    'überein, die unverändert nur Ligaspiele zeigen.'))
+EINTRAEGE.append(dict(
+    ids=['einsaetze-anzeige', 'einsaetze-feld'], gruppe=G_SPIELERINFO, seit='1.50', bisher=True,
+    titel='Spielerinfo, Seite „Saison“: „Einsätze“ mit allen Pflichtspielen',
+    fehler='Das Feld „Einsätze“ zeigte nur die Ligaspiele der Saison.',
+    korrektur='Das Feld zeigt die Einsätze in Liga, Pokal und Europapokal zusammen und dahinter die Ligaspiele, zum '
+    'Beispiel „30 (Liga 23)“. Dafür wird das Feld in der Datei deb\\MeineDialoge.rch verbreitert.',
+    auswirkung='Nur die Anzeige. Die Europapokal-Einsätze der Saison stimmen in laufenden Spielständen ab dem '
+    'nächsten Saisonwechsel. Liegt die Datei deb\\MeineDialoge.rch in einer abweichenden Fassung vor, bleibt das '
+    'Feld schmal und der Text kann abgeschnitten erscheinen.'))
 EINTRAEGE.append(dict(
     ids=[], gruppe=G_MELD_OPTISCH, seit='1.45', ziel='saq',
     titel='Texte von 20 Meldungen berichtigt (Datei texte\\Ereignis.saq)',
@@ -378,6 +536,31 @@ def ps_texte(texte):
 
 # Further sections of the change log that are not corrections of the game: version -> [(title, [texts])]
 ZUSATZ = {
+    '1.50': [('Installationsprogramm', [
+        'Das Installationsprogramm ist als Launcher neu gestaltet: Statt der Liste aller Korrekturen zeigt das Fenster '
+        'die wählbaren Module; die Schaltfläche „Änderungen“ eines Moduls öffnet die Liste seiner Einträge mit Fehler, '
+        'Korrektur und Auswirkung. „Spiel starten“ startet ANSTOSS 3 aus dem gewählten Ordner. „Dateistatus ...“ '
+        'nennt den Zustand der einzelnen Dateien.',
+        'Zwei neue Optionen, beide nicht vorausgewählt: „Spielerinfo-Optimierungen“ und „Auf- und Abwertungen“; ohne '
+        'Fenster mit den Schaltern -MitSpielerinfo und -MitAufAbwertung. Beide installieren die Korrektur der '
+        'Europapokal-Einsätze der Saison; sie wird zurückgenommen, wenn keine der beiden Optionen gewählt ist.',
+        'Die Option „Auf- und Abwertungen“ enthält neben einer Fehlerkorrektur eine Anpassung der Spielregel '
+        '(Abwertung „keine Spielpraxis“); sie ist im Eintrag als Anpassung gekennzeichnet.',
+        'Auch die neuen Stellen haben in der Programmdatei von „Balancing Patch“ 0.4 den ursprünglichen Inhalt. Die '
+        'Modifikation ändert dieselbe Routine der Auf- und Abwertungen an anderer Stelle (644 Bytes entfernt); das '
+        'Zusammenspiel wurde nicht geprüft.'])],
+    '1.49': [('Installationsprogramm', [
+        'Neue Option „Ansprache vor dem Spiel“ neben den Berechnungskorrekturen und -änderungen. Sie ist nicht '
+        'vorausgewählt und kann jederzeit gesetzt oder wieder entfernt werden; ohne Fenster mit dem Schalter '
+        '-MitAnsprachen.',
+        'Die Stellen der Option haben in der Programmdatei von „Balancing Patch“ 0.4 den ursprünglichen Inhalt; die '
+        'nächste Änderung der Modifikation liegt mehr als 6000 Bytes entfernt. Die Modifikation schaltet die Abnutzung '
+        'bei zu häufigen Ansprachen ab; mit ihr ist daher jede passende Ansprache wirksam.'])],
+    '1.48': [('Installationsprogramm', [
+        'Neu sind sechs Korrekturen aus einem Abgleich mit den Fehlern, die für Anstoss 2 Gold bekannt sind: Die Stellen '
+        'wurden im Programm von Anstoss 3 einzeln geprüft; übernommen wurden nur Fehler, die dort ebenfalls vorliegen.',
+        'Auch die neuen Stellen haben in der Programmdatei von „Balancing Patch“ 0.4 den ursprünglichen Inhalt; die '
+        'nächste Änderung der Modifikation liegt mindestens 596 Bytes entfernt.'])],
     '1.47.1': [('Installationsprogramm', [
         'Das Installationsprogramm erkennt die Programmdatei der Modifikation „Balancing Patch“ von Seeler1234 in '
         'Version 0.4 als Ausgangsfassung. Der Patch kann auf eine Installation aufgespielt werden, auf der diese Modifikation bereits '
@@ -413,7 +596,7 @@ ZUSATZ = {
         'Neben der Programmdatei anstoss3.exe wird die Textdatei deb\\MeineDialoge.rch angepasst '
         '(Spaltenüberschrift der Liga-Statistik „Tagesform“).'])],
 }
-VERSIONEN = [('1.47.1', '23.11.2026'), ('1.47', '19.11.2026'), ('1.46', '18.11.2026'), ('1.45', '18.11.2026'), ('1.44', '16.11.2026'), ('1.43', '16.11.2026'), ('1.42', '16.11.2026'), ('1.41', '15.11.2026')]   # newest first
+VERSIONEN = [('1.50', '30.11.2026'), ('1.49', '29.11.2026'), ('1.48', '26.11.2026'), ('1.47.1', '23.11.2026'), ('1.47', '19.11.2026'), ('1.46', '18.11.2026'), ('1.45', '18.11.2026'), ('1.44', '16.11.2026'), ('1.43', '16.11.2026'), ('1.42', '16.11.2026'), ('1.41', '15.11.2026')]   # newest first
 
 
 def is_logic(e):
@@ -421,25 +604,42 @@ def is_logic(e):
 
 
 def installer_group(pid):
-    """'L' (game logic, can be deselected) or 'B' (always installed) for a patch id."""
+    """'L' (game logic, can be deselected), an own option ('A', 'S', 'W'), 'E' (shared by S and W) or 'B' (always)."""
+    if pid in GEMEINSAM:
+        return GEMEINSAM[pid]
     for e in EINTRAEGE:
         if pid in e['ids']:
-            return 'L' if is_logic(e) else 'B'
+            return OPTION.get(e['gruppe']) or ('L' if is_logic(e) else 'B')
     raise KeyError(pid)
+
+
+def module_of(e):
+    """Keys of the launcher modules whose list of changes shows the entry."""
+    if e.get('module'):
+        return e['module']
+    if e.get('ziel') == 'ddraw':
+        return 'D'
+    return OPTION.get(e['gruppe']) or ('L' if is_logic(e) else 'B')
 
 
 def group_title(e):
     title = GRUPPEN[e['gruppe']][0]
+    if e['gruppe'] in OPTION:
+        return title + OPTION_MARKE
     return title + (LOGIK_MARKE if is_logic(e) else ' (optional)' if e['gruppe'] == G_DARSTELLUNG else '')
 
 
 def kind(e):
     """Column "Art" of the window list."""
-    if e['gruppe'] == G_DARSTELLUNG:
-        return 'optional'
+    if e['gruppe'] in OPTION or e['gruppe'] == G_DARSTELLUNG:
+        return 'Eigene Option'
     if e['gruppe'] == G_ALLGEMEIN:
         return 'allgemein'
-    return 'Berechnung (abwählbar)' if is_logic(e) else 'Optische Änderung'
+    return 'Berechnung' if is_logic(e) else 'Optische Änderung'
+
+
+def labels(e):
+    return ('Bisher', 'Änderung') if e.get('bisher') else ('Fehler', 'Korrektur')
 
 
 def sites(sha, ids, group=installer_group):
@@ -500,8 +700,9 @@ def wrap(text, width, first, rest):
 def entry_lines(e, width):
     """Change log: title, then the labelled parts with a hanging indent."""
     out = [wrap(e['titel'], width, '  * ', '    ')]
-    for label, key in (('Fehler:     ', 'fehler'), ('Korrektur:  ', 'korrektur'), ('Auswirkung: ', 'auswirkung'),
-                       ('Häufigkeit: ', 'haeufigkeit')):
+    l1, l2 = labels(e)
+    for label, key in (((l1 + ':').ljust(12), 'fehler'), ((l2 + ':').ljust(12), 'korrektur'),
+                       ('Auswirkung: ', 'auswirkung'), ('Häufigkeit: ', 'haeufigkeit')):
         if e.get(key):
             out.append(wrap(e[key], width, '      ' + label, '      ' + ' ' * len(label)))
     return out
@@ -531,16 +732,36 @@ def changelog():
 
 
 def window_entries():
-    """PowerShell hashtables for the list and the details dialog of the window."""
+    """PowerShell hashtables for the lists of changes of the launcher modules."""
     out = []
     for e in ordered():
         f = {k: ps_text(e.get(k, '')) for k in ('titel', 'fehler', 'korrektur', 'auswirkung', 'haeufigkeit')}
-        out.append("    @{{ Bereich = '{}'; Art = '{}'; Seit = '{}'; Titel = '{}'\n"
+        out.append("    @{{ Modul = '{}'; Bereich = '{}'; Art = '{}'; Seit = '{}'; Titel = '{}'\n"
+                   "       LFehler = '{}'; LKorrektur = '{}'\n"
                    "       Fehler = '{}'\n       Korrektur = '{}'\n       Auswirkung = '{}'\n"
                    "       Haeufigkeit = '{}' }}".format(
-                       ps_text(GRUPPEN[e['gruppe']][0]), ps_text(kind(e)), e['seit'],
-                       f['titel'], f['fehler'], f['korrektur'], f['auswirkung'], f['haeufigkeit']))
+                       module_of(e), ps_text(GRUPPEN[e['gruppe']][0]), ps_text(kind(e)), e['seit'], f['titel'],
+                       labels(e)[0], labels(e)[1], f['fehler'], f['korrektur'], f['auswirkung'], f['haeufigkeit']))
     return '\n'.join(out)
+
+
+def window_modules():
+    return '\n'.join("    @{{ Key = '{}'; Titel = '{}'\n       Text = '{}' }}".format(k, ps_text(t), ps_text(d))
+                     for k, t, d in MODULE)
+
+
+EXE_GRUPPEN = 'BLASWE'
+
+
+def letters(l, a, s_, w):
+    """Installer groups that are installed for a choice of the four options (B always, E with S or W)."""
+    return 'B' + 'L' * l + 'A' * a + 'S' * s_ + 'W' * w + 'E' * (s_ or w)
+
+
+def ps_sums(order, table):
+    """Lines 'state of every group' = 'checksum' for the PowerShell hashtable Summen."""
+    return '\n'.join("        '{}' = '{}'".format('/'.join('neu' if g in groups else 'original' for g in order), sha)
+                     for groups, sha in table)
 
 
 LIESMICH = '''ANSTOSS 3 - Inoffizieller Patch <<VERSION>>
@@ -550,25 +771,28 @@ LIESMICH = '''ANSTOSS 3 - Inoffizieller Patch <<VERSION>>
 ------------
 Dieser Patch behebt Programmfehler in ANSTOSS 3, Version 1.40. Die optischen Änderungen lassen den Spielverlauf
 unverändert; die Berechnungskorrekturen und -änderungen greifen in ihn ein und können abgewählt werden (Abschnitt 4).
+Die Optionen "Ansprache vor dem Spiel", "Spielerinfo-Optimierungen" und "Auf- und Abwertungen" sind eigene Wahlen
+und nicht vorausgewählt (Abschnitte 5 bis 7).
 Der Patch ist ein Fanprojekt und steht in keiner Verbindung zu den Rechteinhabern des Spiels. Er enthält keine
 Dateien des Spiels: Das Installationsprogramm ändert ausschließlich einzelne Stellen vorhandener Dateien
 (anstoss3.exe, deb\\MeineDialoge.rch, texte\\Ereignis.saq und wahlweise ddraw.dll) und prüft jede Stelle vor der
 Änderung. Die Verwendung
 erfolgt auf eigene Verantwortung; eine Gewähr wird nicht übernommen.
 
-Die behobenen Fehler sind im Installationsprogramm aufgelistet; die Schaltfläche "Details ..." zeigt zu jedem
-Eintrag den Fehler, die Korrektur und die Auswirkung, bei Meldungen und Ereignissen außerdem die geschätzte
+Das Installationsprogramm ist ein Launcher: Es zeigt die wählbaren Module, installiert die Auswahl und startet auf
+Wunsch das Spiel. Die Schaltfläche "Änderungen" eines Moduls öffnet die Liste seiner Einträge; zu jedem Eintrag
+stehen dort der Fehler, die Korrektur und die Auswirkung, bei Meldungen und Ereignissen außerdem die geschätzte
 Häufigkeit. Dieselben Angaben enthält die Datei CHANGELOG.txt.
 
 2. Voraussetzungen
 ------------------
 - ANSTOSS 3 in Version 1.40. Entwickelt und geprüft wurde der Patch mit der Ausgabe von GOG.
 - Windows mit Windows PowerShell 5.1 (Bestandteil von Windows 10 und Windows 11).
-- Eine vorhandene Installation von Patch 1.41 bis 1.47 wird auf Version <<VERSION>> aktualisiert.
+- Eine vorhandene Installation von Patch 1.41 bis 1.49 wird auf Version <<VERSION>> aktualisiert.
 Erkennt das Installationsprogramm eine abweichende Fassung der anstoss3.exe, wird keine Datei verändert. Das gilt
 auch für Installationen, deren Programmdatei durch andere Modifikationen an den Stellen des Patches verändert wurde.
 Als Ausgangsfassung erkannt wird neben Version 1.40 die Programmdatei der Modifikation "Balancing Patch" in
-Version 0.4 (Abschnitt 10); die Verträglichkeit mit weiteren Modifikationen wurde nicht geprüft. Liegt die Textdatei deb\\MeineDialoge.rch in einer abweichenden Fassung
+Version 0.4 (Abschnitt 13); die Verträglichkeit mit weiteren Modifikationen wurde nicht geprüft. Liegt die Textdatei deb\\MeineDialoge.rch in einer abweichenden Fassung
 vor, bleibt nur diese Datei unverändert; die Spaltenüberschrift der Liga-Statistik "Tagesform" lautet dann weiterhin
 "Form". Dasselbe gilt für die Textdatei texte\\Ereignis.saq: Weicht einer der 20 betroffenen Texte vom ursprünglichen
 Wortlaut ab, bleibt die Datei unverändert und die Meldungen behalten ihren bisherigen Text.
@@ -580,7 +804,10 @@ Wortlaut ab, bleibt die Datei unverändert und die Meldungen behalten ihren bish
    Die Dateien mit den Endungen .cmd und .ps1 müssen im selben Ordner liegen.
 3. Der Installationsordner des Spiels wird automatisch ermittelt und vorausgewählt. Über "Durchsuchen ..." kann
    ein anderer Ordner gewählt werden; maßgeblich ist der Ordner, in dem die Datei anstoss3.exe liegt.
-4. Prüfen Sie die beiden Optionen (Abschnitte 4 und 5) und wählen Sie "Installieren".
+4. Wählen Sie die Module (Abschnitte 4 bis 8) und danach "Auswahl installieren". Das Grundpaket mit den optischen
+   Änderungen wird immer installiert.
+5. "Spiel starten" startet ANSTOSS 3 aus dem gewählten Ordner; der Launcher bleibt geöffnet. "Dateistatus ..."
+   nennt den Zustand der einzelnen Dateien.
 Befindet sich das Spiel in einem geschützten Ordner (zum Beispiel unter "C:\\Programme"), starten Sie die .cmd-Datei
 über das Kontextmenü mit der Option "Als Administrator ausführen". Meldet Windows eine unbekannte Datei, kann die
 Ausführung über "Weitere Informationen" und "Trotzdem ausführen" zugelassen werden.
@@ -605,16 +832,55 @@ Zur zweiten Gruppe gehören:
 - Finanzen: Berechnung des Bankguthabens und des aktuellen Vereinsvermögens bei laufenden Geldanlagen.
 - Meldungen und Ereignisse (seit Version 1.45): Wirkungen, die eine Meldung nennt, die aber nicht oder falsch
   eintraten (zum Beispiel Dauer einer Verletzung, Trennung, Führerscheinentzug), sowie Ereignisse, die wegen eines
-  Fehlers nie oder fast nie ausgelost wurden. Zu jedem Eintrag nennt "Details ..." die geschätzte Häufigkeit.
+  Fehlers nie oder fast nie ausgelost wurden; seit Version 1.48 auch Ereignisse, die abstürzen konnten, wenn
+  kein Spieler ausgelost wurde. Zu jedem Eintrag nennt die Liste "Änderungen" die geschätzte Häufigkeit.
   Die Schätzungen sind aus den Lostabellen des Programms berechnet und nicht im Spiel gemessen; sie gelten unter der
   jeweils genannten Voraussetzung. Die täglichen Ereignisse betreffen nur Vereine menschlicher Manager.
 Die Option ist vorausgewählt. Die Auswahl kann jederzeit geändert werden: Starten Sie das Installationsprogramm
-erneut, setzen oder entfernen Sie die Option und wählen Sie "Installieren". Ohne die Option werden die Korrekturen
+erneut, setzen oder entfernen Sie die Option und wählen Sie "Auswahl installieren". Ohne die Option werden die Korrekturen
 dieser Gruppe auf den ursprünglichen Stand zurückgesetzt; das gilt auch für die Korrekturen zu Trainern aus den
 Versionen 1.41 und 1.42. Wurde die Gruppe bei einer früheren Installation abgewählt, bleibt sie bei der
 Aktualisierung abgewählt, solange Sie die Option nicht selbst setzen.
 
-5. Option "Angepasste ddraw.dll"
+5. Option "Ansprache vor dem Spiel"
+-----------------------------------
+Für jede Ansprache vor dem Spiel ist im Programm hinterlegt, um wie viel Prozent sie Abwehr und Angriff der
+Mannschaft verändert. Die Routine, die diese Werte anwendet, war im Spiel enthalten, wurde aber nie aufgerufen. Mit
+der Option wird nach einer passenden Ansprache diese Wirkung angewendet, meist 3 bis 5 Prozent, bei einzelnen
+Ansprachen bis zu 15 Prozent; einige Ansprachen verschieben das Gewicht zwischen Abwehr und Angriff. Unpassende
+Ansprachen bleiben ohne Abzug. Die Option verändert die Spielstärke spürbar und ist deshalb eine eigene Wahl.
+Sie ist nicht vorausgewählt; ist sie bereits installiert, bleibt sie gesetzt. Sie kann jederzeit gesetzt oder
+wieder entfernt werden (Installationsprogramm erneut starten, Option ändern, "Auswahl installieren"). Ohne Fenster wird
+sie mit dem Schalter -MitAnsprachen installiert; ohne den Schalter wird sie zurückgesetzt.
+
+6. Option "Spielerinfo-Optimierungen"
+-------------------------------------
+Die Option ändert zwei Anzeigen der Spielerinfo. Sie ist keine Fehlerkorrektur, sondern eine Erweiterung.
+- Seite "Saison", Feld "Einsätze": Das Feld zeigt die Einsätze der Saison in Liga, Pokal und Europapokal zusammen und
+  dahinter die Ligaspiele, zum Beispiel "30 (Liga 23)". Dafür wird das Feld in der Datei deb\\MeineDialoge.rch
+  verbreitert. Ohne die Option zeigt das Feld nur die Ligaspiele.
+- Tabelle "Bisherige Vereine": Einsätze und Tore zählen beim aktuellen Verein auch Pokal- und Europapokalspiele.
+  Gezählt wird ab der Installation; frühere Vereine und bisherige Spiele behalten ihre Ligazahlen.
+Für die Saisonzahl setzt die Option die Europapokal-Einsätze der Saison zum Saisonwechsel zurück (Korrektur eines
+Zählers, der nie zurückgesetzt wurde). Das wirkt auch auf die einsatzbedingte Aufwertung schwacher Spieler, die
+diesen Zähler verwendet. In laufenden Spielständen stimmt die Zahl ab dem nächsten Saisonwechsel.
+Die Option ist nicht vorausgewählt; ist sie bereits installiert, bleibt sie gesetzt. Ohne Fenster wird sie mit dem
+Schalter -MitSpielerinfo installiert; ohne den Schalter wird sie zurückgesetzt.
+
+7. Option "Auf- und Abwertungen"
+--------------------------------
+Die Option betrifft die Bewertung der Spieler zum Saisonende und enthält zwei Teile.
+- Korrektur: Die einsatzbedingte Aufwertung zählt die Europapokal-Einsätze der Saison. Der Zähler wurde aber nie
+  zurückgesetzt und enthielt die Einsätze der ganzen Laufbahn. Er wird jetzt zum Saisonwechsel zurückgesetzt.
+- Anpassung der Spielregel: Die Abwertung "keine Spielpraxis" zählte nur Ligaspiele (bei Spielern unter Stärke 11
+  Liga und Pokal). Mit der Option zählen Liga-, Pokal- und Europapokal-Einsätze der Saison. Die Schwellen bleiben
+  unverändert; es gibt dadurch weniger Abwertungen, nie mehr. Das ist keine Fehlerkorrektur.
+Beide Teile betreffen nur Vereine menschlicher Manager. Alle anderen Auf- und Abwertungen (Alter, Form, Tore, Boni)
+bleiben unverändert.
+Die Option ist nicht vorausgewählt; ist sie bereits installiert, bleibt sie gesetzt. Ohne Fenster wird sie mit dem
+Schalter -MitAufAbwertung installiert; ohne den Schalter wird sie zurückgesetzt.
+
+8. Option "Angepasste ddraw.dll"
 --------------------------------
 Die Komponente steht nur für die GOG-Ausgabe zur Verfügung. Sie behebt eine Eingabeverzögerung von 2 bis 3 Sekunden
 nach Mausklicks, die mit aktuellen Grafikkarten auftreten kann (festgestellt mit einer Radeon RX 6800 XT). Auf
@@ -623,25 +889,25 @@ Seit Version 1.47.1 ist die Option nicht mehr vorausgewählt; ist die Anpassung 
 Die Komponente ist nicht mit der HD-Modifikation "Anstoss 3 HD + UI Update" verträglich und sollte nicht zusammen
 mit ihr verwendet werden. Wer die HD-Modifikation einrichten möchte, wählt die Option ab; die Datei ddraw.dll wird
 dann auf ihren ursprünglichen Stand zurückgesetzt.
-Treten nach der Installation Darstellungsfehler auf, deaktivieren Sie die Option und wählen Sie erneut "Installieren";
+Treten nach der Installation Darstellungsfehler auf, deaktivieren Sie die Option und wählen Sie erneut "Auswahl installieren";
 die Datei ddraw.dll wird dann auf ihren ursprünglichen Stand zurückgesetzt.
 
-6. Deinstallation
+9. Deinstallation
 -----------------
 Starten Sie das Installationsprogramm und wählen Sie "Deinstallieren". Alle Änderungen an den vier Dateien werden
 zurückgenommen. Zusätzlich legt das Installationsprogramm vor der ersten Änderung einer Datei eine Sicherungskopie
 im selben Ordner an (Endung ".vor-patch" beziehungsweise ".vor-1.41" bei einer Installation von Patch 1.41).
 
-7. Liga-Statistik "Tagesform"
------------------------------
+10. Liga-Statistik "Tagesform"
+------------------------------
 Die Statistik zeigt je Mannschaft die Durchschnittsnote im letzten Spiel mit einer Nachkommastelle (Spalte "Note").
 - Ein niedrigerer Wert ist besser; die Mannschaft mit der besten Durchschnittsnote steht auf Platz 1.
 - Berücksichtigt werden nur Spieler, die in diesem Spiel eine Note erhalten haben. Spieler ohne Note, zum Beispiel
   nach einer späten Einwechslung, gehen nicht in den Durchschnitt ein.
 - Die Statistik wird nach jedem Spieltag neu berechnet. Der Name der Seite ("Tagesform") ist unverändert.
 
-8. Bilanz: Bankguthaben und Geldanlagen (Gruppe "Berechnung")
--------------------------------------------------------------
+11. Bilanz: Bankguthaben und Geldanlagen (Gruppe "Berechnung")
+--------------------------------------------------------------
 Ohne die Korrektur zieht das Spiel vom Bankguthaben den aktuellen Wert der Geldanlagen ab, obwohl im Vereinsvermögen
 nur die eingezahlten Beträge stehen. Mit jedem Wertzuwachs einer Anlage sinkt dadurch das angezeigte Bankguthaben;
 beim Auflösen steigt es um die Auszahlung und zusätzlich um den gesamten Zuwachs.
@@ -651,16 +917,15 @@ beim Auflösen steigt es um die Auszahlung und zusätzlich um den gesamten Zuwac
 - Es entsteht und verschwindet kein Geld; gespeicherte Werte, Einnahmen, Ausgaben und Steuern bleiben unverändert.
 - Die Zeile "Vereinsvermögen am Anfang der Saison" ist unverändert und enthält den Zuwachs der Anlagen nicht.
 
-9. Hinweise zu Spielständen
----------------------------
+12. Hinweise zu Spielständen
+----------------------------
 - Vorhandene Spielstände bleiben verwendbar. Die Korrekturen wirken ab dem jeweils nächsten Ereignis, überwiegend
-  ab dem nächsten Saisonwechsel. Wann eine Korrektur im Einzelnen wirkt, steht unter "Details ..." beziehungsweise
+  ab dem nächsten Saisonwechsel. Wann eine Korrektur im Einzelnen wirkt, steht in der Liste "Änderungen" beziehungsweise
   in der Datei CHANGELOG.txt beim jeweiligen Eintrag.
 - Bereits fehlerhaft gespeicherte Statistikwerte werden nicht nachträglich berichtigt.
-- Die installierte Fassung ist an der Versionsangabe des Spiels (<<EXE_VERSION>>) erkennbar. Version <<VERSION>> ändert
-  nur das Installationsprogramm; die Programmdatei und ihre Versionsangabe sind dieselben wie in Version <<EXE_VERSION>>.
+- Die installierte Fassung ist an der Versionsangabe des Spiels (<<EXE_VERSION>>) erkennbar.
 
-10. Installation zusammen mit "Balancing Patch" 0.4
+13. Installation zusammen mit "Balancing Patch" 0.4
 ---------------------------------------------------
 "Balancing Patch" und "Anstoss 3 HD + UI Update" sind Modifikationen von Seeler1234 aus dem Forum der
 Anstoss-Jünger. "Balancing Patch" ändert Spielregeln; beide sind kein Teil dieses Patches und wurden nicht mit ihrem
@@ -668,9 +933,14 @@ Autor abgestimmt. Das Installationsprogramm erkennt die Programmdatei von "Balan
 - Reihenfolge: zuerst "Balancing Patch" einrichten, danach diesen Patch installieren.
 - Die Deinstallation dieses Patches stellt die Programmdatei von "Balancing Patch" wieder her.
 - Die Stellen beider Änderungssätze überschneiden sich nicht. Die Kombinationen mit "Balancing Patch", mit der
-  HD-Modifikation "Anstoss 3 HD + UI Update" 1.0.12 und mit beiden wurden im Spiel getestet; Tests über viele
+  HD-Modifikation "Anstoss 3 HD + UI Update" 1.0.12 und mit beiden wurden mit Version 1.47.1 im Spiel getestet; die
+  Korrekturen aus den Versionen 1.48 bis 1.50 sind in diesen Kombinationen nicht im Spiel geprüft. Tests über viele
   Saisons stehen aus.
-- Das Fenster zeigt in zwei eigenen Zeilen, welche der beiden Modifikationen im gewählten Ordner erkannt wurde.
+- "Balancing Patch" schaltet die Abnutzung bei zu häufigen Ansprachen ab; mit der Option "Ansprache vor dem
+  Spiel" ist daher jede passende Ansprache wirksam.
+- "Balancing Patch" ändert die Routine der Auf- und Abwertungen an anderer Stelle als die Option "Auf- und
+  Abwertungen" (644 Bytes entfernt); das Zusammenspiel beider Änderungen wurde nicht geprüft.
+- Das Fenster zeigt unter dem Installationsordner, welche der beiden Modifikationen im gewählten Ordner erkannt wurde.
 - Bei anderen Versionen der Modifikation prüft das Installationsprogramm jede Stelle einzeln; es ändert nichts,
   wenn eine Stelle einen unbekannten Inhalt hat, und meldet andernfalls eine abweichende Prüfsumme.
 '''
@@ -683,9 +953,15 @@ def main():
     exe = sites(EXE_SHA, exe_ids)
     rch = sites(RCH_SHA, RCH_IDS)
     dd = sites(DDRAW_SHA, DDRAW_IDS, lambda pid: 'B')
-    assert {g for _, g, *_ in rch} == {'B'}
-    exe_voll = patched('anstoss3.exe', EXE_SHA, exe)
-    exe_ohne = patched('anstoss3.exe', EXE_SHA, exe, 'B')
+    assert {g for _, g, *_ in rch} == {'B', 'S'}
+    assert {g for _, g, *_ in exe} == set(EXE_GRUPPEN)
+    # checksum of anstoss3.exe for every choice of the options L, A, S, W (B always, E with S or W)
+    exe_data = {(l, a, s_, w): patched('anstoss3.exe', EXE_SHA, exe, letters(l, a, s_, w))
+                for l in (0, 1) for a in (0, 1) for s_ in (0, 1) for w in (0, 1)}
+    exe_sums = [('', EXE_SHA)] + [(letters(*k), sha256(d)) for k, d in sorted(exe_data.items())]
+    assert len({sha for _, sha in exe_sums}) == 17
+    exe_voll, exe_ohne = exe_data[1, 0, 0, 0], exe_data[0, 0, 0, 0]     # preselected: B and L
+    exe_voll_a, exe_ohne_a = exe_data[1, 1, 0, 0], exe_data[0, 1, 0, 0]
     if os.path.exists(BAL_EXE):             # optional check: every site has its original content in the mod's file
         bal = open(BAL_EXE, 'rb').read()
         assert sha256(bal) == BAL_SHA, 'build/balancing-0.4/anstoss3.exe ist nicht die erwartete Fassung'
@@ -694,22 +970,23 @@ def main():
         print(f'  {BAL_NAME}: alle {len(exe)} Stellen im Originalzustand')
     else:
         print(f'  {BAL_NAME}: nicht geprüft (build/balancing-0.4/anstoss3.exe fehlt)')
-    rch_neu = patched(os.path.join('deb', 'MeineDialoge.rch'), RCH_SHA, rch)
+    rch_neu = patched(os.path.join('deb', 'MeineDialoge.rch'), RCH_SHA, rch, 'B')
+    rch_neu_s = patched(os.path.join('deb', 'MeineDialoge.rch'), RCH_SHA, rch, 'BS')
     dd_neu = patched('ddraw.dll', DDRAW_SHA, dd)
     saq_alt, saq_neu, saq_texte = saq_build()
     ps = (TEMPLATE
           .replace('<<VERSION>>', VERSION)
-          .replace('<<EXE_ORIGINAL>>', EXE_SHA).replace('<<EXE_FERTIG>>', sha256(exe_voll))
-          .replace('<<EXE_OHNE>>', sha256(exe_ohne)).replace('<<EXE_STELLEN>>', ps_sites(exe))
+          .replace('<<EXE_ORIGINAL>>', EXE_SHA).replace('<<EXE_STELLEN>>', ps_sites(exe))
+          .replace('<<EXE_SUMMEN>>', ps_sums(EXE_GRUPPEN, exe_sums))
+          .replace('<<RCH_SUMMEN>>', ps_sums('BS', [('', RCH_SHA), ('B', sha256(rch_neu)), ('BS', sha256(rch_neu_s))]))
+          .replace('<<MODULE>>', window_modules())
           .replace('<<BAL_NAME>>', BAL_NAME).replace('<<EXE_BALANCING>>', BAL_SHA)
           .replace('<<HD_SHA>>', HD_SHA).replace('<<HD_VERSION>>', HD_VERSION).replace('<<MOD_AUTOR>>', MOD_AUTOR)
-          .replace('<<RCH_ORIGINAL>>', RCH_SHA).replace('<<RCH_FERTIG>>', sha256(rch_neu))
           .replace('<<RCH_STELLEN>>', ps_sites(rch))
           .replace('<<DD_ORIGINAL>>', DDRAW_SHA).replace('<<DD_FERTIG>>', sha256(dd_neu))
           .replace('<<DD_STELLEN>>', ps_sites(dd))
           .replace('<<SAQ_ORIGINAL>>', sha256(saq_alt)).replace('<<SAQ_FERTIG>>', sha256(saq_neu))
           .replace('<<SAQ_TEXTE>>', ps_texte(saq_texte))
-          .replace('<<LOGIK_TEXT>>', ps_text(LOGIK_TEXT))
           .replace('<<EINTRAEGE>>', window_entries()))
     assert '<<' not in ps
     for bad in '„“‚‘’':                     # would end or start a string in Windows PowerShell
@@ -734,12 +1011,23 @@ def main():
     # reference files for tools/patch_test.ps1 (build/ is not part of the repository)
     os.makedirs(REF, exist_ok=True)
     for fn, data in (('anstoss3.exe', exe_voll), ('anstoss3-ohne-spiellogik.exe', exe_ohne),
+                     ('anstoss3-mit-ansprache.exe', exe_voll_a),
+                     ('anstoss3-ohne-spiellogik-mit-ansprache.exe', exe_ohne_a),
+                     ('anstoss3-mit-spielerinfo.exe', exe_data[1, 0, 1, 0]),
+                     ('anstoss3-mit-aufabwertung.exe', exe_data[1, 0, 0, 1]),
+                     ('anstoss3-mit-allem.exe', exe_data[1, 1, 1, 1]),
+                     ('MeineDialoge-spielerinfo.rch', rch_neu_s),
                      ('MeineDialoge.rch', rch_neu), ('ddraw.dll', dd_neu), ('Ereignis.saq', saq_neu)):
         with open(os.path.join(REF, fn), 'wb') as f:
             f.write(data)
     n_l = len({pid for pid, g, *_ in exe if g == 'L'})
-    print(f'Patch {VERSION}: {len(exe)} Stellen in anstoss3.exe ({len(exe_ids)} Korrekturen, davon {n_l} Berechnung), '
+    n_a = len({pid for pid, g, *_ in exe if g in 'ASWE'})
+    print(f'Patch {VERSION}: {len(exe)} Stellen in anstoss3.exe ({len(exe_ids)} Korrekturen, davon {n_l} Berechnung, '
+          f'{n_a} in eigenen Optionen), '
           f'{len(rch)} in deb\\MeineDialoge.rch, {len(dd)} in ddraw.dll -> {OUT}')
+    print(f'  mit Ansprache: mit Spiellogik {sha256(exe_voll_a)[:8]}, ohne {sha256(exe_ohne_a)[:8]}; mit Spielerinfo '
+          f'{sha256(exe_data[1, 0, 1, 0])[:8]}, mit Auf-/Abwertung {sha256(exe_data[1, 0, 0, 1])[:8]}, mit allem '
+          f'{sha256(exe_data[1, 1, 1, 1])[:8]}; MeineDialoge.rch mit Spielerinfo {sha256(rch_neu_s)[:8]}')
     print(f'  anstoss3.exe mit Spiellogik {sha256(exe_voll)[:8]}, ohne {sha256(exe_ohne)[:8]}; '
           f'MeineDialoge.rch {sha256(rch_neu)[:8]}; ddraw.dll {sha256(dd_neu)[:8]}; '
           f'Ereignis.saq {sha256(saq_neu)[:8]} ({len(saq_texte)} Texte, {len(EINTRAEGE)} Einträge)')
@@ -749,24 +1037,25 @@ TEMPLATE = r'''# ANSTOSS 3 - Inoffizieller Patch <<VERSION>>
 # Erzeugt von tools/patch_bauen.py - nicht von Hand ändern.
 # Enthält keine Spieldateien: Es werden nur einzelne Stellen der vorhandenen Dateien geändert (mit Prüfung des alten Inhalts).
 #   Fenster:       Anstoss3-Patch-<<VERSION>>.cmd starten
-#   ohne Fenster:  -Still -Ordner "<Installationsordner>" [-OhneSpiellogik] [-Ddraw] [-Entfernen]
+#   ohne Fenster:  -Still -Ordner "<Installationsordner>" [-OhneSpiellogik] [-MitAnsprachen] [-MitSpielerinfo]
+#                  [-MitAufAbwertung] [-Ddraw] [-Entfernen]
 #   Prüfhilfe:     -Probe "<bild.png>" baut das Fenster unsichtbar, meldet den erkannten Zustand und ändert nichts;
-#                  mit -ProbeEintrag <Nr> wird stattdessen der Details-Dialog dieses Eintrags (ab 0) als Bild gespeichert
-param([string]$Ordner = '', [switch]$Still, [switch]$Ddraw, [switch]$OhneSpiellogik, [switch]$Entfernen, [string]$Probe = '', [int]$ProbeEintrag = -1)
+#                  mit -ProbeEintrag <Nr> wird stattdessen die Liste der Änderungen dieses Moduls (ab 0) als Bild gespeichert
+param([string]$Ordner = '', [switch]$Still, [switch]$Ddraw, [switch]$OhneSpiellogik, [switch]$MitAnsprachen, [switch]$MitSpielerinfo, [switch]$MitAufAbwertung, [switch]$Entfernen, [string]$Probe = '', [int]$ProbeEintrag = -1)
 $ErrorActionPreference = 'Stop'
 $Version = '<<VERSION>>'
 $GogId = '1886141726'
 
-# Gruppe einer Stelle: B = optische Änderungen (immer), L = Berechnungskorrekturen und -änderungen (abwählbar).
+# Gruppe einer Stelle: B = optische Änderungen (immer), L = Berechnungskorrekturen und -änderungen (abwählbar),
+# eigene Optionen (nicht vorausgewählt): A = »Ansprache vor dem Spiel«, S = »Spielerinfo-Optimierungen«,
+# W = »Auf- und Abwertungen«; E = gemeinsame Stellen von S und W (installiert, sobald eine der beiden gewählt ist).
 # Alt: zulässige bisherige Inhalte einer Stelle; der erste ist der Originalzustand (Version 1.40), AltName nennt die Fassungen.
 # Summen: Prüfsumme der Datei je Sollzustand der Gruppen (in der Reihenfolge von Gruppen).
 $Exe = @{
     Datei = 'anstoss3.exe'; Sicherungen = @('anstoss3.exe.vor-patch', 'anstoss3.exe.vor-1.41')
-    Gruppen = @('B', 'L')
+    Gruppen = @('B', 'L', 'A', 'S', 'W', 'E')
     Summen = @{
-        'original/original' = '<<EXE_ORIGINAL>>'
-        'neu/original' = '<<EXE_OHNE>>'
-        'neu/neu' = '<<EXE_FERTIG>>'
+<<EXE_SUMMEN>>
     }
     # Bekannte Ausgangsfassungen: Prüfsumme der Datei, wenn alle Stellen im Originalzustand sind. Name leer = Version 1.40.
     Basen = @(
@@ -779,10 +1068,9 @@ $Exe = @{
 }
 $Rch = @{
     Datei = 'deb\MeineDialoge.rch'; Sicherungen = @('deb\MeineDialoge.rch.vor-patch')
-    Gruppen = @('B')
+    Gruppen = @('B', 'S')
     Summen = @{
-        'original' = '<<RCH_ORIGINAL>>'
-        'neu' = '<<RCH_FERTIG>>'
+<<RCH_SUMMEN>>
     }
     Stellen = @(
 <<RCH_STELLEN>>
@@ -815,7 +1103,12 @@ $Saq = @{
 <<SAQ_TEXTE>>
     )
 }
-# Behobene Fehler für die Liste und den Details-Dialog, in der Reihenfolge der Fehlerarten.
+# Module des Fensters: Key = Gruppe der Stellen (D = ddraw.dll); B ist das Grundpaket und nicht abwählbar.
+$Module = @(
+<<MODULE>>
+)
+# Einträge für die Listen der Änderungen, in der Reihenfolge der Fehlerarten. Modul: Schlüssel der Module, die den
+# Eintrag zeigen.
 $Eintraege = @(
 <<EINTRAEGE>>
 )
@@ -1013,6 +1306,7 @@ function SaqText($z) {
 }
 
 $KeinZugriff = "Auf den Installationsordner kann nicht schreibend zugegriffen werden. Bitte starten Sie die Datei Anstoss3-Patch-$Version.cmd über das Kontextmenü mit der Option »Als Administrator ausführen«."
+$OptionName = @{ A = 'Ansprache vor dem Spiel'; S = 'Spielerinfo-Optimierungen'; W = 'Auf- und Abwertungen' }
 function FehlerText($fehler) {
     $e = $fehler.Exception
     while ($e.InnerException) { $e = $e.InnerException }
@@ -1068,20 +1362,25 @@ function ExeText($z) {
     if ($z.Status -eq 'fremd') { return 'anstoss3.exe: Unbekannte Dateifassung. Der Patch setzt Version 1.40 voraus; die Datei wird nicht verändert.' }
     if ($z.Status -eq 'original') { return 'anstoss3.exe: Version 1.40, Fehler-Patch nicht installiert.' }
     $l = $z.Gruppe['L']
+    $mitA = ''
+    $da = @(foreach ($g in 'A', 'S', 'W') { if ($z.Gruppe[$g].Status -eq 'fertig') { "»$($OptionName[$g])«" } })
+    $halb = @(foreach ($g in 'A', 'S', 'W') { if ($z.Gruppe[$g].Status -eq 'teilweise') { "»$($OptionName[$g])«" } })
+    if ($da.Count -gt 0) { $mitA += " Installierte Optionen: $($da -join ', ')." }
+    if ($halb.Count -gt 0) { $mitA += " Unvollständig installiert: $($halb -join ', ')." }
     if ($z.Gruppe['B'].Status -eq 'fertig') {
-        if ($l.Status -eq 'fertig') { return "anstoss3.exe: Patch $Version ist installiert, einschließlich der Berechnungskorrekturen und -änderungen." }
-        if ($l.Status -eq 'original') { return "anstoss3.exe: Patch $Version ist installiert, ohne die Berechnungskorrekturen und -änderungen." }
-        return "anstoss3.exe: Patch $Version ist installiert; die Berechnungskorrekturen und -änderungen sind unvollständig ($($l.Neu) von $($l.Gesamt) Änderungen)."
+        if ($l.Status -eq 'fertig') { return "anstoss3.exe: Patch $Version ist installiert, einschließlich der Berechnungskorrekturen und -änderungen.$mitA" }
+        if ($l.Status -eq 'original') { return "anstoss3.exe: Patch $Version ist installiert, ohne die Berechnungskorrekturen und -änderungen.$mitA" }
+        return "anstoss3.exe: Patch $Version ist installiert; die Berechnungskorrekturen und -änderungen sind unvollständig ($($l.Neu) von $($l.Gesamt) Änderungen).$mitA"
     }
-    if ($z.Vorversion) { return "anstoss3.exe: Patch $($z.Vorversion) ist installiert ($($z.Neu) von $($z.Gesamt) Änderungen der Version $Version). »Installieren« aktualisiert auf Version $Version." }
-    return "anstoss3.exe: Der Patch ist unvollständig installiert ($($z.Neu) von $($z.Gesamt) Änderungen). Mit »Installieren« wird Version $Version vollständig installiert."
+    if ($z.Vorversion) { return "anstoss3.exe: Patch $($z.Vorversion) ist installiert ($($z.Neu) von $($z.Gesamt) Änderungen der Version $Version). »Auswahl installieren« aktualisiert auf Version $Version." }
+    return "anstoss3.exe: Der Patch ist unvollständig installiert ($($z.Neu) von $($z.Gesamt) Änderungen). Mit »Auswahl installieren« wird Version $Version vollständig installiert."
 }
 function RchText($z) {
     switch ($z.Status) {
         'fehlt'     { 'deb\MeineDialoge.rch: Nicht vorhanden. Die Spaltenüberschrift der Tagesform bleibt »Form«.' }
         'original'  { 'deb\MeineDialoge.rch: Originalfassung.' }
-        'fertig'    { 'deb\MeineDialoge.rch: Die Anpassung ist installiert.' }
-        'teilweise' { 'deb\MeineDialoge.rch: Die Anpassung ist unvollständig installiert.' }
+        'fertig'    { 'deb\MeineDialoge.rch: Alle Anpassungen sind installiert (Überschrift der Tagesform, Feld »Einsätze« der Spielerinfo).' }
+        'teilweise' { 'deb\MeineDialoge.rch: Angepasst (ohne das breitere Feld »Einsätze« der Option »Spielerinfo-Optimierungen« oder unvollständig).' }
         default     { 'deb\MeineDialoge.rch: Unbekannte Fassung, wird nicht verändert. Die Spaltenüberschrift der Tagesform bleibt »Form«.' }
     }
 }
@@ -1103,13 +1402,15 @@ function LogikAbgewaehlt($z) {
 }
 
 # Führt Installation oder Deinstallation aus und gibt die Meldungen zurück.
-function Ausfuehren([string]$ordner, [bool]$mitDdraw, [bool]$mitLogik, [bool]$entfernen) {
+# $wahl: gewählte Module (L, A, S, W, D -> $true / $false).
+function Ausfuehren([string]$ordner, $wahl, [bool]$entfernen) {
     $m = New-Object System.Collections.ArrayList
     if (SpielLaeuft) { throw 'ANSTOSS 3 wird derzeit ausgeführt. Bitte beenden Sie das Spiel und wiederholen Sie den Vorgang.' }
     $ze = Zustand $ordner $Exe; $zr = Zustand $ordner $Rch; $zd = Zustand $ordner $Dd; $zs = SaqZustand $ordner
     if ($ze.Status -eq 'fehlt') { throw 'Im angegebenen Ordner wurde keine anstoss3.exe gefunden.' }
     if ($ze.Status -eq 'fremd') { throw 'Die Datei anstoss3.exe entspricht nicht Version 1.40 oder wurde anderweitig verändert. Es wurden keine Änderungen vorgenommen.' }
-    $an = @{ B = 'neu'; L = 'neu' }; $aus = @{ B = 'original'; L = 'original' }
+    $an = @{ B = 'neu' }
+    $aus = @{ B = 'original'; L = 'original'; A = 'original'; S = 'original'; W = 'original'; E = 'original' }
     if ($entfernen) {
         [void]$m.Add((Anwenden $ordner $Exe $aus $false))
         if (Geaendert $zr) { [void]$m.Add((Anwenden $ordner $Rch $aus $false)) }
@@ -1117,22 +1418,28 @@ function Ausfuehren([string]$ordner, [bool]$mitDdraw, [bool]$mitLogik, [bool]$en
         if (Geaendert $zs) { [void]$m.Add((SaqAnwenden $ordner 'original' $false)) }
         [void]$m.Add('Die Deinstallation ist abgeschlossen.')
     } else {
-        $sollExe = @{ B = 'neu'; L = 'neu' }
-        if (-not $mitLogik) { $sollExe.L = 'original' }
+        $sollExe = @{ B = 'neu' }
+        foreach ($g in 'L', 'A', 'S', 'W') { if ($wahl[$g]) { $sollExe[$g] = 'neu' } else { $sollExe[$g] = 'original' } }
+        # gemeinsame Stellen von »Spielerinfo-Optimierungen« und »Auf- und Abwertungen«
+        if ($wahl['S'] -or $wahl['W']) { $sollExe['E'] = 'neu' } else { $sollExe['E'] = 'original' }
         [void]$m.Add((Anwenden $ordner $Exe $sollExe $true))
-        if ($zr.Status -eq 'fehlt' -or $zr.Status -eq 'fremd') { [void]$m.Add((RchText $zr)) }
-        else { [void]$m.Add((Anwenden $ordner $Rch $an $true)) }
+        if ($zr.Status -eq 'fehlt' -or $zr.Status -eq 'fremd') {
+            [void]$m.Add((RchText $zr))
+            if ($wahl['S']) { [void]$m.Add('deb\MeineDialoge.rch: Das Feld »Einsätze« der Spielerinfo wurde nicht verbreitert; sein Text kann abgeschnitten erscheinen.') }
+        } else { [void]$m.Add((Anwenden $ordner $Rch @{ B = 'neu'; S = $sollExe['S'] } $true)) }
         if ($zs.Status -eq 'fehlt' -or $zs.Status -eq 'fremd') { [void]$m.Add((SaqText $zs)) }
         else { [void]$m.Add((SaqAnwenden $ordner 'neu' $true)) }
         if ($zd.Status -eq 'fehlt' -or $zd.Status -eq 'fremd') {
-            if ($mitDdraw) { [void]$m.Add((DdText $zd)) }
-        } elseif ($mitDdraw) {
+            if ($wahl['D']) { [void]$m.Add((DdText $zd)) }
+        } elseif ($wahl['D']) {
             [void]$m.Add((Anwenden $ordner $Dd $an $true))
         } elseif ($zd.Status -ne 'original') {
             [void]$m.Add((Anwenden $ordner $Dd $aus $false))
         }
-        if ($mitLogik) { [void]$m.Add("Die Installation von Patch $Version ist abgeschlossen (einschließlich der Berechnungskorrekturen und -änderungen).") }
-        else { [void]$m.Add("Die Installation von Patch $Version ist abgeschlossen (ohne die Berechnungskorrekturen und -änderungen).") }
+        if ($wahl['L']) { $was = 'einschließlich der Berechnungskorrekturen und -änderungen' } else { $was = 'ohne die Berechnungskorrekturen und -änderungen' }
+        $mit = @(foreach ($g in 'A', 'S', 'W') { if ($wahl[$g]) { "»$($OptionName[$g])«" } })
+        if ($mit.Count -gt 0) { $was += "; Optionen: $($mit -join ', ')" } else { $was += '; ohne weitere Optionen' }
+        [void]$m.Add("Die Installation von Patch $Version ist abgeschlossen ($was).")
     }
     return $m
 }
@@ -1143,7 +1450,8 @@ if ($Still) {
         if (-not $Ordner) { $Ordner = SpielSuchen }
         if (-not $Ordner) { throw 'Der Installationsordner wurde nicht gefunden. Bitte geben Sie ihn mit -Ordner an.' }
         "Installationsordner: $Ordner"
-        Ausfuehren $Ordner ([bool]$Ddraw) (-not [bool]$OhneSpiellogik) ([bool]$Entfernen)
+        $wahl = @{ L = (-not [bool]$OhneSpiellogik); A = [bool]$MitAnsprachen; S = [bool]$MitSpielerinfo; W = [bool]$MitAufAbwertung; D = [bool]$Ddraw }
+        Ausfuehren $Ordner $wahl ([bool]$Entfernen)
         exit 0
     } catch {
         FehlerText $_
@@ -1151,129 +1459,189 @@ if ($Still) {
     }
 }
 
-# ---------- Fenster ----------
+# ---------- Fenster (Launcher) ----------
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 [System.Windows.Forms.Application]::EnableVisualStyles()
 
+function Farbe([int]$r, [int]$g, [int]$b) { return [System.Drawing.Color]::FromArgb($r, $g, $b) }
+$Gruen = Farbe 0 122 61; $GruenDunkel = Farbe 0 92 46; $GruenHell = Farbe 232 245 236; $GruenText = Farbe 214 240 224
+$Weiss = [System.Drawing.Color]::White; $Dunkel = Farbe 33 37 41; $Grau = Farbe 108 117 125
+$Linie = Farbe 222 226 230; $Flaeche = Farbe 248 249 250; $Warnung = Farbe 176 96 0
+
 $Schrift = New-Object System.Drawing.Font('Segoe UI', 9)
-$Fett = New-Object System.Drawing.Font('Segoe UI', 9, [System.Drawing.FontStyle]::Bold)
+$Fett = New-Object System.Drawing.Font('Segoe UI', 9.75, [System.Drawing.FontStyle]::Bold)
 $Gross = New-Object System.Drawing.Font('Segoe UI', 12, [System.Drawing.FontStyle]::Bold)
+$Titel = New-Object System.Drawing.Font('Segoe UI', 20, [System.Drawing.FontStyle]::Bold)
+$Unter = New-Object System.Drawing.Font('Segoe UI', 10)
 
+$Breite = 1000                                                    # Breite der Fensterfläche
 $f = New-Object System.Windows.Forms.Form
-$f.Text = "ANSTOSS 3 - Inoffizieller Patch $Version"
-$f.ClientSize = New-Object System.Drawing.Size(1040, 860)
+$f.Text = "ANSTOSS 3 Launcher - Inoffizieller Patch $Version"
 $f.StartPosition = 'CenterScreen'
-$f.FormBorderStyle = 'Sizable'
-$f.MinimumSize = New-Object System.Drawing.Size(860, 640)
-$f.Font = $Schrift
+$f.FormBorderStyle = 'FixedSingle'; $f.MaximizeBox = $false
+$f.Font = $Schrift; $f.BackColor = $Weiss; $f.ForeColor = $Dunkel
 
-# $anker: Seiten, an denen das Element beim Vergrößern des Fensters hängt
-function Neu($typ, $x, $y, $w, $h, $text, $anker = 'Top,Left') {
+function Neu($typ, $x, $y, $w, $h, $text, $eltern = $f) {
     $c = New-Object "System.Windows.Forms.$typ"
     $c.Location = New-Object System.Drawing.Point($x, $y)
     $c.Size = New-Object System.Drawing.Size($w, $h)
     if ($null -ne $text) { $c.Text = $text }
-    $c.Anchor = [System.Windows.Forms.AnchorStyles]$anker
-    $f.Controls.Add($c)
+    $eltern.Controls.Add($c)
     return $c
 }
-
-$kopf = Neu 'Label' 16 12 1008 24 "ANSTOSS 3 - Inoffizieller Patch $Version" 'Top,Left,Right'
-$kopf.Font = $Gross
-[void](Neu 'Label' 16 40 1008 18 'Behebt Programmfehler der Version 1.40. Es werden ausschließlich einzelne Stellen und Texte vorhandener Dateien geändert; zuvor werden Sicherungskopien angelegt.' 'Top,Left,Right')
-
-[void](Neu 'Label' 16 68 400 18 'Installationsordner:')
-$tb = Neu 'TextBox' 16 88 880 24 '' 'Top,Left,Right'
-$suche = Neu 'Button' 904 86 120 27 'Durchsuchen ...' 'Top,Right'
-$lblExe = Neu 'Label' 16 120 1008 18 '' 'Top,Left,Right'
-$lblRch = Neu 'Label' 16 140 1008 18 '' 'Top,Left,Right'
-$lblDd = Neu 'Label' 16 160 1008 18 '' 'Top,Left,Right'
-$lblSaq = Neu 'Label' 16 180 1008 18 '' 'Top,Left,Right'
-$lblBal = Neu 'Label' 16 204 1008 18 '' 'Top,Left,Right'
-$lblHd = Neu 'Label' 16 224 1008 18 '' 'Top,Left,Right'
-
-$cbL = Neu 'CheckBox' 16 252 1008 22 'Berechnungskorrekturen und -änderungen installieren (abwählbar)' 'Top,Left,Right'
-$cbL.Font = $Fett
-[void](Neu 'Label' 34 274 990 52 '<<LOGIK_TEXT>>' 'Top,Left,Right')
-
-$cb = Neu 'CheckBox' 16 332 1008 22 'Angepasste ddraw.dll installieren (optional, nur GOG-Ausgabe; nicht zusammen mit der HD-Modifikation)' 'Top,Left,Right'
-$cb.Font = $Fett
-[void](Neu 'Label' 34 354 990 36 'Behebt eine Eingabeverzögerung von 2 bis 3 Sekunden nach Mausklicks, die mit aktuellen Grafikkarten auftreten kann. Nicht zusammen mit der HD-Modifikation »Anstoss 3 HD + UI Update« verwenden; die beiden sind nicht verträglich.' 'Top,Left,Right')
-
-$lblListe = Neu 'Label' 16 404 500 18 "Behobene Fehler ($($Eintraege.Count) Einträge)"
-$lblListe.Font = $Fett
-$lblHinweis = Neu 'Label' 424 404 600 18 'Eintrag auswählen und »Details ...« wählen oder doppelt anklicken.' 'Top,Right'
-$lblHinweis.TextAlign = 'TopRight'
-$lv = Neu 'ListView' 16 426 1008 298 $null 'Top,Bottom,Left,Right'
-$lv.View = 'Details'; $lv.FullRowSelect = $true; $lv.MultiSelect = $false; $lv.HideSelection = $false
-$lv.ShowGroups = $true; $lv.HeaderStyle = 'Nonclickable'; $lv.ShowItemToolTips = $true
-[void]$lv.Columns.Add('Behobener Fehler', 700)
-[void]$lv.Columns.Add('Art', 180)
-[void]$lv.Columns.Add('Seit Version', 90)
-$bereiche = @{}
-for ($i = 0; $i -lt $Eintraege.Count; $i++) {
-    $e = $Eintraege[$i]
-    if (-not $bereiche.ContainsKey($e.Bereich)) {
-        $g = New-Object System.Windows.Forms.ListViewGroup($e.Bereich)
-        [void]$lv.Groups.Add($g)
-        $bereiche[$e.Bereich] = $g
+# Flache Schaltfläche: $haupt = grün gefüllt, sonst weiß mit grünem Rand
+function Knopf($b, [bool]$haupt) {
+    $b.FlatStyle = 'Flat'; $b.Cursor = [System.Windows.Forms.Cursors]::Hand
+    if ($haupt) {
+        $b.BackColor = $Gruen; $b.ForeColor = $Weiss; $b.Font = $Fett
+        $b.FlatAppearance.BorderColor = $GruenDunkel; $b.FlatAppearance.MouseOverBackColor = $GruenDunkel
+    } else {
+        $b.BackColor = $Weiss; $b.ForeColor = $GruenDunkel
+        $b.FlatAppearance.BorderColor = $Gruen; $b.FlatAppearance.MouseOverBackColor = $GruenHell
     }
-    $it = New-Object System.Windows.Forms.ListViewItem($e.Titel)
-    [void]$it.SubItems.Add($e.Art)
-    [void]$it.SubItems.Add($e.Seit)
-    $it.Tag = $i
-    $it.Group = $bereiche[$e.Bereich]
-    [void]$lv.Items.Add($it)
 }
-function SpaltenAnpassen { $lv.Columns[0].Width = [Math]::Max(300, $lv.ClientSize.Width - $lv.Columns[1].Width - $lv.Columns[2].Width - 4) }
-$lv.Add_Resize({ SpaltenAnpassen })
 
-$det = Neu 'Button' 16 732 150 30 'Details ...' 'Bottom,Left'
-$det.Enabled = $false
-$ok = Neu 'Button' 554 732 150 30 'Installieren' 'Bottom,Right'
-$weg = Neu 'Button' 714 732 150 30 'Deinstallieren' 'Bottom,Right'
-$zu = Neu 'Button' 874 732 150 30 'Schließen' 'Bottom,Right'
-$log = Neu 'TextBox' 16 772 1008 72 '' 'Bottom,Left,Right'
+# Kopf: Titel und Spielstart
+$kopf = Neu 'Panel' 0 0 $Breite 88 $null
+$kopf.BackColor = $Gruen
+$t1 = Neu 'Label' 20 8 560 42 'ANSTOSS 3' $kopf
+$t1.Font = $Titel; $t1.ForeColor = $Weiss
+$t2 = Neu 'Label' 25 54 640 22 "Launcher  |  Inoffizieller Patch $Version" $kopf
+$t2.Font = $Unter; $t2.ForeColor = $GruenText
+$start = Neu 'Button' ($Breite - 24 - 210) 22 210 44 'Spiel starten' $kopf
+$start.FlatStyle = 'Flat'; $start.Cursor = [System.Windows.Forms.Cursors]::Hand; $start.Font = $Gross
+$start.BackColor = $Weiss; $start.ForeColor = $GruenDunkel
+$start.FlatAppearance.BorderSize = 0; $start.FlatAppearance.MouseOverBackColor = $GruenHell
+
+# Ordner und Zustand
+$l = Neu 'Label' 24 100 400 18 'Installationsordner'
+$l.ForeColor = $Grau
+$tb = Neu 'TextBox' 24 120 ($Breite - 48 - 252) 24 ''
+$suche = Neu 'Button' ($Breite - 24 - 244) 118 120 28 'Durchsuchen ...'
+Knopf $suche $false
+$stat = Neu 'Button' ($Breite - 24 - 118) 118 118 28 'Dateistatus ...'
+Knopf $stat $false
+$lblExe = Neu 'Label' 24 156 ($Breite - 48) 18 ''
+$lblExe.AutoEllipsis = $true
+$lblMod = Neu 'Label' 24 176 ($Breite - 48) 18 ''
+$lblMod.ForeColor = $Grau
+$tr = Neu 'Label' 24 202 ($Breite - 48) 1 ''
+$tr.BackColor = $Linie
+
+# Module: je Zeile Auswahl, Beschreibung, Zustand und die Liste der Änderungen
+$lm = Neu 'Label' 24 212 400 24 'Module'
+$lm.Font = $Gross; $lm.ForeColor = $GruenDunkel
+$cbs = @{}; $lblStatus = @{}
+$y = 244
+$breiteText = $Breite - 48 - 19 - 280
+foreach ($mo in $Module) {
+    $cbm = Neu 'CheckBox' 24 $y ($Breite - 48 - 280) 22 $mo.Titel
+    $cbm.Font = $Fett; $cbm.Tag = $mo.Key
+    if ($mo.Key -eq 'B') { $cbm.AutoCheck = $false; $cbm.Checked = $true }
+    else { $cbm.Add_Click({ $script:gesetzt[[string]$this.Tag] = $true }) }
+    $d = Neu 'Label' 43 ($y + 24) $breiteText 18 $mo.Text
+    $d.ForeColor = $Grau; $d.UseMnemonic = $false
+    $h = $d.GetPreferredSize((New-Object System.Drawing.Size($breiteText, 0))).Height
+    $d.Height = $h
+    $s = Neu 'Label' ($Breite - 24 - 268) ($y + 3) 130 20 ''
+    $s.TextAlign = 'MiddleRight'
+    $anzahl = @($Eintraege | Where-Object { $_.Modul.Contains($mo.Key) }).Count
+    $k = Neu 'Button' ($Breite - 24 - 128) $y 128 28 "Änderungen ($anzahl)"
+    Knopf $k $false
+    $k.Tag = $mo.Key
+    $k.Add_Click({ ModulZeigen ([string]$this.Tag) })
+    $cbs[$mo.Key] = $cbm; $lblStatus[$mo.Key] = $s
+    $y += 24 + $h + 14
+    $tr = Neu 'Label' 24 ($y - 6) ($Breite - 48) 1 ''
+    $tr.BackColor = $Linie
+    $y += 4
+}
+
+$y += 6
+$ok = Neu 'Button' 24 $y 220 38 'Auswahl installieren'
+Knopf $ok $true
+$weg = Neu 'Button' 254 $y 150 38 'Deinstallieren'
+Knopf $weg $false
+$zu = Neu 'Button' ($Breite - 24 - 130) $y 130 38 'Schließen'
+Knopf $zu $false
+$y += 50
+$log = Neu 'TextBox' 24 $y ($Breite - 48) 78 ''
 $log.Multiline = $true; $log.ReadOnly = $true; $log.ScrollBars = 'Vertical'; $log.TabStop = $false
+$log.BackColor = $Flaeche; $log.BorderStyle = 'FixedSingle'
+$y += 78 + 16
+$f.ClientSize = New-Object System.Drawing.Size($Breite, $y)
 
-# Ein Textabsatz im Details-Dialog; gibt die nächste freie Höhe zurück.
-function Absatz($flaeche, [int]$y, [string]$text, $schrift, [int]$breite, [int]$abstand, $farbe = $null) {
-    $l = New-Object System.Windows.Forms.Label
-    $l.UseMnemonic = $false; $l.AutoSize = $false; $l.Font = $schrift; $l.Text = $text
-    if ($farbe) { $l.ForeColor = $farbe }
-    $h = $l.GetPreferredSize((New-Object System.Drawing.Size($breite, 0))).Height
-    $l.Location = New-Object System.Drawing.Point(20, $y)
-    $l.Size = New-Object System.Drawing.Size($breite, $h)
-    $flaeche.Controls.Add($l)
-    return ($y + $h + $abstand)
+# Ein Textabsatz in der Detailfläche; gibt die nächste freie Höhe zurück.
+function Absatz($flaeche, [int]$py, [string]$text, $schrift, [int]$breite, [int]$abstand, $farbe) {
+    $ab = New-Object System.Windows.Forms.Label
+    $ab.UseMnemonic = $false; $ab.AutoSize = $false; $ab.Font = $schrift; $ab.Text = $text; $ab.ForeColor = $farbe
+    $hoehe = $ab.GetPreferredSize((New-Object System.Drawing.Size($breite, 0))).Height
+    $ab.Location = New-Object System.Drawing.Point(2, $py)
+    $ab.Size = New-Object System.Drawing.Size($breite, $hoehe)
+    $flaeche.Controls.Add($ab)
+    return ($py + $hoehe + $abstand)
 }
-# Details eines Eintrags: Fehler, Korrektur, Auswirkung. Mit $bild wird der Dialog nur als Bild gespeichert.
-function DetailsZeigen([int]$nr, [string]$bild = '') {
-    $e = $Eintraege[$nr]
+# Änderungen eines Moduls: Liste nach Fehlerart, darunter Fehler, Korrektur und Auswirkung des gewählten Eintrags.
+# Mit $bild wird der Dialog nur als Bild gespeichert.
+function ModulZeigen([string]$key, [string]$bild = '') {
+    $mo = $Module | Where-Object { $_.Key -eq $key }
+    $liste = @($Eintraege | Where-Object { $_.Modul.Contains($key) })
     $d = New-Object System.Windows.Forms.Form
-    $d.Text = "Details zum Eintrag $($nr + 1) von $($Eintraege.Count)"
-    $d.ClientSize = New-Object System.Drawing.Size(820, 600)
+    $d.Text = "Änderungen: $($mo.Titel)"
+    $d.ClientSize = New-Object System.Drawing.Size(900, 680)
     $d.StartPosition = 'CenterParent'; $d.FormBorderStyle = 'FixedDialog'
-    $d.MaximizeBox = $false; $d.MinimizeBox = $false; $d.ShowInTaskbar = $false; $d.Font = $Schrift
-    $fl = New-Object System.Windows.Forms.Panel
-    $fl.Location = New-Object System.Drawing.Point(0, 0)
-    $fl.Size = New-Object System.Drawing.Size(820, 548)
-    $fl.AutoScroll = $true; $fl.BackColor = [System.Drawing.SystemColors]::Window
-    $d.Controls.Add($fl)
-    $breite = 820 - 40 - [System.Windows.Forms.SystemInformation]::VerticalScrollBarWidth
-    $y = Absatz $fl 16 $e.Titel $Gross $breite 4
-    $y = Absatz $fl $y "$($e.Bereich)  |  $($e.Art)  |  seit Version $($e.Seit)" $Schrift $breite 16 ([System.Drawing.SystemColors]::GrayText)
-    foreach ($teil in @(@('Fehler', $e.Fehler), @('Korrektur', $e.Korrektur), @('Auswirkung', $e.Auswirkung), @('Geschätzte Häufigkeit', $e.Haeufigkeit))) {
-        if (-not $teil[1]) { continue }
-        $y = Absatz $fl $y $teil[0] $Fett $breite 2
-        $y = Absatz $fl $y $teil[1] $Schrift $breite 16
+    $d.MaximizeBox = $false; $d.MinimizeBox = $false; $d.ShowInTaskbar = $false
+    $d.Font = $Schrift; $d.BackColor = $Weiss; $d.ForeColor = $Dunkel
+    $k = Neu 'Panel' 0 0 900 60 $null $d
+    $k.BackColor = $Gruen
+    $t = Neu 'Label' 18 8 864 26 $mo.Titel $k
+    $t.Font = $Gross; $t.ForeColor = $Weiss
+    $u = Neu 'Label' 20 34 864 18 "$($liste.Count) Einträge" $k
+    $u.ForeColor = $GruenText
+    $v = Neu 'ListView' 20 72 860 222 $null $d
+    $v.View = 'Details'; $v.FullRowSelect = $true; $v.MultiSelect = $false; $v.HideSelection = $false
+    $v.ShowGroups = $true; $v.HeaderStyle = 'Nonclickable'; $v.BorderStyle = 'FixedSingle'; $v.ShowItemToolTips = $true
+    [void]$v.Columns.Add('Änderung', 860 - 96 - 4 - [System.Windows.Forms.SystemInformation]::VerticalScrollBarWidth)
+    [void]$v.Columns.Add('Seit Version', 96)
+    $bereiche = @{}
+    for ($i = 0; $i -lt $liste.Count; $i++) {
+        $e = $liste[$i]
+        if (-not $bereiche.ContainsKey($e.Bereich)) {
+            $g = New-Object System.Windows.Forms.ListViewGroup($e.Bereich)
+            [void]$v.Groups.Add($g)
+            $bereiche[$e.Bereich] = $g
+        }
+        $it = New-Object System.Windows.Forms.ListViewItem($e.Titel)
+        [void]$it.SubItems.Add($e.Seit)
+        $it.Tag = $i
+        $it.Group = $bereiche[$e.Bereich]
+        [void]$v.Items.Add($it)
     }
-    $zuD = New-Object System.Windows.Forms.Button
-    $zuD.Text = 'Schließen'; $zuD.Size = New-Object System.Drawing.Size(150, 30)
-    $zuD.Location = New-Object System.Drawing.Point(654, 559)
+    $fl = Neu 'Panel' 20 306 860 316 $null $d
+    $fl.AutoScroll = $true; $fl.BackColor = $Weiss
+    $breite = 860 - 12 - [System.Windows.Forms.SystemInformation]::VerticalScrollBarWidth
+    $zeige = {
+        if ($v.SelectedItems.Count -eq 0) { return }
+        $e = $liste[[int]$v.SelectedItems[0].Tag]
+        $fl.SuspendLayout()
+        foreach ($alt in @($fl.Controls)) { $fl.Controls.Remove($alt); $alt.Dispose() }
+        $fl.AutoScrollPosition = New-Object System.Drawing.Point(0, 0)
+        $py = Absatz $fl 4 $e.Titel $Gross $breite 2 $GruenDunkel
+        $py = Absatz $fl $py "$($e.Bereich)  |  $($e.Art)  |  seit Version $($e.Seit)" $Schrift $breite 14 $Grau
+        foreach ($teil in @(@($e.LFehler, $e.Fehler), @($e.LKorrektur, $e.Korrektur), @('Auswirkung', $e.Auswirkung), @('Geschätzte Häufigkeit', $e.Haeufigkeit))) {
+            if (-not $teil[1]) { continue }
+            $py = Absatz $fl $py $teil[0] $Fett $breite 2 $Dunkel
+            $py = Absatz $fl $py $teil[1] $Schrift $breite 14 $Dunkel
+        }
+        $fl.ResumeLayout()
+    }
+    $v.Add_SelectedIndexChanged({ & $zeige })
+    $zuD = Neu 'Button' (900 - 20 - 130) 632 130 36 'Schließen' $d
+    Knopf $zuD $false
     $zuD.DialogResult = 'Cancel'
-    $d.Controls.Add($zuD); $d.AcceptButton = $zuD; $d.CancelButton = $zuD
+    $d.AcceptButton = $zuD; $d.CancelButton = $zuD
+    if ($liste.Count -gt 0) { $v.Items[0].Selected = $true; & $zeige }
     if ($bild) {
         $d.StartPosition = 'Manual'; $d.Location = New-Object System.Drawing.Point(-4000, -4000)
         $d.Show(); [System.Windows.Forms.Application]::DoEvents()
@@ -1285,74 +1653,105 @@ function DetailsZeigen([int]$nr, [string]$bild = '') {
     [void]$d.ShowDialog($f)
     $d.Dispose()
 }
-function DetailsGewaehlt { if ($lv.SelectedItems.Count -gt 0) { DetailsZeigen ([int]$lv.SelectedItems[0].Tag) } }
-$lv.Add_SelectedIndexChanged({ $det.Enabled = $lv.SelectedItems.Count -gt 0 })
-$lv.Add_DoubleClick({ DetailsGewaehlt })
-$lv.Add_KeyDown({ if ($_.KeyCode -eq 'Return') { DetailsGewaehlt; $_.Handled = $true } })
-$det.Add_Click({ DetailsGewaehlt })
 
-# gesetzt / gesetztL: Der Benutzer hat die Option selbst gewählt; sie wird dann nicht mehr vorbelegt.
-$gesetzt = $false
-$gesetztL = $false
+# gesetzt: Module, die der Benutzer selbst gewählt hat; sie werden dann nicht mehr vorbelegt.
+$gesetzt = @{}
+$dateien = @()
+function StatusText($z) {
+    switch ($z.Status) { 'fertig' { 'installiert' } 'teilweise' { 'unvollständig' } 'original' { 'nicht installiert' } default { '' } }
+}
+function StatusSetzen([string]$key, [string]$text) {
+    $s = $lblStatus[$key]
+    $s.Text = $text
+    if ($text -eq 'installiert') { $s.ForeColor = $Gruen } elseif ($text -eq 'unvollständig') { $s.ForeColor = $Warnung } else { $s.ForeColor = $Grau }
+}
 function Auffrischen {
     $o = $tb.Text.Trim().TrimEnd('\')
     $ze = Zustand $o $Exe; $zr = Zustand $o $Rch; $zd = Zustand $o $Dd; $zs = SaqZustand $o
-    $lblExe.Text = ExeText $ze
-    $lblRch.Text = RchText $zr
-    $lblDd.Text = DdText $zd
-    $lblSaq.Text = SaqText $zs
-    $lblBal.Text = BalText $ze
-    $lblHd.Text = HdText $o
+    # die Optionen stehen in den Zeilen der Module; die vollständige Angabe zeigt »Dateistatus ...«
+    $lblExe.Text = (ExeText $ze) -replace ' (Installierte Optionen|Unvollständig installiert):.*$', ''
+    $lblMod.Text = (BalText $ze) + '   |   ' + (HdText $o)
+    $script:dateien = @((ExeText $ze), (RchText $zr), (SaqText $zs), (DdText $zd), (BalText $ze), (HdText $o))
     $geht = $ze.Status -eq 'original' -or $ze.Status -eq 'teilweise' -or $ze.Status -eq 'fertig'
     $ok.Enabled = $geht
+    if ($geht) { $ok.BackColor = $Gruen } else { $ok.BackColor = $Linie }
     $weg.Enabled = $geht -and ($ze.Status -ne 'original' -or (Geaendert $zr) -or (Geaendert $zd) -or (Geaendert $zs))
-    # Spiellogik: vorausgewählt, außer sie wurde bei einer früheren Installation abgewählt
-    $cbL.Enabled = $geht
-    if (-not $geht) { $cbL.Checked = $false }
-    elseif (-not $script:gesetztL) { $cbL.Checked = -not (LogikAbgewaehlt $ze) }
+    $start.Enabled = ($ze.Status -ne 'fehlt')
+    foreach ($key in 'B', 'L', 'A', 'S', 'W') {
+        if ($geht) { StatusSetzen $key (StatusText $ze.Gruppe[$key]) } else { StatusSetzen $key '' }
+    }
+    # Grundpaket einer früheren Fassung des Patches: Version nennen statt »unvollständig«
+    if ($geht -and $ze.Vorversion -and $ze.Gruppe['B'].Status -ne 'fertig') { StatusSetzen 'B' "Version $($ze.Vorversion)" }
+    if ($zd.Status -eq 'fehlt') { StatusSetzen 'D' 'nicht vorhanden' } elseif ($zd.Status -eq 'fremd') { StatusSetzen 'D' 'unbekannte Fassung' } else { StatusSetzen 'D' (StatusText $zd) }
+    # Berechnung: vorausgewählt, außer sie wurde bei einer früheren Installation abgewählt.
+    # Eigene Optionen: nicht vorausgewählt; sie bleiben gesetzt, wenn sie bereits installiert sind.
+    $vor = @{ L = -not (LogikAbgewaehlt $ze) }
+    foreach ($key in 'A', 'S', 'W') { $vor[$key] = ($ze.Gruppe[$key].Status -eq 'fertig' -or $ze.Gruppe[$key].Status -eq 'teilweise') }
+    foreach ($key in 'L', 'A', 'S', 'W') {
+        $c = $cbs[$key]
+        $c.Enabled = $geht
+        if (-not $geht) { $c.Checked = $false } elseif (-not $script:gesetzt[$key]) { $c.Checked = [bool]$vor[$key] }
+    }
     $ddGeht = $geht -and ($zd.Status -eq 'original' -or (Geaendert $zd))
-    $cb.Enabled = $ddGeht
-    # ddraw.dll: nicht vorausgewählt; bleibt gesetzt, wenn die Anpassung bereits installiert ist
-    if (-not $ddGeht) { $cb.Checked = $false } elseif (-not $script:gesetzt) { $cb.Checked = (Geaendert $zd) }
+    $cbs['D'].Enabled = $ddGeht
+    if (-not $ddGeht) { $cbs['D'].Checked = $false } elseif (-not $script:gesetzt['D']) { $cbs['D'].Checked = (Geaendert $zd) }
 }
-$tb.Add_TextChanged({ $script:gesetzt = $false; $script:gesetztL = $false; Auffrischen })
-$cb.Add_Click({ $script:gesetzt = $true })
-$cbL.Add_Click({ $script:gesetztL = $true })
+$tb.Add_TextChanged({ $script:gesetzt = @{}; Auffrischen })
 $suche.Add_Click({
     $d = New-Object System.Windows.Forms.FolderBrowserDialog
     $d.Description = 'Bitte wählen Sie den Ordner, in dem die Datei anstoss3.exe liegt.'
     if ($tb.Text -and (Test-Path -LiteralPath $tb.Text)) { $d.SelectedPath = $tb.Text }
     if ($d.ShowDialog() -eq 'OK') { $tb.Text = $d.SelectedPath }
 })
+$stat.Add_Click({
+    [void][System.Windows.Forms.MessageBox]::Show($f, ($script:dateien -join "`r`n`r`n"), 'Dateistatus', 'OK', 'Information')
+})
 function Los([bool]$entfernen) {
     $o = $tb.Text.Trim().TrimEnd('\')
     try {
-        $m = Ausfuehren $o $cb.Checked $cbL.Checked $entfernen
+        $wahl = @{ L = $cbs['L'].Checked; A = $cbs['A'].Checked; S = $cbs['S'].Checked; W = $cbs['W'].Checked; D = $cbs['D'].Checked }
+        $m = Ausfuehren $o $wahl $entfernen
         $log.AppendText(($m -join "`r`n") + "`r`n")
     } catch {
         $log.AppendText((FehlerText $_) + "`r`n")
     }
     # nach einer Installation bleibt die Auswahl stehen; nach einer Deinstallation gilt wieder die Vorbelegung
-    $script:gesetzt = -not $entfernen; $script:gesetztL = -not $entfernen
+    $script:gesetzt = @{}
+    if (-not $entfernen) { foreach ($key in 'L', 'A', 'S', 'W', 'D') { $script:gesetzt[$key] = $true } }
     Auffrischen
 }
 $ok.Add_Click({ Los $false })
 $weg.Add_Click({ Los $true })
 $zu.Add_Click({ $f.Close() })
+# Spielstart: startet anstoss3.exe im gewählten Ordner; der Launcher bleibt geöffnet.
+$start.Add_Click({
+    $o = $tb.Text.Trim().TrimEnd('\')
+    $exe = Join-Path $o 'anstoss3.exe'
+    try {
+        if (-not $o -or -not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'Im angegebenen Ordner wurde keine anstoss3.exe gefunden.' }
+        if (SpielLaeuft) { throw 'ANSTOSS 3 wird bereits ausgeführt.' }
+        Start-Process -FilePath $exe -WorkingDirectory $o
+        $log.AppendText("ANSTOSS 3 wurde gestartet.`r`n")
+    } catch {
+        $log.AppendText((FehlerText $_) + "`r`n")
+    }
+})
 
-# Fenster nie größer als der nutzbare Bildschirm; die Liste nimmt den übrigen Platz ein
+# Fenster nie höher als der nutzbare Bildschirm: dann mit Bildlauf
 $platz = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
-if ($f.Width -gt $platz.Width) { $f.Width = $platz.Width }
-if ($f.Height -gt $platz.Height) { $f.Height = $platz.Height }
-SpaltenAnpassen
+if ($f.Height -gt $platz.Height) {
+    $f.AutoScroll = $true
+    $f.Width = $f.Width + [System.Windows.Forms.SystemInformation]::VerticalScrollBarWidth
+    $f.Height = $platz.Height
+}
 
 if ($Ordner) { $tb.Text = $Ordner } else { $tb.Text = SpielSuchen }
 if (-not $tb.Text) { $log.AppendText("Der Installationsordner wurde nicht automatisch ermittelt. Bitte wählen Sie ihn über »Durchsuchen ...« aus.`r`n") }
 Auffrischen
 if ($Probe) {
     if ($ProbeEintrag -ge 0) {
-        DetailsZeigen $ProbeEintrag $Probe
-        "Details-Dialog für Eintrag $ProbeEintrag ($($Eintraege[$ProbeEintrag].Titel))"
+        ModulZeigen $Module[$ProbeEintrag].Key $Probe
+        "Änderungen des Moduls $ProbeEintrag ($($Module[$ProbeEintrag].Titel))"
         exit 0
     }
     $f.StartPosition = 'Manual'; $f.Location = New-Object System.Drawing.Point(-4000, -4000); $f.ShowInTaskbar = $false
@@ -1360,9 +1759,10 @@ if ($Probe) {
     $bild = New-Object System.Drawing.Bitmap($f.Width, $f.Height)
     $f.DrawToBitmap($bild, (New-Object System.Drawing.Rectangle(0, 0, $f.Width, $f.Height)))
     $bild.Save($Probe)
-    "Ordner: $($tb.Text)"; $lblExe.Text; $lblRch.Text; $lblDd.Text; $lblSaq.Text; $lblBal.Text; $lblHd.Text
-    "Spiellogik-Option: gesetzt=$($cbL.Checked) wählbar=$($cbL.Enabled) | ddraw-Option: gesetzt=$($cb.Checked) wählbar=$($cb.Enabled) | Installieren=$($ok.Enabled) Deinstallieren=$($weg.Enabled)"
-    "Liste: $($lv.Items.Count) Einträge in $($lv.Groups.Count) Gruppen | Fenster $($f.Width)x$($f.Height)"
+    "Ordner: $($tb.Text)"; $script:dateien
+    "Spiellogik-Option: gesetzt=$($cbs['L'].Checked) wählbar=$($cbs['L'].Enabled) | Ansprache-Option: gesetzt=$($cbs['A'].Checked) wählbar=$($cbs['A'].Enabled) | ddraw-Option: gesetzt=$($cbs['D'].Checked) wählbar=$($cbs['D'].Enabled) | Installieren=$($ok.Enabled) Deinstallieren=$($weg.Enabled)"
+    "Spielerinfo-Option: gesetzt=$($cbs['S'].Checked) wählbar=$($cbs['S'].Enabled) | Aufabwertung-Option: gesetzt=$($cbs['W'].Checked) wählbar=$($cbs['W'].Enabled) | Spielstart=$($start.Enabled)"
+    "Liste: $($Eintraege.Count) Einträge in $($Module.Count) Modulen | Fenster $($f.Width)x$($f.Height)"
     $f.Close()
     exit 0
 }
