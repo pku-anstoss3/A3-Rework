@@ -1,0 +1,405 @@
+{
+ "hinweis": "Von Hand am Programmcode (anstoss3.exe 1.40) gelesene Wirkungen. tools/texte_katalog.py übernimmt die Datei in den Katalog. Zahlen in Klammern sind Fundstellen. V = vermutet.",
+ "datensaetze": {
+  "0": {
+   "beleg": "0x0060ED4A, 0x0060FFAF",
+   "antworten": [
+    "Die Mannschaft bekommt den Montag frei (Merker im Verein). Danach erscheint Text 2.",
+    "Liegt der Mannschaftswert (Verein +0x958 und +0x95A zusammen) über 110, passiert nichts und es erscheint Text 3. Sonst sinkt die Stimmung im Verein um 10 und es erscheint Text 4."
+   ]
+  },
+  "1": {
+   "beleg": "0x005F435B",
+   "antworten": [
+    "Kostet 300 000 (sonstige Ausgaben). Ansehen des Managers: Öffentlichkeit −3, Fans −2, Vertrauenswert −3. An den Konditionswerten ändert sich nichts.",
+    "Keine Wirkung."
+   ]
+  },
+  "2": {
+   "beleg": "0x005F46A7, 0x005F4972",
+   "antworten": [
+    "Kostet 10 000. Stimmung im Verein +30, Mannschaftswert (Verein +0x95A) +10. Text 273 nennt den Betrag.",
+    "Keine Wirkung; es erscheint Text 274."
+   ]
+  },
+  "3": {
+   "beleg": "0x00603397",
+   "antworten": [
+    "Stimmung im Verein −10.",
+    "Stimmung im Verein −5; bei jedem Spieler des Kaders Kondition −3 und ein zweiter Wert (Spieler +0x1A, V: Frische) −3.",
+    "Bei jedem Spieler des Kaders Kondition −6 und der zweite Wert (Spieler +0x1A, V: Frische) −6. Die Stimmung bleibt."
+   ]
+  },
+  "4": {
+   "beleg": "0x00603929",
+   "antworten": [
+    "Der genannte Betrag wird gebucht (Verein +0x478), der Spieler kommt in den Kader.",
+    "Der Spieler wird verworfen."
+   ]
+  },
+  "5": {
+   "beleg": "0x00603AFF",
+   "antworten": [
+    "Das Spiel legt den Jugendspieler an (0x0066B82C); gelingt das, wird der genannte Betrag gebucht (Verein +0x478).",
+    "Keine Wirkung."
+   ]
+  },
+  "6": {
+   "beleg": "0x00603D4E",
+   "antworten": [
+    "Kostet 100 000 (Verein +0x288). Vertrauenswert des Managers −3.",
+    "Im Programm keine Wirkung; es erscheint nur der Ergebnistext."
+   ]
+  },
+  "7": {
+   "beleg": "0x006054FB",
+   "antworten": [
+    "Stimmung im Verein +30; kostet 20 000 (sonstige Ausgaben).",
+    "Keine Wirkung; es erscheint der Ergebnistext."
+   ]
+  },
+  "8": {
+   "beleg": "0x00605CFB",
+   "antworten": [
+    "Motivation des Spielers: Teilwert „Ablenkung“ +5. Der Betrag aus der Frage wird dem Verein gutgeschrieben (Verein +0x470 und +0x258).",
+    "Motivation des Spielers: Trainer-Teilwert −30."
+   ]
+  },
+  "9": {
+   "beleg": "0x00606034",
+   "antworten": [
+    "Der Spieler fällt 2 Tage aus. Stimmung im Verein −20, Mannschaftswert (Verein +0x95A) −20.",
+    "Motivation des Spielers: Teilwert „Verein“ −2."
+   ]
+  },
+  "13": {
+   "beleg": "0x00606BC2",
+   "antworten": [
+    "Beim Spieler wird ein Merker gesetzt (Spieler +0x94 = 1; V: Vertrag wird zum Saisonende aufgelöst). Motivation: Teilwert „Verein“ +1.",
+    "Motivation des Spielers: Teilwert „Verein“ −3."
+   ]
+  },
+  "14": {
+   "beleg": "0x00606E9C",
+   "hinweis": "Das Programm unterscheidet nur „Antwort 1“ und „nicht Antwort 1“. Antwort 2 und Antwort 3 haben deshalb dieselbe Wirkung.",
+   "antworten": [
+    "Beim Spieler wird ein Merker gesetzt (Spieler +0xBA Bit 3; V: Einsatz zugesagt). Motivation: Trainer-Teilwert +2.",
+    "Motivation: Trainer-Teilwert −2; mit 50 % Wahrscheinlichkeit wird zusätzlich der Merker gesetzt (wie Antwort 3).",
+    "Motivation: Trainer-Teilwert −2; mit 50 % Wahrscheinlichkeit wird zusätzlich der Merker gesetzt (wie Antwort 2)."
+   ]
+  },
+  "15": {
+   "beleg": "0x00607041",
+   "antworten": [
+    "Beim Spieler wird der Merker gesetzt (Spieler +0xBA Bit 3; V: Einsatz zugesagt). Motivation: Trainer-Teilwert +2.",
+    "Motivation: Trainer-Teilwert −1.",
+    "Motivation: Trainer-Teilwert −2; Stimmung im Verein −5."
+   ]
+  },
+  "18": {
+   "beleg": "0x00607461",
+   "antworten": [
+    "Motivation des bittenden Spielers: Trainer-Teilwert +2; bei ihm wird der Merker gesetzt (Spieler +0xBA Bit 3; V: Einsatz zugesagt).",
+    "Mit 50 % Wahrscheinlichkeit wird der Merker gesetzt, sonst nichts.",
+    "Motivation des bittenden Spielers: Trainer-Teilwert −2."
+   ]
+  },
+  "61": {
+   "beleg": "0x00607B37",
+   "antworten": [
+    "Vertrauenswert des Managers +5; kostet den Manager 200 000 aus seinem privaten Vermögen.",
+    "Keine Wirkung."
+   ]
+  },
+  "62": {
+   "beleg": "0x00607CD4",
+   "antworten": [
+    "Kostet den Manager 100 000 aus seinem privaten Vermögen.",
+    "Vertrauenswert des Managers −5."
+   ]
+  },
+  "16": {
+   "beleg": "0x00604794",
+   "hinweis": "An einer zweiten Stelle (0x006071A5) benutzt das Spiel dieselben Antworten für ein Ereignis um einen einzelnen Spieler: dort kostet „Ja“ den Spieler 2 Punkte beim Trainer-Teilwert der Motivation, „Nein“ 1 Punkt und setzt mit 50 % Wahrscheinlichkeit einen Merker beim Spieler (Spieler +0xBA Bit 3; V: Einsatz zugesagt). Welcher Fragetext dort erscheint, ist nicht belegt.",
+   "antworten": [
+    "Stimmung im Verein +5; der genannte Betrag wird gebucht (Verein +0x5C8).",
+    "Stimmung im Verein −10; Mannschaftswert (Verein +0x95A) −10."
+   ]
+  },
+  "25": {
+   "beleg": "0x005E8501",
+   "antworten": [
+    "Ansehen des Managers in der Öffentlichkeit +10, Vertrauenswert −5; die Einnahme aus dem Spiel wird abgezogen (Verein +0x23C).",
+    "Ansehen des Managers in der Öffentlichkeit −25; dazu erscheint eine Zeitungsmeldung (eine von zwei, z. B. Text 1683)."
+   ]
+  },
+  "26": {
+   "beleg": "0x005E8C5C",
+   "antworten": [
+    "Der genannte Betrag wird gebucht (Verein +0x308); ein Zähler des Vereins steigt um 10 000 (Verein +0x9E4; V: verteilte Kataloge, belebt den Fanartikelverkauf).",
+    "Keine Wirkung."
+   ]
+  },
+  "27": {
+   "beleg": "0x005E62EF",
+   "antworten": [
+    "Der genannte Betrag wird als sonstige Ausgabe gebucht.",
+    "Ansehen des Managers in der Öffentlichkeit −5."
+   ]
+  },
+  "28": {
+   "beleg": "0x005E78AF",
+   "antworten": [
+    "Ansehen des Managers in der Öffentlichkeit +5. Im Programm wird an dieser Stelle kein Geld gebucht.",
+    "Ansehen des Managers in der Öffentlichkeit −10."
+   ]
+  },
+  "29": {
+   "beleg": "0x005E7A79, 0x005E9D50",
+   "antworten": [
+    "Das Spiel würfelt 50 : 50. Gewinn (Text 179): der Betrag wird als sonstige Einnahme gebucht. Verlust (Text 180): der Betrag wird als sonstige Ausgabe gebucht.",
+    "Keine Wirkung; es erscheint Text 181 oder der folgende."
+   ]
+  },
+  "30": {
+   "beleg": "0x005E89C9, 0x005E9E01",
+   "hinweis": "Der Fehler-Patch berichtigt die erste Antwort: bei Erfolg wird der höhere Betrag gutgeschrieben.",
+   "antworten": [
+    "Verhandeln: Das Spiel würfelt 50 : 50. Erfolg (Text 225): Vertrauenswert +3 und der Betrag wird gutgeschrieben (Verein +0x2F8). Misserfolg (Text 226): Vertrauenswert −3, kein Geld.",
+    "Annehmen: der Betrag wird gutgeschrieben (Verein +0x2F8); es erscheint Text 227."
+   ]
+  },
+  "32": {
+   "beleg": "0x005DFC56, 0x006C2BD6",
+   "antworten": [
+    "Es öffnet sich die Vertragsverhandlung mit dem Verein.",
+    "Keine Verhandlung."
+   ]
+  },
+  "34": {
+   "beleg": "0x005F29BC, 0x005F2C3C",
+   "hinweis": "Straf-Frage, Stufe 1. Die Frage selbst kommt vom jeweiligen Ereignis (Verfehlung eines Spielers). Im unveränderten Spiel passen Antworten und Wirkung hier nicht zusammen; der Fehler-Patch stellt es richtig (Sperre für 1 Spiel und Trainer-Teilwert −3 / Geldstrafe / nichts).",
+   "antworten": [
+    "Unverändertes Spiel: keine Sperre, nur Motivation (Trainer-Teilwert) −10.",
+    "Unverändertes Spiel: es wird kein Geld gebucht, nur Motivation (Trainer-Teilwert) −2.",
+    "Unverändertes Spiel: der Strafbetrag wird gebucht, obwohl die Antwort „nicht so schlimm“ lautet."
+   ]
+  },
+  "35": {
+   "beleg": "0x005F29BC",
+   "hinweis": "Straf-Frage, Stufe 2. Die Frage selbst kommt vom jeweiligen Ereignis.",
+   "antworten": [
+    "Interne Sperre für 3 Spiele und Abzug beim Trainer-Teilwert der Motivation.",
+    "Interne Sperre für 1 Spiel und Abzug beim Trainer-Teilwert der Motivation.",
+    "Geldstrafe: der Betrag wird dem Verein gutgeschrieben (Verein +0x28C)."
+   ]
+  },
+  "36": {
+   "beleg": "0x005F29BC",
+   "hinweis": "Straf-Frage, Stufe 3. Die Frage selbst kommt vom jeweiligen Ereignis.",
+   "antworten": [
+    "Suspendierung und Abzug beim Trainer-Teilwert der Motivation.",
+    "Interne Sperre für 3 Spiele und Abzug beim Trainer-Teilwert der Motivation.",
+    "Geldstrafe: der Betrag wird dem Verein gutgeschrieben (Verein +0x28C)."
+   ]
+  },
+  "19": {
+   "beleg": "0x005EA36A",
+   "hinweis": "Die Frage ist Text 285. Sie nennt 20 Punkte Abzug; das Programm zieht je 5 Punkte ab (Öffentlichkeit, Fans, Medien) und 10 beim Vertrauenswert.",
+   "antworten": [
+    "Die schwarze Kasse wird aufgelöst: Strafe 200 000 (sonstige Ausgaben), ein Teil der Kasse geht als Steuer ab (Meldung Text 287), der Rest wird dem Verein gutgeschrieben. Der Manager des Vereins verliert je 5 Punkte Ansehen in Öffentlichkeit, bei Fans und Medien und 10 Punkte Vertrauenswert.",
+    "Keine Wirkung; es erscheint Text 286."
+   ]
+  },
+  "23": {
+   "beleg": "0x005F726A",
+   "antworten": [
+    "Kostet 6 000 (Verein +0x30C); der Lagerbestand des Fanartikels steigt um 1 000 Stück.",
+    "Keine Wirkung."
+   ]
+  },
+  "37": {
+   "beleg": "0x005F1763, 0x005F18F3",
+   "hinweis": "Die Frage ist Text 1629 oder 1632 (Jugendtag).",
+   "antworten": [
+    "Der Spieler wird für die Jugendmannschaft verpflichtet (ohne Ablöse).",
+    "Der Spieler wird verworfen."
+   ]
+  },
+  "39": {
+   "beleg": "0x006C2A50, 0x00755A37",
+   "antworten": [
+    "Der Manager übernimmt die Profimannschaft des Vereins als Trainer.",
+    "Keine Wirkung."
+   ]
+  },
+  "71": {
+   "beleg": "0x00609BE0",
+   "antworten": [
+    "Motivation des Spielers: Trainer-Teilwert −10; zusätzlich setzt das Programm beim Spieler ein Feld auf Stufe 2 (0x00702FEC; V: Abmahnung oder interne Sperre).",
+    "Keine Wirkung."
+   ]
+  },
+  "38": {
+   "beleg": "0x0040856C",
+   "antworten": [
+    "Der Spieler wechselt in die Amateurmannschaft; dazu wird eine Notiz eingetragen.",
+    "Keine Wirkung."
+   ]
+  },
+  "40": {
+   "beleg": "0x006C2F30, 0x006C2BD6",
+   "antworten": [
+    "Es öffnet sich die Vertragsverhandlung mit dem Verein.",
+    "Keine Verhandlung (laut Fragetext: wieder Amateurtrainer; diese Folge ist noch nicht nachgelesen)."
+   ]
+  },
+  "41": {
+   "beleg": "0x006C309E, 0x006C2BD6",
+   "antworten": [
+    "Es öffnet sich die Vertragsverhandlung mit dem Verein.",
+    "Keine Verhandlung (laut Fragetext: wieder Amateurtrainer; diese Folge ist noch nicht nachgelesen)."
+   ]
+  },
+  "60": {
+   "beleg": "0x00779760",
+   "antworten": [
+    "Die Stimmen aus den Aktien des Managers zählen für den amtierenden Vorstand.",
+    "Die Stimmen aus den Aktien des Managers zählen für die Opposition."
+   ]
+  },
+  "63": {
+   "beleg": "0x005DB0EC",
+   "antworten": [
+    "Der genannte Betrag wird als sonstige Ausgabe gebucht; die Dopingprobe bleibt ohne Folgen (Sperrwert 0, V).",
+    "Das Spiel lost die Folge der Dopingprobe aus (Wert 0–19; über 2 folgen weitere Schritte, V: Sperre)."
+   ]
+  },
+  "69": {
+   "beleg": "0x005E971B",
+   "antworten": [
+    "Kostet 500 000 (sonstige Ausgaben); Ansehen in der Öffentlichkeit +5, Vertrauenswert −5.",
+    "Ansehen des Managers in der Öffentlichkeit −40."
+   ],
+   "hinweis": "Der Datensatz nennt als Frage den Platzhaltertext 1646; den Wortlaut setzt das aufrufende Ereignis (Routine 0x005E6153)."
+  },
+  "72": {
+   "beleg": "0x00609C3A",
+   "hinweis": "Als Antwortknöpfe dienen hier die Texte 1980 und 1981.",
+   "antworten": [
+    "Das Training fällt an diesem Tag aus (Wochenplan auf trainingsfrei).",
+    "Ansehen des Managers in der Öffentlichkeit −5."
+   ]
+  },
+  "17": {
+   "beleg": "0x0060AC84, 0x0060AD3A, 0x0060BBB4",
+   "hinweis": "Die Frage setzt sich aus Text 699, einem der Bausteine 700–702 und Text 703 mit 704 oder 705 zusammen.",
+   "antworten": [
+    "Grundgehalt und Auflaufprämie des Spielers steigen um den genannten Satz (10 % oder 25 %, Tabelle 0x0088EF44), jeweils höchstens bis 60 000.",
+    "Das Spiel würfelt eine von fünf Reaktionen (Text aus Tabelle 0x0088EFB4): (1) der Spieler erhält eine Eigenschaft (Kennzahl 5) und ein Wert des Spielers sinkt um 1; (2) Stimmung im Verein −6, Ansehen bei den Fans −5, Vertrauenswert −5, Eigenschaft wie bei 1; (3) Vertrauenswert +2; (4) Trainer-Teilwert der Motivation +2 und Vertrauenswert +2; (5) Trainer-Teilwert −20 und Eigenschaft wie bei 1."
+   ]
+  },
+  "42": {
+   "beleg": "0x005F640B, 0x005EEDF9",
+   "antworten": [
+    "Die Freundin antwortet (Zufall: in drei von vier Fällen Zusage, Texte 1735–1738, sonst Absage 1739/1740). Bei Zusage wirkt ihre Eigenschaft aus der Frage (Texte 1726–1734): bei „Barvermögen“ wächst das private Vermögen des Managers um den Betrag; eine andere Eigenschaft hebt einen Wert des Managers um 3 (Manager +0x30); eine dritte bringt einen 13-jährigen Jugendspieler in den Verein (V). Die übrigen Eigenschaften haben an dieser Stelle keine Wirkung.",
+    "Keine Wirkung."
+   ]
+  },
+  "65": {
+   "beleg": "0x00657954",
+   "hinweis": "Die Frage ist Text 1913 (Pokalgegner verlangt Überprüfung der Zuschauerzahl).",
+   "antworten": [
+    "Der zurückgehaltene Betrag wird dem Verein des Gegners gutgeschrieben und beim eigenen Verein gestrichen (Merkfeld +0xEC, Zähler +0xFE −1).",
+    "Noch nicht ausgelesen (Zweig ab 0x00657A01)."
+   ]
+  },
+  "67": {
+   "beleg": "0x00608ECE",
+   "hinweis": "Der Datensatz nennt als Frage den Platzhaltertext 1646; nach der Wirkung gehört er zum Bungeesprung (V: Frage Text 1936, vom Ereignis gesetzt).",
+   "antworten": [
+    "Ansehen des Managers in der Öffentlichkeit +5.",
+    "Es erscheint die Zeitungsmeldung Text 1938; wird sie Schlagzeile des Tages, kostet sie den Manager 5 Punkte Ansehen in der Öffentlichkeit."
+   ]
+  }
+ },
+ "ansprachen": {
+  "_beleg": "Prüfroutine 0x005141C9 (ein Fall je Ansprache). Abkürzungen: „Stärke“ = Wert der Mannschaft in dieser Partie (Mannschaftsblock +0xC6); „letztes Spiel“ = Tore und Gegentore in Verein +0x11E4 (V); „zweites gemerktes Spiel“ = Verein +0x11EA (V); „hinter dem Saisonziel“ = Zahl der Tabellenränge hinter der Zielzone (0x00775F0A, 0 = Ziel erreicht); „Hinspielwerte“ = Partie +8 und +9, nur bei gesetztem Rückspiel-Merker (V: Tore des Hinspiels; welche Seite welcher Wert ist, ist nicht belegt); „Ansehenswert“ = 0x007701B2 (0–100). Zusätzlich gilt für jede Ansprache: Ihr Vorrat (Verein +0x11EE + Nr × 2) darf nicht verbraucht sein, sonst reagiert die Mannschaft gelangweilt. Ab Ansprache 28 kommt eine Zufallsprobe gegen die Motivationsfähigkeit des Trainers dazu (Erfolg mit Wert × 6 + 10 Prozent).",
+  "1": "Eigene Stärke um mehr als 10 über der des Gegners.",
+  "2": "Eigene Stärke um mehr als 10, aber weniger als 25 über der des Gegners. Oder Rückspiel: Hinspielwert +8 kleiner als +9 (Heimmannschaft; Gast umgekehrt).",
+  "3": "Eigene Stärke um mehr als 20 über der des Gegners.",
+  "4": "Die Stärken beider Mannschaften liegen höchstens 10 auseinander.",
+  "5": "Eigene Stärke um mehr als 20 unter der des Gegners. Oder Rückspiel: Hinspielwert +8 um mehr als 2 größer als +9 (Heimmannschaft; Gast umgekehrt).",
+  "6": "Eigene Stärke um mehr als 20 unter der des Gegners.",
+  "7": "Eigene Stärke um mehr als 25 unter der des Gegners. Oder Rückspiel: Hinspielwert +8 kleiner als +9 (Heimmannschaft; Gast umgekehrt).",
+  "8": "Eigene Stärke weniger als 10 über der des Gegners (oder darunter) und in der Aufstellung ist eine der Sondereinstellungen gewählt (Mannschaftsblock +0x2E, Bits 7–9; V: besondere Taktik).",
+  "9": "Der Manager hat den Verein des Gegners früher selbst trainiert (Wert aus 0x0074FEA5 über 10).",
+  "10": "Eigene Stärke um mehr als 20 über der des Gegners und im letzten Spiel weniger als 2 Tore erzielt.",
+  "11": "Passt grundsätzlich immer. Ausnahmen: im Rückspiel nur, wenn Hinspielwert +8 größer ist als +9 (Heimmannschaft; Gast umgekehrt); in Spielen außerhalb der Liga mit einem bestimmten Merker der Partie (0x80000) nicht.",
+  "12": "Mindestens zwei Spieler der Startelf sind von einer Sperre bedroht (Prüfung 0x0062FC1A je Spieler; V: Gelbsperre steht bevor).",
+  "13": "Nationalmannschaft: wenn das letzte Spiel verloren ging. Verein: wenn die letzten zwei Einträge der Ergebnisserie (Verein +0xD8) den Wert 2 tragen (V: zwei Niederlagen in Folge), oder bei bestimmten Spielarten (Partie-Merker; V: Pokal- und Entscheidungsspiele).",
+  "14": "Eigene Stärke höchstens 5 unter der des Gegners oder darüber.",
+  "15": "Nationalmannschaft: wenn das letzte Spiel verloren ging. Verein: wenn der Manager neu ist (Manager +0x96 = 0, V: erstes Spiel) oder die letzten drei Einträge der Ergebnisserie den Wert 2 tragen (V: drei Niederlagen in Folge).",
+  "16": "Nationalmannschaft: wenn das letzte Spiel verloren ging. Verein: wenn die Mannschaft hinter dem Saisonziel liegt und das letzte Spiel verloren ging.",
+  "17": "Nationalmannschaft: wenn das letzte Spiel verloren ging. Verein: wenn das zweite gemerkte Spiel verloren ging und ein dazu gespeicherter Wert (Verein +0x11E8) unter −10 liegt; seine Bedeutung ist nicht belegt.",
+  "18": "Nationalmannschaft: wenn das letzte Spiel verloren ging. Verein: wenn die Mannschaft hinter dem Saisonziel liegt, das letzte Spiel verloren ging und mindestens drei Spieler des Kaders ein Grundgehalt ab 1 000 (Einheiten des Spiels) haben.",
+  "19": "Mehr als 3 Ränge hinter dem Saisonziel, letztes Spiel mit mindestens 3 Toren Unterschied verloren, nach dem 5. Spieltag und weniger als fünf Spieler im Kader mit einem Wert über 7 (Spieler +0x2C; V: Form).",
+  "20": "Abstiegsgefahr nach Punkten: Die eigenen Punkte plus alle noch möglichen reichen nicht an den Platz über der Abstiegszone heran, oder der Platz darunter kann die Mannschaft noch überholen (Vergleich mit den Punkten rund um den ersten Abstiegsplatz; Kurzfassung, die Rechnung steht bei 0x00514CCB).",
+  "21": "Nach dem 1. Spieltag, Ansehenswert des Managers unter 60 und die Mannschaft steht auf einem Abstiegsplatz.",
+  "22": "Nationalmannschaft: wenn das letzte Spiel verloren ging. Verein: wenn der Ansehenswert des Managers unter 55 liegt.",
+  "23": "Nationalmannschaft: wenn das letzte Spiel verloren ging. Verein: nach dem 5. Spieltag, wenn das letzte Spiel mit mindestens 3 Toren Unterschied verloren ging, die Mannschaft mindestens 5 Ränge hinter dem Saisonziel liegt und der Ansehenswert des Managers unter 60 ist.",
+  "24": "Letztes Spiel mit mindestens 3 Toren Unterschied verloren und eigene Stärke höchstens 20 unter der des Gegners. Oder Rückspiel: Hinspielwert +8 größer als +9 (Heimmannschaft; Gast umgekehrt).",
+  "25": "Das zweite gemerkte Spiel ging mit genau einem Tor Unterschied verloren und die Mannschaft liegt höchstens 2 Ränge hinter dem Saisonziel.",
+  "26": "Das frühere Ligaspiel dieser Saison gegen denselben Gegner ging mit mindestens 3 Toren Unterschied verloren (aus der Ergebnistabelle der Liga).",
+  "27": "Letztes Spiel mit mindestens 2 Toren Unterschied verloren und ein dazu gespeicherter Wert (Verein +0x11E8) ist größer als 0; seine Bedeutung ist nicht belegt.",
+  "28": "Mindestens sechs Spieler des Kaders haben ein Gesamturteil der Motivation von 2 oder 3 (0x00770877); beim Verein muss die Mannschaft außerdem hinter dem Saisonziel liegen.",
+  "29": "Zwischen dem 10. Spieltag und zehn Spieltage vor Schluss, letztes Spiel nicht gewonnen und Tabellenplatz höchstens 4 Plätze über dem ersten Abstiegsplatz.",
+  "30": "Die Mannschaft hat mehr als 3 Punkte Rückstand auf den Platz über der Abstiegszone (vor dem letzten Spieltag genügt schon ein Rückstand, der mit 6 Punkten nicht aufzuholen ist; Kurzfassung, Rechnung bei 0x005151AF).",
+  "31": "Im Programm: nach dem 1. Spieltag, letztes Spiel verloren und „weniger als −3 Ränge hinter dem Saisonziel“. Dieser Wert wird nie negativ – die Ansprache gilt deshalb nie als passend (V, hängt an der Hilfsroutine 0x00775F0A).",
+  "32": "Nach dem 1. Spieltag und die Mannschaft ist nicht die stärkste der Liga (Stärkerangliste 0x0077811C). Als Tabellenführer: wenn der Zweite rechnerisch noch vorbeiziehen kann. Sonst: wenn der Rückstand auf den Ersten höchstens 3 Punkte beträgt.",
+  "33": "Nach dem 1. Spieltag, Tabellenplatz 1 und in der Stärkerangliste der Liga ganz vorn.",
+  "34": "Verein: Das Stadion ist ausverkauft (Zuschauerzahl der Partie erreicht die Summe der acht Stadionblöcke) und das Saisonziel ist erreicht. Nationalmannschaft: eigene Stärke um mehr als 10 über der des Gegners.",
+  "35": "Letzter Spieltag der Saison ohne ausstehende weitere Spiele, ein Merker beim Manager ist gesetzt (Manager +0x66 = 1; V: Abschied zum Saisonende) und eigene Stärke höchstens 10 unter der des Gegners oder darüber.",
+  "36": "Wie Ansprache 35, aber wenn die eigene Stärke um mehr als 10 unter der des Gegners liegt.",
+  "37": "Der Gegner ist Aufsteiger (Vereinssatz +0x110 Bit 2) und es ist einer der ersten zehn Spieltage.",
+  "38": "Der Gegner ist amtierender Meister (Vereinssatz +0x110 Bit 0).",
+  "39": "Die Bilanz gegen diesen Gegner ist deutlich positiv (Wert aus 0x0040DC10 über 2).",
+  "40": "Die Bilanz gegen diesen Gegner ist deutlich negativ (Wert aus 0x0040DC10 unter −2).",
+  "41": "Beide Vereine kommen aus demselben Land und liegen höchstens 30 Einheiten auseinander (0x006778E3; V: Derby nach Entfernung).",
+  "42": "Der Gegner wird von einem menschlichen Mitspieler trainiert.",
+  "43": "Der Gegner wird von einem menschlichen Mitspieler trainiert und das frühere Ligaspiel dieser Saison gegen ihn ging verloren (dazu eine weitere Prüfung 0x0075001E, nicht gelesen).",
+  "44": "Ligaspiel nach dem 1. Spieltag, die eigene Mannschaft ist Zweiter, der Gegner Erster, und ein Sieg bringt sie nach Punkten (bei Gleichstand nach Tordifferenz) vorbei.",
+  "45": "Ein Zählwert für die letzten 3 Spiele liegt unter 4 (0x00661649; V: weniger als 4 Tore in den letzten drei Spielen).",
+  "46": "Passt immer. Stellt die Spielweise des Vereins auf offensiv.",
+  "47": "Passt immer: Die Bedingung im Programm (Ligaspiel, höchstens 3 Punkte hinter dem Ersten) läuft ohne Abschluss in den nächsten Fall weiter, der immer „passend“ setzt.",
+  "48": "Passt immer.",
+  "49": "Der Schiedsrichter der Partie grollt dem eigenen Verein (Schiedsrichtersatz +0x27).",
+  "50": "Letztes Spiel nicht verloren, obwohl ein gespeicherter Wert des Gegners um mindestens 4 über dem eigenen lag (Verein +0xD8D und +0xDBB je Spieltag; V: Torchancen).",
+  "51": "Mehr als 3 Ränge hinter dem Saisonziel und nach dem 4. Spieltag.",
+  "52": "Die Partie trägt die Kennzahl 7 (Partie +0x26; V: Endspiel), oder es ist ein Entscheidungsspiel am Saisonende mit knappem Vorsprung (weniger als 4 Punkte als Erster oder vor dem ersten Abstiegsplatz; Bedingung „Spieltagswert 92“, V).",
+  "53": "Passt immer. Senkt aber den Vertrauenswert des Managers um 10.",
+  "54": "Passt immer."
+ },
+ "gespraeche": {
+  "praesid": "Belegt (Lader 0x00531C20, Anzeige 0x00531F89, Auswertung 0x006D3988): drei Gesprächsrunden zu je sieben Zeilen – drei Fassungen der Frage des Präsidenten (das Spiel wählt eine) und vier Antworten des Managers (alle vier werden angeboten). %1 und %2 sind Namen. Ausgewertet wird nur die Antwort der dritten Runde (Zeilen 18–21): Antwort 1 und 2 ohne Wirkung, Antwort 3 Vertrauenswert −5, Antwort 4 Vertrauenswert −10 und ein Merker im Verein. Die Antworten der ersten beiden Runden werden gespeichert, aber nirgends gelesen.",
+  "gegint": "Aufbau (aus der Datei abgeleitet): Zeilen, die nur eine Zahl enthalten, sind Steuerzeilen und gesperrt. Auf jede Zahl folgen zwei Fassungen der Frage des Reporters und so viele Antworten des Gegnertrainers, wie die Zahl angibt; der Manager wählt hier nichts aus. In den Routinen dieses Gesprächs und seines Aufrufers steht kein Aufruf der bekannten Wirkungsroutinen (Ansehen, Vertrauenswert, Stimmung, Motivation, Zeitung). Nach diesem Stand sind es reine Texte; den Sinn der Zeilen trotzdem beibehalten, weil das Spiel sie nach der Lage auswählt. (Geprüft: 0x00666F50, Aufrufer 0x00652A86.)",
+  "sukint": "Aufbau (aus der Datei abgeleitet): je vier Zeilen gehören zusammen – eine Frage des Reporters und drei Antworten. Die Zeilen „Block1“ bis „Block3“ trennen Abschnitte und sind gesperrt. %1 und %2 sind die Namen der beiden Trainer. In den Routinen dieses Gesprächs und seines Aufrufers steht kein Aufruf der bekannten Wirkungsroutinen (Ansehen, Vertrauenswert, Stimmung, Motivation, Zeitung). Nach diesem Stand sind es reine Texte; den Sinn der Zeilen trotzdem beibehalten, weil das Spiel sie nach der Lage auswählt. (Geprüft: 0x00583A27–0x00584BFF, Aufrufer 0x0058373F.)",
+  "vorstint": "Fragen des Reporters an den Vorstand und dessen Antworten nach einem Spiel, in fester Reihenfolge; der Manager wählt hier nichts aus. Welche Zeile erscheint, entscheidet das Spiel nach Ergebnis und Lage (Zuordnung der Zeilen nicht einzeln gelesen). In den Routinen dieses Gesprächs und seines Aufrufers steht kein Aufruf der bekannten Wirkungsroutinen (Ansehen, Vertrauenswert, Stimmung, Motivation, Zeitung). Nach diesem Stand sind es reine Texte; den Sinn der Zeilen trotzdem beibehalten, weil das Spiel sie nach der Lage auswählt. (Geprüft: 0x007788D2, Aufrufer 0x00650B84.)"
+ },
+ "halbzeit": {
+  "_beleg": "Auswertung 0x0064AD03 (Nummer = Platz in der Liste 0x00881A14), Aufrufer 0x0064987A und 0x0064AB9B. „Partiewert“ = der Partiewert der eigenen Mannschaft (Mannschaftsblock +0x0C, einer der Rohwerte der Stärkeberechnung). Die Stimmungswerte hängen von einem Merker der Partie ab (Partie +0x24); genannt sind beide Fälle.",
+  "4413": "Partiewert −50; Stimmung im Verein +4 oder +8.",
+  "4414": "Partiewert −20; Stimmung im Verein +1 oder +3.",
+  "4415": "Partiewert +10; Stimmung im Verein −2 oder unverändert.",
+  "4416": "Nur bei Führung mit mindestens 2 Toren: Partiewert +2 %. Sonst keine Wirkung.",
+  "4417": "Nur wenn zwei Zähler der Partie zusammen mindestens 5 erreichen (Block +0xD4 und +0xDC; V: Fouls/Karten) und eine Einstellung der Partie (Block +0x31; V: Härte) höchstens 2 ist: sie wird auf 2 gesetzt. Sonst keine Wirkung.",
+  "4418": "Setzt eine Taktikeinstellung der Partie (Block +0x32) auf 6 (V: Tempo/Einsatz zurücknehmen).",
+  "4419": "Nur bei Rückstand von 1 oder 2 Toren: Partiewert +3 %. Sonst keine Wirkung.",
+  "4420": "Nur bei Rückstand und wenn die eigene Mannschaft um mehr als 10 stärker ist als der Gegner: Partiewert +2 %. Sonst keine Wirkung.",
+  "4421": "Nur bei Rückstand von mehr als 2 Toren und wenn der Ansehenswert des Managers über 90 liegt: Partiewert +4 %. Sonst keine Wirkung.",
+  "4422": "Bei Rückstand von höchstens 2 Toren, oder bei Gleichstand, wenn die eigene Stärke um weniger als 5 unter der des Gegners liegt oder darüber: Partiewert +33 %. Sonst keine Wirkung.",
+  "4425": "Partiewert +40 beim ersten Mal, bei jeder weiteren Anwendung in der Saison 10 weniger (Zähler im Verein, höchstens 10; ab dem fünften Mal also ein Abzug). Stimmung im Verein −4 oder −2. Ist ein Maulwurf in der Mannschaft, erscheint eine Zeitungsmeldung (Text 1692, ab dem sechsten Mal Text 1693 mit Abzug beim Manager).",
+  "4423": "Beim ersten Mal Partiewert +50, bei jeder weiteren Anwendung −50 (Zähler im Verein). Stimmung im Verein sinkt. Ist ein Maulwurf in der Mannschaft, erscheint eine Zeitungsmeldung (Text 1694, ab dem zweiten Mal Text 1695 mit Abzug beim Manager).",
+  "4424": "Diese Ansprache hat in der Auswertung des Spiels keinen eigenen Fall (0x0064AD03 kennt die Nummern 1–12, dies ist Nummer 13): keine Wirkung."
+ }
+}

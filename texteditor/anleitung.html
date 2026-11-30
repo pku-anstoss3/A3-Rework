@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Anstoss 3 – Texteditor 0.1 Beta: Anleitung</title>
+<style>
+@page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+body { font: 10.5pt/1.45 "Segoe UI", Arial, sans-serif; color: #1c211d; margin: 0; }
+h1 { font-size: 21pt; margin: 0 0 2pt; }
+.unter { color: #5d665d; margin: 0 0 14pt; }
+h2 { font-size: 13pt; margin: 16pt 0 5pt; padding-bottom: 2pt; border-bottom: 1.2pt solid #1f6b3a; break-after: avoid; }
+p { margin: 0 0 6pt; }
+ol, ul { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin-bottom: 2.5pt; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; font-size: 9.5pt; }
+th, td { text-align: left; vertical-align: top; border-bottom: .6pt solid #c9d0c8; padding: 3pt 6pt 3pt 0; }
+th { color: #5d665d; font-weight: 600; }
+td:first-child { white-space: nowrap; font-weight: 600; }
+code { font: 9.5pt Consolas, monospace; background: #eef1ec; padding: 0 2pt; }
+figure { margin: 8pt 0 10pt; break-inside: avoid; }
+figure img { width: 100%; border: .6pt solid #c9d0c8; }
+figcaption { font-size: 8.5pt; color: #5d665d; margin-top: 2pt; }
+.kasten { background: #eef5f0; border-left: 3pt solid #1f6b3a; padding: 6pt 9pt; margin: 6pt 0 8pt; break-inside: avoid; }
+.kasten.w { background: #fff5e0; border-color: #9a5b00; }
+.fuss { margin-top: 14pt; font-size: 8.5pt; color: #5d665d; }
+</style>
+</head>
+<body>
+<h1>Anstoss 3 – Texteditor 0.1 Beta</h1>
+<p class="unter">Anleitung · Werkzeug zum Ändern der Texte von Anstoss 3 (Version 1.40)</p>
+
+<div class="kasten w"><b>Testfassung.</b> Das Lesen und Schreiben aller Dateien ist rechnerisch geprüft; im Spiel ist die Fassung noch wenig erprobt. Bitte zunächst mit einer Kopie des Spielordners arbeiten und Auffälligkeiten melden.</div>
+
+<h2>1. Zweck</h2>
+<p>Der Texteditor liest die Textdateien des Spiels, zeigt die Texte nach Art geordnet an und schreibt geänderte Texte zurück. Er ändert ausschließlich Texte. Was eine Antwort, eine Ansprache oder eine Meldung im Spiel bewirkt, steht im Programm und bleibt unverändert; der Editor zeigt diese Wirkung an, damit Wortlaut und Wirkung zusammenpassen.</p>
+<table>
+<tr><th>Bereich</th><th>Inhalt</th><th>Datei</th></tr>
+<tr><td>Meldungen</td><td>2483 Texte: Meldungen, Zeitungsmeldungen, Fragen mit Antworten und Ergebnistexten, Fangesänge</td><td><code>texte\Ereignis.saq</code></td></tr>
+<tr><td>Ansprachen</td><td>54 Ansprachen vor dem Spiel, 13 Halbzeitansprachen, Reaktionen der Mannschaft</td><td><code>deb\MeineDialoge.rch</code>, <code>Ereignis.saq</code></td></tr>
+<tr><td>Interviews</td><td>568 Fragen mit je vier Antworten</td><td><code>texte\Interv.saq</code></td></tr>
+<tr><td>Trainertest</td><td>712 Fragen in drei Stufen</td><td><code>texte\fort.saq</code></td></tr>
+<tr><td>Gespräche</td><td>Präsident, Vorstand, Gegnertrainer, Interview nach dem Duell</td><td><code>texte\*.txt</code></td></tr>
+<tr><td>Oberfläche</td><td>alle übrigen Texte der Menüs und Fenster</td><td><code>deb\MeineDialoge.rch</code></td></tr>
+</table>
+<p>Nicht enthalten ist der Spielkommentar des Textmodus (<code>texte\textmodus.bin</code>).</p>
+
+<h2>2. Voraussetzungen</h2>
+<ul>
+<li>Anstoss 3 in der Version 1.40, mit oder ohne Fehler-Patch.</li>
+<li>Google Chrome oder Microsoft Edge. Diese Browser können den Spielordner direkt lesen und beschreiben. In anderen Browsern lassen sich die Dateien einzeln auswählen; die geänderten Dateien werden dann als Download gespeichert und von Hand in den Spielordner kopiert.</li>
+<li>Das Spiel muss beendet sein, solange Dateien geschrieben werden.</li>
+</ul>
+<div class="kasten">Der Editor ist eine einzelne Datei (<code>Texteditor.html</code>). Er wird nicht installiert, sendet keine Daten und arbeitet nur mit den Dateien im gewählten Ordner.</div>
+
+<h2>3. Erste Schritte</h2>
+<ol>
+<li><code>Texteditor.html</code> per Doppelklick im Browser öffnen.</li>
+<li>„Spielordner öffnen …“ wählen und den Ordner angeben, in dem <code>anstoss3.exe</code> liegt. Die Nachfrage des Browsers, ob die Seite Dateien bearbeiten darf, bestätigen.</li>
+<li>Links eine Gruppe wählen, in der Mitte einen Text anklicken, rechts bearbeiten.</li>
+<li>„Geänderte Dateien schreiben“ wählen. Beim ersten Schreiben legt der Editor von jeder betroffenen Datei eine Sicherung mit der Endung <code>.vor-texteditor</code> an.</li>
+</ol>
+<figure><img src="bilder/frage.png" alt=""><figcaption>Eine Frage mit ihren Antworten: links die Gruppen, in der Mitte die Texte, rechts Frage, Antworten, Ergebnistexte und die Wirkung jeder Antwort. Unter einem geänderten Text steht das Original.</figcaption></figure>
+
+<h2>4. Texte bearbeiten</h2>
+<ul>
+<li>Geänderte Texte erscheinen in der Liste blau, Texte mit einem Fehler rot. Die Gruppen „Geänderte Texte“ und „Mit Fehler oder Hinweis“ zeigen den Arbeitsstand.</li>
+<li>Unter jedem geänderten Text steht der ursprüngliche Wortlaut; „zurücksetzen“ stellt ihn wieder her.</li>
+<li>Das Suchfeld durchsucht die gewählte Gruppe nach Wortlaut oder Nummer.</li>
+<li>Noch nicht geschriebene Änderungen merkt sich der Browser und stellt sie beim nächsten Öffnen desselben Ordners wieder her.</li>
+</ul>
+<p><b>Platzhalter.</b> Viele Texte enthalten Platzhalter wie <code>%1</code> oder <code>%s</code>, an deren Stelle das Spiel einen Namen oder einen Betrag einsetzt. Ein Rechtsklick in das Textfeld oder die Knöpfe darunter fügen die Platzhalter des jeweiligen Textes ein; dabei steht, was das Spiel dort einsetzt. Diese Angabe ist aus dem ursprünglichen Wortlaut abgeleitet.</p>
+<figure><img src="bilder/menue.png" alt=""><figcaption>Rechtsklick im Textfeld: Platzhalter des Textes mit ihrer Bedeutung. Das Menü des Browsers (Rechtschreibung) öffnet sich mit Strg + Rechtsklick.</figcaption></figure>
+<ul>
+<li>Nummerierte Platzhalter (<code>%1</code>, <code>%2</code> …) dürfen an eine andere Stelle des Satzes rücken.</li>
+<li><code>%s</code> und <code>%d</code> werden der Reihe nach gefüllt; ihre Reihenfolge muss gleich bleiben.</li>
+<li>Zusätzliche Platzhalter kann das Spiel nicht füllen. Der Editor meldet deshalb einen Fehler, wenn Platzhalter fehlen oder hinzukommen.</li>
+</ul>
+
+<h2>5. Besonderheiten der Textarten</h2>
+<p><b>Fragen mit Antworten.</b> Zu jeder Frage zeigt der Editor die Antworten, die Texte, die nach einer Antwort erscheinen, und die Wirkung jeder Antwort. Die Antworten „Ja, klar“ und „Natürlich nicht“ gehören zu vielen Fragen zugleich; eine Änderung gilt für alle.</p>
+<p><b>Zeitungsmeldungen.</b> Das Spiel teilt den Text am ersten Bindestrich in Schlagzeile und Unterzeile. Der Bindestrich muss erhalten bleiben, und davor darf kein weiterer stehen (etwa in „Ex-Trainer“).</p>
+<p><b>Trainertest.</b> In der Datei steht die richtige Antwort an erster Stelle, dahinter drei falsche. Im Spiel erscheinen die richtige und zwei der falschen Antworten in zufälliger Reihenfolge. Eine Antwort darf kein Komma enthalten.</p>
+<figure><img src="bilder/quiz.png" alt=""><figcaption>Trainertest: Frage, richtige Antwort und drei falsche Antworten in getrennten Feldern.</figcaption></figure>
+<p><b>Ansprachen.</b> Das Spiel prüft bei jeder Ansprache vor dem Spiel, ob sie zur Lage passt. Der Editor nennt diese Bedingung und die Wirkung; der neue Wortlaut sollte denselben Sinn behalten. Bei den Halbzeitansprachen steht die Wirkung ebenfalls dabei.</p>
+<figure><img src="bilder/ansprache.png" alt=""><figcaption>Ansprache vor dem Spiel mit der Bedingung, unter der sie als passend gilt.</figcaption></figure>
+<p><b>Interviews.</b> Der Reporter stellt eine von zwei Fassungen der Frage; von den vier Antworten bietet das Spiel drei an. Die Wirkung jeder Antwort steht darunter.</p>
+<p><b>Gespräche.</b> Jede Zeile ist ein Text, die Zahl der Zeilen ist fest. Zeilen, die den Aufbau der Datei steuern, sind gesperrt.</p>
+
+<h2>6. Länge der Texte</h2>
+<ul>
+<li>Die Datei der Meldungen hat eine feste Gesamtlänge. Der Editor zeigt oben rechts, wie viele Zeichen frei sind. Wird ein Text länger, muss ein anderer kürzer werden; dafür eignen sich die Texte der Gruppe „Nie angezeigt“.</li>
+<li>Deutlich längere Texte passen unter Umständen nicht in das Fenster des Spiels. Der Editor gibt dazu einen Hinweis; die Prüfung im Spiel ersetzt er nicht.</li>
+<li>Der Zeichensatz des Spiels ist Windows-1252. Zeichen, die es dort nicht gibt, meldet der Editor als Fehler.</li>
+</ul>
+
+<h2>7. Sicherung und Rückweg</h2>
+<p>Die Sicherungen <code>*.vor-texteditor</code> liegen neben den Dateien in <code>texte\</code> und <code>deb\</code> und werden nicht überschrieben. Um den früheren Stand wiederherzustellen, die geänderte Datei löschen und die Sicherung auf den ursprünglichen Namen umbenennen. Der Editor verwendet die Sicherung außerdem als Vergleichsstand: Als „Original“ gilt immer der Wortlaut vor der ersten Änderung.</p>
+<div class="kasten w">Zusammen mit dem Fehler-Patch: zuerst den Patch installieren, danach Texte ändern. Der Installer des Patches lässt die Textdatei unverändert, wenn er an den Texten, die er selbst berichtigt, einen unbekannten Wortlaut findet. Der Editor weist bei diesen Texten darauf hin.</div>
+
+<h2>8. Änderungen weitergeben</h2>
+<p>„Textpaket speichern“ erzeugt eine kleine Datei, die nur die geänderten Texte enthält. Andere laden sie über „Textpaket laden …“ in ihren eigenen Spielordner. Übernommen wird ein Text nur, wenn der bisherige Wortlaut dort derselbe ist wie beim Ersteller; alle übrigen nennt der Editor in einer Liste. So lassen sich Pakete mehrerer Bearbeiter nacheinander einspielen. Ein Textpaket enthält keine Dateien des Spiels.</p>
+
+<h2>9. Hinweise</h2>
+<ul>
+<li>Angaben zur Wirkung stammen aus der Untersuchung des Programms. Wo eine Größe nur nach ihrer Verwendung benannt werden konnte, steht „vermutlich“.</li>
+<li>Bei den Oberflächentexten (<code>MeineDialoge.rch</code>) verschiebt eine geänderte Textlänge den Rest der Datei. Der Editor rechnet das um; diese Texte sollten nach einer Änderung im Spiel besonders geprüft werden.</li>
+<li>Es empfiehlt sich, zunächst mit einer Kopie des Spielordners zu arbeiten.</li>
+</ul>
+<p class="fuss">Inoffizielles Werkzeug, nicht vom Hersteller des Spiels. Verwendung auf eigene Verantwortung.</p>
+</body>
+</html>

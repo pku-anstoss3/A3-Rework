@@ -77,6 +77,14 @@ Sie sind kein Teil dieses Patches und wurden nicht mit ihrem Autor abgestimmt.
 Die Kombinationen wurden im Spiel getestet; Tests über viele Saisons stehen aus. Die Verträglichkeit mit weiteren
 Modifikationen wurde nicht geprüft.
 
+## Texteditor (Testfassung)
+
+Unabhängig vom Patch enthält das Repository einen Texteditor für die Texte des Spiels: Meldungen, Zeitungsmeldungen,
+Fragen mit Antworten, Ansprachen, Interviews, Trainertest und Gespräche. Er ist eine einzelne HTML-Datei
+(`texteditor/Texteditor.html`), liest und schreibt die Textdateien im Spielordner und zeigt zu Fragen und Ansprachen
+an, was sie im Spiel bewirken. Die Fassung 0.1 Beta steht als eigenes Release bereit (Zip mit Editor und Anleitung);
+Formate, Regeln und Stand der Untersuchung beschreibt `docs/texteditor.md`.
+
 ## Aufbau des Repositorys
 
 | Ordner | Inhalt |
