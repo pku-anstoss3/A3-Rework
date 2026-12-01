@@ -3,7 +3,7 @@
 Jede in den Unterlagen und Patch-Werkzeugen genannte Adresse von `anstoss3.exe` 1.40, aufsteigend.
 Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs/fundstellen.md`.
 
-1764 Adressen, 3288 Nennungen.
+1781 Adressen, 3316 Nennungen.
 
 ## Code
 
@@ -162,11 +162,11 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
 - `0x004318FA`
   - docs/befund-zaehler.md:160 – Spielordner identisch zur Kopie in `original/deb/`). Geladen von `0x004318FA` (`fopen("deb/MeineDialoge.rch","rb")`),
   - docs/fundstellen.md:311 – s `[Nummer int16][Text\0]`, Tabulator ausgeschrieben als `\t`; Lader `0x004318FA`, Zugriff `0x00730300` → `0x007B7F68` → Suche `0x007B7B91` |
-  - docs/texteditor.md:46 – lt; danach die Dialoge | Die Offsets der Dialoge sind absolut (Lader `0x004318FA`, Texte `0x007B7DB8`). Ändert sich die Länge der Texte, verschiebt der Editor alle 422 Offsets. **I
+  - docs/texteditor.md:49 – lt; danach die Dialoge | Die Offsets der Dialoge sind absolut (Lader `0x004318FA`, Texte `0x007B7DB8`). Ändert sich die Länge der Texte, verschiebt der Editor alle 422 Offsets. **I
   - tools/a3patch.py:1194 – # deb/MeineDialoge.rch (GOG): dialogs and interface texts, loaded by 0x004318FA. String table entries are
 - `0x00432727`
   - docs/befund-a2g-abgleich.md:64 – - `0x00432727` = WM_MOUSEMOVE-Handler (MFC-Nachrichtentabelle `0x0080DE38`): Prüfung `0x0043275C`–`0x00432769`
-  - docs/fundstellen.md:322 – imeGetTime` = `[0x0080D7A0]`, `Sleep` = `[0x0080D138]`; Mausbewegung `0x00432727` (WM_MOUSEMOVE, Nachrichtentabelle `0x0080DE38`). Auslosungen von Spielern liefern 0 bei Abwesenhei
+  - docs/fundstellen.md:323 – imeGetTime` = `[0x0080D7A0]`, `Sleep` = `[0x0080D138]`; Mausbewegung `0x00432727` (WM_MOUSEMOVE, Nachrichtentabelle `0x0080DE38`). Auslosungen von Spielern liefern 0 bei Abwesenhei
 - `0x0043275C`
   - docs/befund-a2g-abgleich.md:64 –  WM_MOUSEMOVE-Handler (MFC-Nachrichtentabelle `0x0080DE38`): Prüfung `0x0043275C`–`0x00432769`
 - `0x00432769`
@@ -416,15 +416,15 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
   - docs/fundstellen.md:314 – öße, Offsets, Text invertiert (255 − b); Lader `0x004A6AD4`, Auswahl `0x004A6479` (Stufen `0x00881144`), Anzeige `0x004A7599` (erste Antwort richtig), erzeugte Fragen `0x004A70DD`;
 - `0x004A6AD4`
   - docs/fundstellen.md:314 – er Texte, int32 Textgröße, Offsets, Text invertiert (255 − b); Lader `0x004A6AD4`, Auswahl `0x004A6479` (Stufen `0x00881144`), Anzeige `0x004A7599` (erste Antwort richtig), erzeugt
-  - docs/texteditor.md:45 – iert (255 − b); Text 2k Frage, 2k+1 vier Antworten mit Komma | Lader `0x004A6AD4` (Speicher nach Dateigröße). Anzeige `0x004A7599`: **erste Antwort richtig**, gezeigt mit zwei der 
+  - docs/texteditor.md:48 – iert (255 − b); Text 2k Frage, 2k+1 vier Antworten mit Komma | Lader `0x004A6AD4` (Speicher nach Dateigröße). Anzeige `0x004A7599`: **erste Antwort richtig**, gezeigt mit zwei der 
 - `0x004A70DD`
   - docs/fundstellen.md:314 – 144`), Anzeige `0x004A7599` (erste Antwort richtig), erzeugte Fragen `0x004A70DD`; `docs/texteditor.md` |
-  - docs/texteditor.md:88 – en erzeugt das Spiel selbst (Oberflächentexte `IDS_FORTB_*`, Routine `0x004A70DD`).
+  - docs/texteditor.md:91 – en erzeugt das Spiel selbst (Oberflächentexte `IDS_FORTB_*`, Routine `0x004A70DD`).
 - `0x004A7599`
   - docs/fundstellen.md:314 – er `0x004A6AD4`, Auswahl `0x004A6479` (Stufen `0x00881144`), Anzeige `0x004A7599` (erste Antwort richtig), erzeugte Fragen `0x004A70DD`; `docs/texteditor.md` |
-  - docs/texteditor.md:45 – n mit Komma | Lader `0x004A6AD4` (Speicher nach Dateigröße). Anzeige `0x004A7599`: **erste Antwort richtig**, gezeigt mit zwei der drei falschen an zufälliger Stelle; Antwortzeile 
+  - docs/texteditor.md:48 – n mit Komma | Lader `0x004A6AD4` (Speicher nach Dateigröße). Anzeige `0x004A7599`: **erste Antwort richtig**, gezeigt mit zwei der drei falschen an zufälliger Stelle; Antwortzeile 
 - `0x004A7B4F`
-  - docs/texteditor.md:86 – * Stufen; richtige Antwort = erste der vier in der Datei, Auswertung `0x004A7B4F` vergleicht den
+  - docs/texteditor.md:89 – * Stufen; richtige Antwort = erste der vier in der Datei, Auswertung `0x004A7B4F` vergleicht den
 - `0x004AC6D8`
   - docs/korrekturliste-meldungen.md:65 – g-92-93` (gemeinsam für K23 und K24: Tabellenzeilen bei Datei-Offset `0x4AC6D8` und `0x4AC6E2` nach dem Muster der Arten 90/91; Art 92, 7 Tage); Gruppe „Spiellogik, kleine Auswirku
   - docs/korrekturliste-meldungen.md:66 – g-92-93` (gemeinsam für K23 und K24: Tabellenzeilen bei Datei-Offset `0x4AC6D8` und `0x4AC6E2` nach dem Muster der Arten 90/91; Art 93, 14 Tage); Gruppe „Spiellogik, kleine Auswirk
@@ -538,7 +538,7 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
 - `0x005141C9`
   - docs/befund-a2g-abgleich.md:111 – - **Bewertung** `0x005141C9`: zu viele Ansprachen (Zähler Verein +0x11EE + Nr × 2, ab `0x00514257`) → Text aus
   - docs/fundstellen.md:25 – `0x006EF296` (`0x006F01EB`); Dialog Vtabelle `0x0081E944`, Bewertung `0x005141C9` (Verein +0x11E2 Wahl, +0x11EE + Nr × 2 Abnutzung); Tabelle `0x00884C90` (54 × 24 B); Anwendung `0x
-  - docs/texteditor.md:82 – te und die Bedingung „passt, wenn …“ für alle 54 aus der Prüfroutine `0x005141C9`. Die
+  - docs/texteditor.md:85 – te und die Bedingung „passt, wenn …“ für alle 54 aus der Prüfroutine `0x005141C9`. Die
   - tools/a3patch.py:1099 – # 0x005141C9, suitable talk (0x00515B1B..0x00515B3F): same writes, done in 0x00515D58, plus block +31h
 - `0x00514257`
   - docs/befund-a2g-abgleich.md:111 – 0x005141C9`: zu viele Ansprachen (Zähler Verein +0x11EE + Nr × 2, ab `0x00514257`) → Text aus
@@ -1190,6 +1190,7 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
   - docs/befund-meldungen.md:450 – Meldungsroutinen `0x00600F2F` und `0x00601043` setzen Namen nur über `0x005EEE7F` ein. Diese Routine ersetzt
   - docs/befund-meldungen.md:809 – chanik: `0x005F2813` liefert die Antwort 0/1/2, ohne Frage 0 bzw. 1; `0x005EEE7F` ersetzt %n durch den n-ten
   - docs/fundstellen.md:193 – 00601043(…, w1–w4)`, mit sieben Werten `0x006015FE`; Namen einsetzen `0x005EEE7F` (ersetzt nur %1–%9, „%s“
+  - docs/texteditor.md:134 – Platzhalter dürfen wegfallen oder mehrfach stehen (`0x005EEE7F` setzt für fehlende „?“), `%s` nur am Ende weglassen.
 - `0x005EEEA6`
   - docs/befund-meldungen.md:451 – allein „%“ gefolgt von einer Ziffer 1–9 (`0x005EEEA6`–`0x005EEEC9`); alles andere kopiert sie unverändert. Vier Texte,
 - `0x005EEEC9`
@@ -1198,16 +1199,16 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
   - docs/befund-notenschnitt.md:113 – , jedes Byte mit dem vorigen gespeicherten Byte XOR-verknüpft, Lader `0x005EF298`, Tabelle `0x00A2FAE8`).
   - docs/fundstellen.md:310 – Byte XOR voriges gespeichertes Byte (erstes mit Länge & 0xFF); Lader `0x005EF298`, Zugriff `0x005EF430(Nr)`; **`tools/a3ereignis.py`** |
   - docs/korrekturliste-meldungen.md:693 – `0x005EF298` nimmt die Datei nur mit genau 273692 Bytes Text an (`0x005EF303`); die neuen Texte sind zusammen 9
-  - docs/texteditor.md:43 – riges gespeichertes Byte; Texte mit 0 getrennt, Nummern ab 1 | Lader `0x005EF298` verlangt genau 273692 Bytes (`0x005EF303`) und 2483 Texte. Der Editor füllt hinter dem letzten Tex
+  - docs/texteditor.md:46 – riges gespeichertes Byte; Texte mit 0 getrennt, Nummern ab 1 | Lader `0x005EF298` verlangt genau 273692 Bytes (`0x005EF303`) und 2483 Texte. Der Editor füllt hinter dem letzten Tex
 - `0x005EF303`
   - docs/korrekturliste-meldungen.md:693 – `0x005EF298` nimmt die Datei nur mit genau 273692 Bytes Text an (`0x005EF303`); die neuen Texte sind zusammen 93 Bytes
-  - docs/texteditor.md:43 – ennt, Nummern ab 1 | Lader `0x005EF298` verlangt genau 273692 Bytes (`0x005EF303`) und 2483 Texte. Der Editor füllt hinter dem letzten Text mit Nullbytes auf; länger geht nicht, da
+  - docs/texteditor.md:46 – ennt, Nummern ab 1 | Lader `0x005EF298` verlangt genau 273692 Bytes (`0x005EF303`) und 2483 Texte. Der Editor füllt hinter dem letzten Text mit Nullbytes auf; länger geht nicht, da
 - `0x005EF430`
   - docs/befund-meldungen.md:112 – - **Texte:** Die Tabelle `0x00A2FAE8` wird ausschließlich über `0x005EF430(Nummer)` gelesen (262 Aufrufe). 39
   - docs/befund-notenschnitt.md:106 – Die Ereignistexte stehen in einer eigenen Texttabelle (`0x005EF430`, bis 2483 Einträge, aus `texte\…` in den gepackten
   - docs/fundstellen.md:149 – Textroutine `0x005EF430` (262 Aufrufe, einziger Leser der Tabelle) mit 39 Routinen mit Textparameter (u. a.
   - docs/fundstellen.md:310 – ichertes Byte (erstes mit Länge & 0xFF); Lader `0x005EF298`, Zugriff `0x005EF430(Nr)`; **`tools/a3ereignis.py`** |
-  - docs/fundstellen.md:325 – - Texte, die das Spiel über `0x005EF430` holt, sind Nummern in `Ereignis.saq` – **nicht** die gleich großen Nummern aus
+  - docs/fundstellen.md:326 – - Texte, die das Spiel über `0x005EF430` holt, sind Nummern in `Ereignis.saq` – **nicht** die gleich großen Nummern aus
 - `0x005EF842`
   - docs/befund-meldungen.md:127 – - **Tägliche Ereignisse je Verein:** `0x005EF842` ruft `0x005EF8CC` (Ereignisse rund um die Spieler) und, wenn dort
   - docs/fundstellen.md:146 – - **Ereignisverteiler** (`befund-meldungen.md`): täglich je Verein `0x005EF842` → `0x005EF8CC` (Spieler-Ereignisse,
@@ -2049,7 +2050,7 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
   - docs/befund-meldungen.md:436 – `0x006062FE` mit Index = Variable + 10 angesprochen; der Wertebereich der Variablen ist nicht gelesen. Zu
   - docs/fundstellen.md:181 – C` (Datensatz 19), `0x005F4972` (Datensatz 2). Datensätze 10/11 über `0x006062FE`.
 - `0x006071A5`
-  - docs/texteditor.md:73 – `0x00657A01`), der Fragetext der zweiten Benutzung von Datensatz 16 (`0x006071A5`) und der Datensätze 67 und 69
+  - docs/texteditor.md:76 – `0x00657A01`), der Fragetext der zweiten Benutzung von Datensatz 16 (`0x006071A5`) und der Datensätze 67 und 69
 - `0x006073C2`
   - docs/befund-spielerinfo.md:196 – zu lesen:** die übrigen Leser von +0x5F (`0x005130B9`, `0x0057EA29`, `0x006073C2`, `0x00609828`,
 - `0x00608F32`
@@ -2421,8 +2422,8 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
 - `0x0064AB09`
   - docs/fundstellen.md:266 – Aufträge 181 (`0x00412B4D`) und 182 (`0x0064AB09`) im Verteiler `0x006AA226`.
 - `0x0064AD03`
-  - docs/texteditor.md:79 – achen** (Oberflächentexte 4413–4425, Liste `0x00881A14`): Auswertung `0x0064AD03` für alle 13 gelesen;
-  - docs/texteditor.md:109 – - Halbzeitansprache 13 („Wenn wir verlieren …“) hat in `0x0064AD03` keinen Fall.
+  - docs/texteditor.md:82 – achen** (Oberflächentexte 4413–4425, Liste `0x00881A14`): Auswertung `0x0064AD03` für alle 13 gelesen;
+  - docs/texteditor.md:140 – - Halbzeitansprache 13 („Wenn wir verlieren …“) hat in `0x0064AD03` keinen Fall.
 - `0x0064B3F2`
   - docs/befund-meldungen.md:347 – ner %1 hatte Schaum vor dem Mund - Spieler lachten ihn nach der H… | `0x0064B3F2` | 8 | 0x4 | Managerwert ohne Managernummer übergeben; direkt danach geändert: Vereinswert 0xDF8 |
 - `0x0064B40E`
@@ -2458,6 +2459,11 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
   - docs/korrekturliste-meldungen.md:704 – reignisse laufen nur für Vereine menschlicher Manager (`0x006502A9`, `0x0065034E`), und zwar nicht jeden
 - `0x00650B84`
   - docs/fundstellen.md:315 –  je Text | Lader `0x00531C20` (Aufrufer `0x006D36BD`), `0x007788D2` (`0x00650B84`), `0x00666F50` (`0x00652A86`), `0x00583A27` (`0x0058373F`); Wirkung der Antworten nicht gelesen |
+  - docs/texteditor.md:122 – nach dem Spiel (`0x00650B84`, Aufrufe `0x00651BD5` und `0x00651BE8`) und entfallen, wenn `0x006A5B60` für den Manager
+- `0x00651BD5`
+  - docs/texteditor.md:122 – nach dem Spiel (`0x00650B84`, Aufrufe `0x00651BD5` und `0x00651BE8`) und entfallen, wenn `0x006A5B60` für den Manager
+- `0x00651BE8`
+  - docs/texteditor.md:122 – nach dem Spiel (`0x00650B84`, Aufrufe `0x00651BD5` und `0x00651BE8`) und entfallen, wenn `0x006A5B60` für den Manager
 - `0x00652A86`
   - docs/fundstellen.md:315 –  (Aufrufer `0x006D36BD`), `0x007788D2` (`0x00650B84`), `0x00666F50` (`0x00652A86`), `0x00583A27` (`0x0058373F`); Wirkung der Antworten nicht gelesen |
 - `0x0065476B`
@@ -2480,7 +2486,7 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
 - `0x006573C7`
   - docs/befund-meldungen.md:771 – (`0x006968C4`), an diesen Manager; danach Bit 31 gelöscht (`0x006573C7`). Bit 30: schwarze Kasse (728), Bit 29:
 - `0x00657A01`
-  - docs/texteditor.md:73 – `0x00657A01`), der Fragetext der zweiten Benutzung von Datensatz 16 (`0x006071A5`) und der Datensätze 67 und 69
+  - docs/texteditor.md:76 – `0x00657A01`), der Fragetext der zweiten Benutzung von Datensatz 16 (`0x006071A5`) und der Datensätze 67 und 69
 - `0x0065803C`
   - docs/fundstellen.md:126 – `0x0065803C`; Spielbericht-Sätze `0x01BDD7D8 + n × 0x238`.
 - `0x006580B2`
@@ -2538,15 +2544,20 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
   - docs/befund-personal.md:149 –  Neuaufbau `0x00409A3F` (aufgerufen aus `0x007719A6` und zweimal aus `0x0065E805`, beides im
 - `0x0065F0B8`
   - docs/fundstellen.md:313 – ngen ab +0x24 (je Antwort 2 × Art/Wert int16), Texte ab +0x5C; Lader `0x0065F0B8`, Auswertung `0x0065FF9E`; `befund-a2g-abgleich.md` 4 |
-  - docs/texteditor.md:44 – g der Antwort a ab +0x24 + a×8: zwei Paare (Art, Wert) int16 | Lader `0x0065F0B8` liest höchstens 0x80000 Bytes (Datei heute 343884) |
+  - docs/texteditor.md:47 – g der Antwort a ab +0x24 + a×8: zwei Paare (Art, Wert) int16 | Lader `0x0065F0B8` liest höchstens 0x80000 Bytes (Datei heute 343884) |
 - `0x0065F9BF`
   - docs/befund-a2g-abgleich.md:98 – werden nur Art 20 und 30 belegt (`0x0065F9BF`, `0x0065F9D0`).
 - `0x0065F9D0`
   - docs/befund-a2g-abgleich.md:98 – werden nur Art 20 und 30 belegt (`0x0065F9BF`, `0x0065F9D0`).
+- `0x0065F9E0`
+  - docs/texteditor.md:117 – Programm vor der Auswertung `0x0065FF9E` (u. a. `0x0065FCA8`, `0x0065F9E0`). Umfang etwa wie die Ansprachen-Routine.
+- `0x0065FCA8`
+  - docs/texteditor.md:117 – Programm vor der Auswertung `0x0065FF9E` (u. a. `0x0065FCA8`, `0x0065F9E0`). Umfang etwa wie die Ansprachen-Routine.
 - `0x0065FF9E`
   - docs/befund-a2g-abgleich.md:91 – `0x0065FF9E` liest `[0x00B62270 + 0x10]` (`0x006603E7`), also dieselbe Stelle.
   - docs/fundstellen.md:313 –  2 × Art/Wert int16), Texte ab +0x5C; Lader `0x0065F0B8`, Auswertung `0x0065FF9E`; `befund-a2g-abgleich.md` 4 |
-  - docs/texteditor.md:75 – ung steht in der Datei und wird beim Laden entschlüsselt (Auswertung `0x0065FF9E`): Art 1
+  - docs/texteditor.md:78 – ung steht in der Datei und wird beim Laden entschlüsselt (Auswertung `0x0065FF9E`): Art 1
+  - docs/texteditor.md:117 – Programm vor der Auswertung `0x0065FF9E` (u. a. `0x0065FCA8`, `0x0065F9E0`). Umfang etwa wie die Ansprachen-Routine.
 - `0x006603E7`
   - docs/befund-a2g-abgleich.md:91 – `0x0065FF9E` liest `[0x00B62270 + 0x10]` (`0x006603E7`), also dieselbe Stelle.
 - `0x006605A3`
@@ -2651,12 +2662,12 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
 - `0x0068C257`
   - docs/feldkarte-spieler.md:4 – - Stammdaten-Lader `SPIELER` (0x0068C257): Textzeile → Zwischen-Datensatz (Import).
   - docs/feldkarte-verein.md:77 – - Spieler: Lader `SPIELER` (0x0068C257) ist kartiert (`analyse/spieler_map.txt`), die Umkopierroutine noch nicht.
-  - docs/fundstellen.md:318 – | `Data.a3\*.sav` | Stammdaten | Lader `0x0068C257` (Spieler), `0x0068CDFA` (Vereine); Feldkarten |
+  - docs/fundstellen.md:319 – | `Data.a3\*.sav` | Stammdaten | Lader `0x0068C257` (Spieler), `0x0068CDFA` (Vereine); Feldkarten |
 - `0x0068C903`
   - docs/feldkarte-spieler.md:5 – - Umkopierroutine (0x0068C903): Import → Spielerobjekt (Array bei 0x00C02550, 852 Byte Abstand).
 - `0x0068CDFA`
   - docs/feldkarte-verein.md:4 – - Stammdaten-Lader `VEREIN` (0x0068CDFA): Textzeile → Zwischen-Datensatz (Import).
-  - docs/fundstellen.md:318 – | `Data.a3\*.sav` | Stammdaten | Lader `0x0068C257` (Spieler), `0x0068CDFA` (Vereine); Feldkarten |
+  - docs/fundstellen.md:319 – | `Data.a3\*.sav` | Stammdaten | Lader `0x0068C257` (Spieler), `0x0068CDFA` (Vereine); Feldkarten |
 - `0x0068D411`
   - docs/feldkarte-verein.md:5 – - Umkopierroutine (0x0068D411): Import → Vereinsobjekt im Speicher.
 - `0x00691000`
@@ -2719,6 +2730,7 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
   - tools/a3patch.py:655 – # +0x9E (0x00698EF6) and passed kind 10 = "Beliebtheit Öffentlichkeit". New kind 11 = "Stimmung": push 0Ah -> push 0Bh.
 - `0x0069947B`
   - docs/befund-meldungen.md:282 –  Spieltage, Verein mehr als 2 hinter den Erwartungen (`0x00775F0A`), `0x0069947B(Verein)` ≠ 0.
+  - docs/texteditor.md:124 – s Vorstands (`0x007788D2`): nur wenn das letzte Spiel verloren ging (`0x0069947B`), der Ansehenswert
 - `0x0069A882`
   - docs/fundstellen.md:201 – +0x9E, Gruppenbit setzen `0x0069A882`); Hülle `0x005E4DDE` → `0x005E4A3E` (Spieler biedert sich an); Hülle
 - `0x0069CB5C`
@@ -2801,6 +2813,10 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
   - docs/befund-meldungen.md:557 – (`0x006A5A7D`). Abgezogen werden also Öffentlichkeit 5, Fans 5, Medien 5 und 10 beim vierten Wert (Manager +0x9C
   - docs/fundstellen.md:209 – `0x006A5A7D`), Wort +0x9C offen; ändern `0x0041849A(d1, d2, d3, d4, Manager)`; Dialog füllt bei `0x0047E6E0`.
   - docs/korrekturliste-meldungen.md:191 – +0x17DC, Dialogtext 4288; verlangt `0x006A5A7D` ≥ 80). Auswahl 0 macht die Ausstiegsklausel bekannt und wendet
+- `0x006A5B60`
+  - docs/texteditor.md:122 – 0650B84`, Aufrufe `0x00651BD5` und `0x00651BE8`) und entfallen, wenn `0x006A5B60` für den Manager
+- `0x006A5B81`
+  - docs/texteditor.md:123 – ert ungleich 0 liefert (dword im statischen Managersatz, gesetzt bei `0x006A5B81`; Bedeutung nicht gelesen).
 - `0x006A6C20`
   - docs/befund-a2g-abgleich.md:38 – | `0x006A7BB9` in `0x006A7A7D` | Termin 0x3D (`0x006A6C20`) | `0x005EBBF6(Verein, 1)` | Verein +0xA6 = 4, Tageszähler < 42, Zufall 1 von 15 | `movsx edx,word
 - `0x006A71CF`
@@ -2992,10 +3008,13 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
   - tools/a3patch.py:190 – # The sorted list (0x006C5BAC) only takes an entry greater than an empty slot and keeps the greatest value
 - `0x006CE00E`
   - docs/feldkarte-verein.md:68 – | Pokal | 0x00634B32 (über 0x00634BA3) | 4 Stellen in 0x006CE00E |
+- `0x006D360A`
+  - docs/texteditor.md:127 – `0x006D360A` (Aufruf aus `0x00770267`), wenn Bit 1 und Bit 4 nicht gesetzt sind, `0x006FE28C(Manager) / 30` min
 - `0x006D36BD`
   - docs/fundstellen.md:315 – .txt` | Gespräche, eine Zeile je Text | Lader `0x00531C20` (Aufrufer `0x006D36BD`), `0x007788D2` (`0x00650B84`), `0x00666F50` (`0x00652A86`), `0x00583A27` (`0x0058373F`); Wirkung d
+  - docs/texteditor.md:126 – - Gespräch mit dem Präsidenten (`0x006D36BD`): nur wenn Bit 2 in Manager +0xA4 gesetzt ist. Gesetzt wird es in
 - `0x006D3988`
-  - docs/texteditor.md:89 – - **Gespräche:** Präsident: Aufbau und Auswertung belegt (`0x006D3988`: nur die Antwort der dritten Runde zählt,
+  - docs/texteditor.md:92 – - **Gespräche:** Präsident: Aufbau und Auswertung belegt (`0x006D3988`: nur die Antwort der dritten Runde zählt,
 - `0x006D4D50`
   - docs/zuordnung-bildschirme.md:68 – Jede Rekordroutine (ab 0x006D4D50) vergleicht ein neues Ergebnis nacheinander mit dem Karriere-Rekord (0x00B5CD1C …, im Spielstand,
   - docs/zuordnung-bildschirme.md:130 – Rekord steht. Vergleich je Eintrag wie im Spiel (Routinen ab 0x006D4D50). Dafür müssen die sechs Spieler-Einträge (11–15, 17) noch
@@ -3114,6 +3133,8 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
   - tools/a3patch.py:876 – nager) does at 0x0041289F / 0x00412986. The match loop (0x006F4744 -> 0x006FB8F5) copies that
 - `0x006FD390`
   - docs/befund-spielerinfo.md:177 – B = Nummer des menschlichen Managers.** Die Übernahme eines Vereins (`0x006FD390`) schreibt die
+- `0x006FE28C`
+  - docs/texteditor.md:127 –  (Aufruf aus `0x00770267`), wenn Bit 1 und Bit 4 nicht gesetzt sind, `0x006FE28C(Manager) / 30` mindestens
 - `0x006FEA7C`
   - docs/fundstellen.md:194 – nen `0x005F1EAF`, `0x005F1F42`. Name der Frau `0x0070173F`, Nachname `0x006FEA7C`.
 - `0x006FEB05`
@@ -3625,7 +3646,7 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
   - docs/befund-zaehler.md:100 – `0x00705EB6`, `0x00705F60`, `0x00706015`, `0x0070607A` prüfen den Einsatz nur mit 0x80 (volle Spiele 0x40 fehle
   - docs/fundstellen.md:130 – Saisonschnitt `0x00705EB6`, Schnitt der letzten n `0x00705F60` (beide neu geschrieben), Spieltage seit letztem Einsatz
   - docs/fundstellen.md:145 –  (Kaderschleife um `0x005E5715`): 1519 „Totalausfall“ (gepatcht über `0x00705EB6`), 1520, 1521.
-  - docs/fundstellen.md:329 – - Die neuen Routinen `0x00705EB6` und `0x00705F60` lesen den Verein aus dem Rahmen ihres einzigen Aufrufers.
+  - docs/fundstellen.md:330 – - Die neuen Routinen `0x00705EB6` und `0x00705F60` lesen den Verein aus dem Rahmen ihres einzigen Aufrufers.
   - tools/a3patch.py:211 – # target). The season average 0x00705EB6 reads the match-day bytes with the masks 0x80 / 0x1C instead of
   - tools/a3patch.py:223 – # the same mask error as 0x00705EB6 and no division by 2; the deduction of 2 from "Presse" handed to the
   - tools/asm_goldkettchen.py:8 –  last three GRADED games, result = grade x 10 like the sister routine 0x00705EB6
@@ -3640,7 +3661,7 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
   - docs/befund-notenschnitt.md:183 – - `0x00705F60` (181 B neu belegt, 93 B Code): Schnitt der letzten drei **benoteten** Einsätze der laufenden Saiso
   - docs/befund-zaehler.md:100 – `0x00705EB6`, `0x00705F60`, `0x00706015`, `0x0070607A` prüfen den Einsatz nur mit 0x80 (volle Spiele 0x40 fehlen) und lesen
   - docs/fundstellen.md:130 – Saisonschnitt `0x00705EB6`, Schnitt der letzten n `0x00705F60` (beide neu geschrieben), Spieltage seit letztem Einsatz
-  - docs/fundstellen.md:329 – - Die neuen Routinen `0x00705EB6` und `0x00705F60` lesen den Verein aus dem Rahmen ihres einzigen Aufrufers.
+  - docs/fundstellen.md:330 – - Die neuen Routinen `0x00705EB6` und `0x00705F60` lesen den Verein aus dem Rahmen ihres einzigen Aufrufers.
   - tools/a3patch.py:222 – fe event, 0x005FEBDF ff.). The average of the last three appearances (0x00705F60) has
   - tools/asm_goldkettchen.py:6 – Block 1, 0x00705F60 (average of the last appearances): the original reads the match-day bytes with the masks 0x80 /
   - tools/asm_goldkettchen.py:16 – 'routine': (0x00705F60, 0x00706015, {'MATCHDAYS32': 0x00692744}, [
@@ -3751,6 +3772,10 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
 - `0x00708836`
   - docs/befund-spielerinfo.md:16 – | Marktwert | berechnet von `0x00708836`, Formel nicht gelesen (kommt im Nachgang, wenn der Nutzer es will) |
   - docs/befund-spielerinfo.md:89 – - **Marktwert** (Feld 4843): `0x00708836`, nicht gespeichert, Formel nicht gelesen.
+- `0x0070A5C4`
+  - docs/texteditor.md:131 – - Direkt davor im selben Ablauf: Interview mit einem Spieler (`0x0070A5C4` / `0x0070A60A`), dessen Textdatei
+- `0x0070A60A`
+  - docs/texteditor.md:131 –  davor im selben Ablauf: Interview mit einem Spieler (`0x0070A5C4` / `0x0070A60A`), dessen Textdatei
 - `0x0070AAE1`
   - docs/korrekturliste-meldungen.md:165 – ` ist Fall 19 von 31 der Prüfroutine `0x0070AFA0` (einziger Aufrufer `0x0070AAE1`);
 - `0x0070AFA0`
@@ -3972,13 +3997,27 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
   - docs/befund-zaehler.md:145 – `0x00730300` kommen über `0x007B7F68`, Quelle nicht ermittelt. Offen.
   - docs/befund-zaehler.md:161 – Zugriff über `0x00730300` → `0x007B7F68` → Tabelle mit 12-Byte-Einträgen (Nummer, Text), binäre Suche `0x007B7B91`.
   - docs/fundstellen.md:311 – \0]`, Tabulator ausgeschrieben als `\t`; Lader `0x004318FA`, Zugriff `0x00730300` → `0x007B7F68` → Suche `0x007B7B91` |
-  - docs/fundstellen.md:326 – `ListeDerTexte.rh` (dort z. B. 1519 = „Runde 1“). Über `0x00730300` geholte Texte sind die aus `ListeDerTexte.rh`.
+  - docs/fundstellen.md:327 – `ListeDerTexte.rh` (dort z. B. 1519 = „Runde 1“). Über `0x00730300` geholte Texte sind die aus `ListeDerTexte.rh`.
 - `0x00731E54`
   - docs/befund-meldungen.md:649 – Anzeige `0x00731E54` mit Text 1320), keinen Ausfall.
   - docs/fundstellen.md:235 – `0x00766AF9(Spieler, Tage)` (Byte Spieler +0x2F, Anzeige `0x00731E54`). Führerschein-Zähler Spielstand 0x26E:
+- `0x00733EBC`
+  - docs/fundstellen.md:316 – 00 Bytes), Knoten `0x007344F0`, Inhalt `0x0073417D`, Nachbearbeitung `0x00733EBC`; Endmarke „KEIN T“ verglichen bei `0x007370F8` und `0x007385ED`; Aufbau in `docs/texteditor.md`, L
+- `0x0073417D`
+  - docs/fundstellen.md:316 – `0x007345DA` (höchstens 0x200000 Bytes), Knoten `0x007344F0`, Inhalt `0x0073417D`, Nachbearbeitung `0x00733EBC`; Endmarke „KEIN T“ verglichen bei `0x007370F8` und `0x007385ED`; Auf
+  - docs/texteditor.md:51 – 07344F0` (ein Knoten mit kleinerer Ebene beendet die Kinder), Inhalt `0x0073417D`. Keine Offsets in der Datei, Längen also frei. Ein Text, der mit „KEIN T“ beginnt, ist Endmarke (V
+- `0x007344F0`
+  - docs/fundstellen.md:316 – und englisch | Lader `0x007345DA` (höchstens 0x200000 Bytes), Knoten `0x007344F0`, Inhalt `0x0073417D`, Nachbearbeitung `0x00733EBC`; Endmarke „KEIN T“ verglichen bei `0x007370F8` 
+  - docs/texteditor.md:51 – es, je Knoten 0x80 Bytes im Speicher (Puffer 0x200000); Knoten liest `0x007344F0` (ein Knoten mit kleinerer Ebene beendet die Kinder), Inhalt `0x0073417D`. Keine Offsets in der Dat
 - `0x007345DA`
-  - docs/fundstellen.md:316 – tmodus.bin`, `texte\ereigN.saq` | Spielkommentar im Textmodus (Lader `0x007345DA`) / von der exe nicht geladen | nicht untersucht |
-  - docs/texteditor.md:98 – 5858 Knoten; Lader `0x007345DA`). Nicht aufgenommen: Die Spieltexte waren nicht Teil des Auftrags, und der
+  - docs/fundstellen.md:316 – m Textmodus: 4912 Knoten in Vorordnung, deutsch und englisch | Lader `0x007345DA` (höchstens 0x200000 Bytes), Knoten `0x007344F0`, Inhalt `0x0073417D`, Nachbearbeitung `0x00733EBC`
+  - docs/texteditor.md:51 – mmer eines Abschnitts (0 bei Sätzen), Kopf +6 (Wort) Gewicht | Lader `0x007345DA` liest höchstens 0x200000 Bytes, je Knoten 0x80 Bytes im Speicher (Puffer 0x200000); Knoten liest `
+- `0x007370F8`
+  - docs/fundstellen.md:316 – 17D`, Nachbearbeitung `0x00733EBC`; Endmarke „KEIN T“ verglichen bei `0x007370F8` und `0x007385ED`; Aufbau in `docs/texteditor.md`, Leser/Schreiber `tools/a3texte.py` (1.12.2026) |
+  - docs/texteditor.md:51 – rei. Ein Text, der mit „KEIN T“ beginnt, ist Endmarke (Vergleich bei `0x007370F8` und `0x007385ED`) |
+- `0x007385ED`
+  - docs/fundstellen.md:316 – tung `0x00733EBC`; Endmarke „KEIN T“ verglichen bei `0x007370F8` und `0x007385ED`; Aufbau in `docs/texteditor.md`, Leser/Schreiber `tools/a3texte.py` (1.12.2026) |
+  - docs/texteditor.md:51 – r mit „KEIN T“ beginnt, ist Endmarke (Vergleich bei `0x007370F8` und `0x007385ED`) |
 - `0x0073AE43`
   - docs/fundstellen.md:283 – CB2C` ist das Gast-Gegenstück zu `0x0065C8B1`, die beiden Stellen in `0x0073AE43` rufen es
 - `0x0073AFCE`
@@ -4080,7 +4119,7 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
 - `0x0074F999`
   - docs/befund-a2g-abgleich.md:82 – `0x0074F999`); das Halbieren lässt es nach sieben Monaten auslaufen und wirkt dort gewollt.
 - `0x0075001E`
-  - docs/texteditor.md:85 – lle sind Kurzfassungen (20, 30, 52), bei 43 fehlt eine Unterprüfung (`0x0075001E`).
+  - docs/texteditor.md:88 – lle sind Kurzfassungen (20, 30, 52), bei 43 fehlt eine Unterprüfung (`0x0075001E`).
 - `0x0075EADA`
   - docs/befund-spielstand.md:9 – - **Blockschreiber** (0x006ED175): packt einen Puffer über 0x0075EADA (Packer 0x007D2AF0) und schreibt `int32 gepackte_Länge` + gepackte Daten per `fwrite`.
 - `0x0075EB0B`
@@ -4161,7 +4200,10 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
 - `0x007701B2`
   - docs/befund-meldungen.md:283 – 8 / 1530: Verein hinter den Erwartungen (`0x00775F0A` > 0), Wert von `0x007701B2` unter 80.
   - docs/korrekturliste-meldungen.md:195 – `0x007701B2`, angezeigt im Hauptmenü als Prozentwert im Feld `IDC_HAUPTMENUE_VERTRAUEN` (`0x004C4582`, Format
+  - docs/texteditor.md:125 – des Managers (`0x007701B2`) unter 60 liegt und ein Zufallswert 0–3 gleich 0 ist.
   - tools/a3patch.py:523 – r number and +5 / -10 for bit 3 (manager +0x9C = base of "Vertrauen", 0x007701B2), but with flags 8 instead of
+- `0x00770267`
+  - docs/texteditor.md:127 – `0x006D360A` (Aufruf aus `0x00770267`), wenn Bit 1 und Bit 4 nicht gesetzt sind, `0x006FE28C(Manager) / 30` mindestens
 - `0x00770800`
   - docs/fundstellen.md:77 – Name `0x006FEB4D(0)`; Form (0–20) `0x006FF037`; Flag setzen/löschen `0x00770800(Maske, Spieler)` / `0x00770942`
 - `0x00770877`
@@ -4219,7 +4261,9 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
   - docs/befund-notenschnitt.md:118 – nschnitt > 4,0, mehr als 10 Einsätze, Verein hinter den Erwartungen (`0x00775F0A` > 0, V) | −6 auf Spielersatz 0x272 (`0x00700FA2`) |
   - docs/befund-notenschnitt.md:172 –  Spielers ≥ 9 (V: Stärke), Verein mehr als 2 hinter den Erwartungen (`0x00775F0A`, V), und
   - docs/fundstellen.md:88 – 8A Managernummer (0 = Computer), +0x109/+0x10C/+0x10D Zielwerte (für `0x00775F0A` = „hinter den Erwartungen“, V).
-  - docs/texteditor.md:112 – `0x00775F0A`, die laut Beschreibung nie negativ wird – sie kann dann nie passen (V).
+  - docs/texteditor.md:143 – `0x00775F0A`, die laut Beschreibung nie negativ wird – sie kann dann nie passen (V).
+- `0x00775F6E`
+  - docs/texteditor.md:129 – das letzte Spiel verloren ging und `0x00775F6E(Verein)` größer als 0 ist. Nach dem Gespräch wird Bit 1 gesetzt und
 - `0x00775FA0`
   - docs/befund-meldungen.md:837 – - `0x00775FA0` liefert 0 in der Zielzone und auf dem Rang direkt davor (nicht symmetrisch).
 - `0x007762CC`
@@ -4248,6 +4292,7 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
   - docs/befund-spielerinfo.md:184 – `0x0077655C(Land)` (`0x00776CAF`, alle Vereine des Landes, auch Computervereine) ← `0x0077650C` ← `0x0065E659` ←
 - `0x007788D2`
   - docs/fundstellen.md:315 – he, eine Zeile je Text | Lader `0x00531C20` (Aufrufer `0x006D36BD`), `0x007788D2` (`0x00650B84`), `0x00666F50` (`0x00652A86`), `0x00583A27` (`0x0058373F`); Wirkung der Antworten ni
+  - docs/texteditor.md:124 – - Interview des Vorstands (`0x007788D2`): nur wenn das letzte Spiel verloren ging (`0x0069947B`), der Ansehenswert
 - `0x007793EE`
   - docs/befund-meldungen.md:833 – - `0x007793EE` (V: Börsenkurven): Platz 49 wird sofort überschrieben.
 - `0x00784F66`
@@ -4273,8 +4318,8 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
   - docs/befund-meldungen.md:830 – - `0x00789C32`: ein Zeitungstext ohne Bindestrich ergäbe einen Nullzeiger als Vorlage (`0x00789E6B`). Ob alle
   - docs/befund-notenschnitt.md:163 – Zeitungsmeldungen (`0x00789C32(Rang, Textnummer, Anzahl Namen, Kennzeichen, …)`): Die drei ranghöchsten Schlagzeilen werden
   - docs/fundstellen.md:135 – - Zeitung: `0x00789C32(Rang, Textnummer, Anzahl Namen, Kennzeichen, Namen …, Zusatzwerte …)`; Satz 0x88 B (mit 0 vorbelegt
-  - docs/texteditor.md:59 – - Zeitungsmeldungen (`0x00789C32`): der Text wird in einen Puffer von 508 Bytes kopiert und am **ersten** Bindestrich
-  - docs/texteditor.md:68 – `0x0088F090`, G), 67 Zeitungsmeldungen (feste Aufrufe von `0x00789C32`, G), 11 Ansprachen, 45 Reaktionen im
+  - docs/texteditor.md:62 – - Zeitungsmeldungen (`0x00789C32`): der Text wird in einen Puffer von 508 Bytes kopiert und am **ersten** Bindestrich
+  - docs/texteditor.md:71 – `0x0088F090`, G), 67 Zeitungsmeldungen (feste Aufrufe von `0x00789C32`, G), 11 Ansprachen, 45 Reaktionen im
   - tools/asm_goldkettchen.py:58 – 04, 0x005FEC3F, {'AVG32': 0x00705F60, 'NAME32': 0x006FEB4D, 'NEWS32': 0x00789C32,
   - tools/asm_presse.py:16 – T = {'PRESSE32': 0x00700FA2, 'NAME32': 0x006FEB4D, 'NEWS32': 0x00789C32}
 - `0x00789E6B`
@@ -4298,7 +4343,7 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
   - docs/fundstellen.md:136 – in `0x0078A2D0`): +2 Spielernummer (Kennzeichen 0x80000000), +4/+6 Land/Verein (0x20000000), +8 + 4·i Zusatzwert i
 - `0x0078A810`
   - docs/befund-meldungen.md:206 – 59D` (Privatleben) steht bei `0x005FDBAE`: Zufall 0–1 (`push 2 / call 0x0078A810`), danach ein Verteiler
-  - docs/fundstellen.md:320 – 07E0FFE`, `memcpy` `0x007E11C6`, `memset` `0x007E1010`, Zufall 0…n−1 `0x0078A810(n)`,
+  - docs/fundstellen.md:321 – 07E0FFE`, `memcpy` `0x007E11C6`, `memset` `0x007E1010`, Zufall 0…n−1 `0x0078A810(n)`,
   - tools/a3patch.py:257 – # last player. New: random 0..count-1 (0x0078A810) into the collected field, as the sister routine
 - `0x007B1879`
   - docs/befund-a2g-abgleich.md:66 – erreicht. Danach werden Mausbewegungen nicht mehr an `0x007B1879` weitergegeben, bis das Spiel neu startet. Was man
@@ -4312,8 +4357,8 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
 - `0x007B7CBA`
   - docs/befund-personal.md:224 – (Textlader 0x007B7CBA, Objekt 0x01C6BF98). Am schnellsten mit einem Beispiel: Spielstand direkt nach so einer Meldung + N
 - `0x007B7DB8`
-  - docs/fundstellen.md:317 – CD auf gerade Länge aufgefüllt; Texte 1000–5324 (4325 Stück), Parser `0x007B7DB8`; die 422 Dialog-Offsets ab Datei 0x10 sind absolut |
-  - docs/texteditor.md:46 – ge | Die Offsets der Dialoge sind absolut (Lader `0x004318FA`, Texte `0x007B7DB8`). Ändert sich die Länge der Texte, verschiebt der Editor alle 422 Offsets. **Im Spiel noch nicht e
+  - docs/fundstellen.md:318 – CD auf gerade Länge aufgefüllt; Texte 1000–5324 (4325 Stück), Parser `0x007B7DB8`; die 422 Dialog-Offsets ab Datei 0x10 sind absolut |
+  - docs/texteditor.md:49 – ge | Die Offsets der Dialoge sind absolut (Lader `0x004318FA`, Texte `0x007B7DB8`). Ändert sich die Länge der Texte, verschiebt der Editor alle 422 Offsets. **Im Spiel noch nicht e
 - `0x007B7F68`
   - docs/befund-zaehler.md:145 – `0x00730300` kommen über `0x007B7F68`, Quelle nicht ermittelt. Offen.
   - docs/befund-zaehler.md:161 – Zugriff über `0x00730300` → `0x007B7F68` → Tabelle mit 12-Byte-Einträgen (Nummer, Text), binäre Suche `0x007B7B91`.
@@ -4347,12 +4392,12 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
 - `0x007D30F0`
   - docs/befund-spielstand.md:12 – - **Entpacker** (0x0075EB0B → 0x007D30F0, handgeschriebener Assembler), Format eines gepackten Blocks:
 - `0x007E0FFE`
-  - docs/fundstellen.md:320 – `strcpy` `0x007E0FFE`, `memcpy` `0x007E11C6`, `memset` `0x007E1010`, Zufall 0…n−1 `0x0078A810(n)`,
+  - docs/fundstellen.md:321 – `strcpy` `0x007E0FFE`, `memcpy` `0x007E11C6`, `memset` `0x007E1010`, Zufall 0…n−1 `0x0078A810(n)`,
   - tools/a3patch.py:379 – e same buffer 0x008EC88C: the settlement amount is now copied (strcpy 0x007E0FFE) to
 - `0x007E1010`
-  - docs/fundstellen.md:320 – `strcpy` `0x007E0FFE`, `memcpy` `0x007E11C6`, `memset` `0x007E1010`, Zufall 0…n−1 `0x0078A810(n)`,
+  - docs/fundstellen.md:321 – `strcpy` `0x007E0FFE`, `memcpy` `0x007E11C6`, `memset` `0x007E1010`, Zufall 0…n−1 `0x0078A810(n)`,
 - `0x007E11C6`
-  - docs/fundstellen.md:320 – `strcpy` `0x007E0FFE`, `memcpy` `0x007E11C6`, `memset` `0x007E1010`, Zufall 0…n−1 `0x0078A810(n)`,
+  - docs/fundstellen.md:321 – `strcpy` `0x007E0FFE`, `memcpy` `0x007E11C6`, `memset` `0x007E1010`, Zufall 0…n−1 `0x0078A810(n)`,
 - `0x007E1200`
   - docs/befund-a2g-abgleich.md:160 – latte:** `0x006ED408` rechnet den freien Platz mit 64 Bit (`_allmul` `0x007E1200`, `_alldiv` `0x007E1240`).
 - `0x007E1240`
@@ -4360,22 +4405,22 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
 ## Daten
 
 - `0x0080D138`
-  - docs/fundstellen.md:322 – Zeit: `timeGetTime` = `[0x0080D7A0]`, `Sleep` = `[0x0080D138]`; Mausbewegung `0x00432727` (WM_MOUSEMOVE, Nachrichtentabelle `0x0080DE38`). Auslosungen von Spiel
+  - docs/fundstellen.md:323 – Zeit: `timeGetTime` = `[0x0080D7A0]`, `Sleep` = `[0x0080D138]`; Mausbewegung `0x00432727` (WM_MOUSEMOVE, Nachrichtentabelle `0x0080DE38`). Auslosungen von Spiel
 - `0x0080D5B8`
   - docs/befund-spielerinfo.md:234 – Formatroutine `[0x0080D5B8]` in den vorhandenen Puffer `[ebp-214h]` schreibt (wie `0x005610A8` für „%d/%d“) und den
-  - docs/fundstellen.md:319 – C-Laufzeit im Spiel: `sprintf` = `[0x0080D5B8]`, `fopen`/`fread`/`fclose` = `[0x0080D694]`/`[0x0080D698]`/`[0x0080D69C]`,
+  - docs/fundstellen.md:320 – C-Laufzeit im Spiel: `sprintf` = `[0x0080D5B8]`, `fopen`/`fread`/`fclose` = `[0x0080D694]`/`[0x0080D698]`/`[0x0080D69C]`,
 - `0x0080D694`
-  - docs/fundstellen.md:319 – it im Spiel: `sprintf` = `[0x0080D5B8]`, `fopen`/`fread`/`fclose` = `[0x0080D694]`/`[0x0080D698]`/`[0x0080D69C]`,
+  - docs/fundstellen.md:320 – it im Spiel: `sprintf` = `[0x0080D5B8]`, `fopen`/`fread`/`fclose` = `[0x0080D694]`/`[0x0080D698]`/`[0x0080D69C]`,
 - `0x0080D698`
-  - docs/fundstellen.md:319 – printf` = `[0x0080D5B8]`, `fopen`/`fread`/`fclose` = `[0x0080D694]`/`[0x0080D698]`/`[0x0080D69C]`,
+  - docs/fundstellen.md:320 – printf` = `[0x0080D5B8]`, `fopen`/`fread`/`fclose` = `[0x0080D694]`/`[0x0080D698]`/`[0x0080D69C]`,
 - `0x0080D69C`
-  - docs/fundstellen.md:319 – 080D5B8]`, `fopen`/`fread`/`fclose` = `[0x0080D694]`/`[0x0080D698]`/`[0x0080D69C]`,
+  - docs/fundstellen.md:320 – 080D5B8]`, `fopen`/`fread`/`fclose` = `[0x0080D694]`/`[0x0080D698]`/`[0x0080D69C]`,
 - `0x0080D7A0`
   - docs/befund-a2g-abgleich.md:62 – `timeGetTime` (IAT `0x0080D7A0`) rechnen „jetzt − Start“ ohne Vorzeichen (z. B. `0x0040ACC2`). Zwei Stellen rechnen
-  - docs/fundstellen.md:322 – Zeit: `timeGetTime` = `[0x0080D7A0]`, `Sleep` = `[0x0080D138]`; Mausbewegung `0x00432727` (WM_MOUSEMOVE, Nachrichtentabelle `0x0080DE3
+  - docs/fundstellen.md:323 – Zeit: `timeGetTime` = `[0x0080D7A0]`, `Sleep` = `[0x0080D138]`; Mausbewegung `0x00432727` (WM_MOUSEMOVE, Nachrichtentabelle `0x0080DE3
 - `0x0080DAF0`
   - docs/befund-notenschnitt.md:22 – Beide teilen danach durch 2,0 (`0x0080DAF0`). In den Spielerdetails zieht also jeder Einsatz ohne Note den Schnitt nach
-  - docs/fundstellen.md:321 – Gleitkommakonstante 2,0 bei `0x0080DAF0`.
+  - docs/fundstellen.md:322 – Gleitkommakonstante 2,0 bei `0x0080DAF0`.
 - `0x0080DCAC`
   - docs/befund-spielerinfo.md:169 – (Bedingung des Abwehrbonus), Schwellen `0x0080DCB4` / `0x0080DCB0` / `0x0080DCAC`,
 - `0x0080DCB0`
@@ -4384,7 +4429,7 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
   - docs/befund-spielerinfo.md:169 – e Höchststärke), `0x00677C5F` (Bedingung des Abwehrbonus), Schwellen `0x0080DCB4` / `0x0080DCB0` / `0x0080DCAC`,
 - `0x0080DE38`
   - docs/befund-a2g-abgleich.md:64 – - `0x00432727` = WM_MOUSEMOVE-Handler (MFC-Nachrichtentabelle `0x0080DE38`): Prüfung `0x0043275C`–`0x00432769`
-  - docs/fundstellen.md:322 – 0D138]`; Mausbewegung `0x00432727` (WM_MOUSEMOVE, Nachrichtentabelle `0x0080DE38`). Auslosungen von Spielern liefern 0 bei Abwesenheit (Spieler +0x6A ≠ 0, Grund +0x66) oder Nr > 17
+  - docs/fundstellen.md:323 – 0D138]`; Mausbewegung `0x00432727` (WM_MOUSEMOVE, Nachrichtentabelle `0x0080DE38`). Auslosungen von Spielern liefern 0 bei Abwesenheit (Spieler +0x6A ≠ 0, Grund +0x66) oder Nr > 17
 - `0x0081E944`
   - docs/befund-a2g-abgleich.md:107 – - **Dialog:** Klasse mit Vtabelle `0x0081E944` (Konstruktor `0x005132E9`, Aufrufer `0x006548D3` Verein und
   - docs/fundstellen.md:25 – iht in der Spielroutine `0x006EF296` (`0x006F01EB`); Dialog Vtabelle `0x0081E944`, Bewertung `0x005141C9` (Verein +0x11E2 Wahl, +0x11EE + Nr × 2 Abnutzung); Tabelle `0x00884C90` (5
@@ -4411,27 +4456,27 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
 - `0x00881144`
   - docs/fundstellen.md:314 – vertiert (255 − b); Lader `0x004A6AD4`, Auswahl `0x004A6479` (Stufen `0x00881144`), Anzeige `0x004A7599` (erste Antwort richtig), erzeugte Fragen `0x004A70DD`; `docs/texteditor.md`
 - `0x00881A14`
-  - docs/texteditor.md:79 – - **Halbzeitansprachen** (Oberflächentexte 4413–4425, Liste `0x00881A14`): Auswertung `0x0064AD03` für alle 13 gelesen;
+  - docs/texteditor.md:82 – - **Halbzeitansprachen** (Oberflächentexte 4413–4425, Liste `0x00881A14`): Auswertung `0x0064AD03` für alle 13 gelesen;
 - `0x00882378`
   - tools/a3patch.py:18 – # Format string "%s Version 1.40/%s" (VA 0x00882378, used once at 0x004C5ADB to build a window caption
 - `0x00884C90`
   - docs/befund-a2g-abgleich.md:124 – - **Was nie wirkt:** Tabelle `0x00884C90` (54 × 24 Byte: +8 Text, +0x0C Prozent Abwehr, +0x0D Prozent Angriff,
   - docs/fundstellen.md:25 – 005141C9` (Verein +0x11E2 Wahl, +0x11EE + Nr × 2 Abnutzung); Tabelle `0x00884C90` (54 × 24 B); Anwendung `0x00515C3A` ohne Aufrufer; Partie-Faktor Block +0x1C (Partie +0x78 / +0x26
   - docs/korrekturliste-meldungen.md:82 – die Prozente der passenden Ansprache für Abwehr und Angriff (Tabelle `0x00884C90`) werden nie angewendet, die anwendende Funktion `0x00515C3A` hat keinen Aufrufer; wirksam ist nur 
-  - docs/texteditor.md:81 – - **Ansprachen vor dem Spiel** (Tabelle `0x00884C90`, Gruppen `0x008851B8`, Reaktionstexte `0x00885270`–`0x008852A0`):
+  - docs/texteditor.md:84 – - **Ansprachen vor dem Spiel** (Tabelle `0x00884C90`, Gruppen `0x008851B8`, Reaktionstexte `0x00885270`–`0x008852A0`):
   - tools/a3patch.py:1024 – # The percentages for defence +10h / attack +16h (table 0x00884C90 +0Ch / +0Dh) are only applied by
 - `0x008851B8`
-  - docs/texteditor.md:81 – - **Ansprachen vor dem Spiel** (Tabelle `0x00884C90`, Gruppen `0x008851B8`, Reaktionstexte `0x00885270`–`0x008852A0`):
+  - docs/texteditor.md:84 – - **Ansprachen vor dem Spiel** (Tabelle `0x00884C90`, Gruppen `0x008851B8`, Reaktionstexte `0x00885270`–`0x008852A0`):
 - `0x00885270`
   - docs/befund-a2g-abgleich.md:112 – `0x00885270`, unpassend → `0x00885280`, zu geringe Motivationsfähigkeit → `0x008852A0`, sonst `0x00885290`. Nur
-  - docs/texteditor.md:81 –  Spiel** (Tabelle `0x00884C90`, Gruppen `0x008851B8`, Reaktionstexte `0x00885270`–`0x008852A0`):
+  - docs/texteditor.md:84 –  Spiel** (Tabelle `0x00884C90`, Gruppen `0x008851B8`, Reaktionstexte `0x00885270`–`0x008852A0`):
 - `0x00885280`
   - docs/befund-a2g-abgleich.md:112 – `0x00885270`, unpassend → `0x00885280`, zu geringe Motivationsfähigkeit → `0x008852A0`, sonst `0x00885290`. Nur bei
 - `0x00885290`
   - docs/befund-a2g-abgleich.md:112 –  `0x00885280`, zu geringe Motivationsfähigkeit → `0x008852A0`, sonst `0x00885290`. Nur bei
 - `0x008852A0`
   - docs/befund-a2g-abgleich.md:112 – 885270`, unpassend → `0x00885280`, zu geringe Motivationsfähigkeit → `0x008852A0`, sonst `0x00885290`. Nur bei
-  - docs/texteditor.md:81 – elle `0x00884C90`, Gruppen `0x008851B8`, Reaktionstexte `0x00885270`–`0x008852A0`):
+  - docs/texteditor.md:84 – elle `0x00884C90`, Gruppen `0x008851B8`, Reaktionstexte `0x00885270`–`0x008852A0`):
 - `0x0088761C`
   - docs/befund-meldungen.md:848 – 0x0088FFFC`, `0x00890024`, `0x00890040`, `0x008A5458`, `0x008A5484`, `0x0088761C`, lokales Feld in
 - `0x0088AC08`
@@ -4508,7 +4553,7 @@ Neu erzeugen: `python tools/fundstellen_index.py`. Überblick nach Themen: `docs
 - `0x0088F090`
   - docs/befund-meldungen.md:118 – - **Fragen mit Antworten (Dialog 253):** 80 Datensätze `0x0088F090 + n × 44`: +0 Kennzeichen, +4 Frage (−1 = vom
   - docs/fundstellen.md:175 – `0x0088F090 + n × 44` (+4 Frage, +8/+0xC/+0x10 Antworten, +0x14/+0x18/+0x1C Ergebnistexte, +0x20/+0x24/+0x28
-  - docs/texteditor.md:68 – `0x0088F090`, G), 67 Zeitungsmeldungen (feste Aufrufe von `0x00789C32`, G), 11 Ansprachen, 45 Reaktionen im
+  - docs/texteditor.md:71 – `0x0088F090`, G), 67 Zeitungsmeldungen (feste Aufrufe von `0x00789C32`, G), 11 Ansprachen, 45 Reaktionen im
 - `0x0088FFA4`
   - docs/befund-meldungen.md:842 –  `0x0060CCC8`; Maskenfehler in `0x0060C1C0`, Fälle 106/107 (Tabellen `0x0088FFA4` / `0x0088FFB0` mit fünf
 - `0x0088FFB0`

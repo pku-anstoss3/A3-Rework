@@ -19,6 +19,14 @@ Containers (all texts cp1252):
   rch       deb/MeineDialoge.rch    "V10", dialog table (offset, id), graphics, sounds, texts [id int16][text 0],
                                     dialogs. Dialog offsets are absolute and are shifted when the texts change length.
   praesid, vorstint, gegint, sukint   texte/*.txt, one text per line (CRLF); the number of lines must not change.
+  textmodus texte/textmodus.bin     commentary of the text mode. int32 1, int32 5858, then nodes in pre-order:
+                                    [int32 level][head 0x2A bytes][5 x int16 number of variants per language]
+                                    [per language: first text 0, then the variants 0 ...], padded with 0 to a
+                                    multiple of 4. Loader 0x007345DA / 0x007344F0 / 0x0073417D: a node with a lower
+                                    level ends the children of the current one; language 0 is German, 1 English.
+                                    The loader reads at most 0x200000 bytes. A text that starts with "KEIN T" marks
+                                    the end of a chain (0x007370F8, 0x007385ED). Head +4 (word) is the number of a
+                                    heading (0 for sentences), head +6 (word) a weight.
 """
 import json
 import os
@@ -28,9 +36,10 @@ import sys
 CP = 'cp1252'
 EREIGNIS_SIZE, EREIGNIS_COUNT = 273692, 2483
 INTERV_MAX = 0x80000
+TEXTMODUS_MAX = 0x200000
 TXT = {'praesid': 'Praesid.txt', 'vorstint': 'VorstInt.txt', 'gegint': 'gegint.txt', 'sukint': 'sukint.txt'}
 FILES = {'ereignis': ('texte', 'Ereignis.saq'), 'interv': ('texte', 'Interv.saq'), 'fort': ('texte', 'fort.saq'),
-         'rch': ('deb', 'MeineDialoge.rch')}
+         'rch': ('deb', 'MeineDialoge.rch'), 'textmodus': ('texte', 'textmodus.bin')}
 FILES.update({k: ('texte', v) for k, v in TXT.items()})
 
 
@@ -196,6 +205,43 @@ def rch_write(c):
     return c['head'] + table + c['mid'] + bytes(sec) + c['dialogs']
 
 
+# ---------------------------------------------------------------- textmodus.bin
+def textmodus_read(data):
+    p, nodes = 8, []
+    while p < len(data):
+        level, = struct.unpack_from('<i', data, p)
+        head = data[p + 4:p + 0x2E]
+        counts = struct.unpack_from('<5h', data, p + 0x2E)
+        q, langs = p + 0x38, []
+        for n in counts:
+            texts = []
+            for _ in range(n + 1):                        # the first text and n variants
+                e = data.index(b'\0', q)
+                texts.append(data[q:e])
+                q = e + 1
+            langs.append(texts)
+        q += -q % 4
+        nodes.append({'level': level, 'head': head, 'texts': [dec(t) for t in langs[0]], 'other': langs[1:]})
+        p = q
+    if p != len(data):
+        raise Fehler('textmodus.bin: unerwartetes Ende')
+    return {'kopf': data[:8], 'nodes': nodes}
+
+
+def textmodus_write(c):
+    out = bytearray(c['kopf'])
+    for n in c['nodes']:
+        langs = [[enc(t) for t in n['texts']]] + n['other']
+        out += struct.pack('<i', n['level']) + n['head'] + struct.pack('<5h', *(len(x) - 1 for x in langs))
+        for texts in langs:
+            for t in texts:
+                out += t + b'\0'
+        out += b'\0' * (-len(out) % 4)
+    if len(out) > TEXTMODUS_MAX:
+        raise Fehler(f'textmodus.bin: {len(out) - TEXTMODUS_MAX} Bytes zu lang (höchstens {TEXTMODUS_MAX})')
+    return bytes(out)
+
+
 # ---------------------------------------------------------------- *.txt
 def txt_read(data):
     lines = dec(data).split('\r\n')
@@ -208,8 +254,10 @@ def txt_write(c):
     return enc('\r\n'.join(c['texts']))
 
 
-READ = {'ereignis': ereignis_read, 'interv': interv_read, 'fort': fort_read, 'rch': rch_read}
-WRITE = {'ereignis': ereignis_write, 'interv': interv_write, 'fort': fort_write, 'rch': rch_write}
+READ = {'ereignis': ereignis_read, 'interv': interv_read, 'fort': fort_read, 'rch': rch_read,
+        'textmodus': textmodus_read}
+WRITE = {'ereignis': ereignis_write, 'interv': interv_write, 'fort': fort_write, 'rch': rch_write,
+         'textmodus': textmodus_write}
 for _k in TXT:
     READ[_k], WRITE[_k] = txt_read, txt_write
 
@@ -235,6 +283,8 @@ def flat(k, c):
         return {f'{i // 2 + 1}.{"FA"[i % 2]}': t for i, t in enumerate(c['texts'])}
     if k == 'rch':
         return {str(i): t for i, t in zip(c['ids'], c['texts'])}
+    if k == 'textmodus':
+        return {f'{i + 1}.{j}': t for i, n in enumerate(c['nodes']) for j, t in enumerate(n['texts'])}
     return {str(i + 1): t for i, t in enumerate(c['texts'])}
 
 
@@ -248,6 +298,9 @@ def put(k, c, key, text):
         c['texts'][(int(nr) - 1) * 2 + 'FA'.index(name)] = text
     elif k == 'rch':
         c['texts'][c['ids'].index(int(key))] = text
+    elif k == 'textmodus':
+        nr, j = key.split('.')
+        c['nodes'][int(nr) - 1]['texts'][int(j)] = text
     else:
         c['texts'][int(key) - 1] = text
 

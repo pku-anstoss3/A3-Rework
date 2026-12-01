@@ -11,6 +11,7 @@ vm.runInContext(kern + '\nthis.FORMAT = FORMAT; this.ivWirkung = ivWirkung;', ct
 
 function finde(ordner, sub, name) {
   const dir = path.join(ordner, sub);
+  if (!fs.existsSync(dir)) return null;
   const f = fs.readdirSync(dir).find(f => f.toLowerCase() === name);
   return f ? path.join(dir, f) : null;
 }

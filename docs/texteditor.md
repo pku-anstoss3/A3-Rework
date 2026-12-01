@@ -20,12 +20,12 @@ bleibt immer, wie sie im Programm steht; der Editor zeigt sie nur an.
 
 Nach Änderungen an `wirkungen.json`: `python tools/texte_katalog.py`, dann `node tools/texteditor_test.js original`.
 
-**Paket für die Weitergabe (Stand 0.1 Beta):** `python tools/texteditor_paket.py` baut
-`build/texteditor-0.1-beta/Anstoss3-Texteditor-0.1-beta.zip` (`Texteditor.html`, `Anleitung.pdf` aus `texteditor/anleitung.html`
+**Paket für die Weitergabe (veröffentlicht: 0.1 Beta; gebaut, nicht veröffentlicht: 0.2 Beta):** `python tools/texteditor_paket.py` baut
+`build/texteditor-<Version>/Anstoss3-Texteditor-<Version>.zip` (`Texteditor.html`, `Anleitung.pdf` aus `texteditor/anleitung.html`
 über Edge ohne Fenster, `LIESMICH.txt`). Die Versionsnummer steht in der Kopfzeile des Editors. Die in die HTML-Datei
 eingebettete Fassung des Katalogs lässt Programmstellen und Lesepakete weg; die Anzeige der Wirkungen blendet
 Feldangaben und Adressen aus (`schlicht()`), „V:“ wird als „vermutlich“ gezeigt. Die Bilder der Anleitung
-(`texteditor/bilder/`) entstehen aus einer Kopie des Editors mit angehängtem Ladeskript (`build/texteditor-0.1-beta/demo.html`,
+(`texteditor/bilder/`) entstehen aus einer Kopie des Editors mit angehängtem Ladeskript (`build/texteditor-<Version>/demo.html`,
 Aufruf über den lokalen Vorschau-Server und Edge `--screenshot`). Entwurf des Forenbeitrags: `texteditor/forenbeitrag.md`.
 
 ## Bedienung in Kürze
@@ -33,8 +33,11 @@ Aufruf über den lokalen Vorschau-Server und Edge `--screenshot`). Entwurf des F
 2. Links Gruppe, Mitte Text, rechts bearbeiten. Zu einer Frage stehen Antworten, Ergebnistexte und Wirkung zusammen.
 3. „Geänderte Dateien schreiben“: legt je Datei einmal `<Datei>.vor-texteditor` an und schreibt dann. Beim nächsten
    Öffnen ist diese Sicherung der Vergleichsstand („Original“).
-4. „Textpaket speichern / laden“: JSON nur mit den Änderungen (`alt` / `neu` je Text), zum Weitergeben im Forum. Beim
-   Laden werden nur Texte übernommen, deren bisheriger Wortlaut zum Paket passt; der Rest wird gemeldet.
+4. „Textpaket speichern“ / „Textpakete laden“: JSON nur mit den Änderungen (`alt` / `neu` / `von` je Text, dazu Name
+   und Beschreibung; Format 2, Format 1 wird weiter gelesen). Mehrere Pakete lassen sich auf einmal laden
+   (`paketAnwenden`): unverändert hier → übernehmen; gleich geändert → nichts zu tun; anders geändert → Konflikt
+   (`S.konflikte`, Gruppe „Konflikte“, Auswahl je Fassung); anderer Ausgangstext → nicht übernommen und gemeldet.
+   Die Herkunft je Text (`S.von`) bleibt im zusammengeführten Paket erhalten (ab 0.2 Beta).
 Nicht geschriebene Änderungen merkt sich der Browser und stellt sie beim nächsten Laden wieder her.
 
 ## Dateien und Formate (G)
@@ -45,9 +48,9 @@ Nicht geschriebene Änderungen merkt sich der Browser und stellt sie beim nächs
 | `texte\fort.saq` | 712 Fragen des Trainertests | 3 × int32 Fragen je Stufe (236, 275, 201), int32 Zahl der Texte (1424), int32 Textgröße, Offsets, Text byteweise invertiert (255 − b); Text 2k Frage, 2k+1 vier Antworten mit Komma | Lader `0x004A6AD4` (Speicher nach Dateigröße). Anzeige `0x004A7599`: **erste Antwort richtig**, gezeigt mit zwei der drei falschen an zufälliger Stelle; Antwortzeile wird in 500 Bytes kopiert; kein Komma in einer Antwort |
 | `deb\MeineDialoge.rch` | 4325 Oberflächentexte (1000–5324), darunter Ansprachen | „V10“, int32 Zahl der Dialoge (422), Tabelle (Offset, Kennung) ab 0x10; Grafiknamen, Klangnamen, Texte: je `[Anzahl int16]`, Einträge `[Nr int16][Text 0]`, mit 0xCD auf gerade Länge aufgefüllt; danach die Dialoge | Die Offsets der Dialoge sind absolut (Lader `0x004318FA`, Texte `0x007B7DB8`). Ändert sich die Länge der Texte, verschiebt der Editor alle 422 Offsets. **Im Spiel noch nicht erprobt.** |
 | `texte\Praesid.txt`, `VorstInt.txt`, `gegint.txt`, `sukint.txt` | Gespräche | eine Zeile je Text (CRLF) | Zeilenzahl fest; Zeilen nur aus einer Zahl oder „BlockN“ sind Steuerzeilen (gesperrt) |
+| `texte\textmodus.bin` | Spielkommentar des Textmodus: 4912 Knoten, 6943 deutsche Texte | int32 1, int32 5858, dann Knoten in Vorordnung: `[int32 Ebene][Kopf 0x2A Bytes][5 × int16 Zahl der weiteren Fassungen je Sprache][je Sprache: erster Text 0, dann die Fassungen 0]`, mit 0 auf Vielfache von 4 aufgefüllt. Sprache 0 deutsch, 1 englisch, 2–4 leer. Kopf +4 (Wort) Nummer eines Abschnitts (0 bei Sätzen), Kopf +6 (Wort) Gewicht | Lader `0x007345DA` liest höchstens 0x200000 Bytes, je Knoten 0x80 Bytes im Speicher (Puffer 0x200000); Knoten liest `0x007344F0` (ein Knoten mit kleinerer Ebene beendet die Kinder), Inhalt `0x0073417D`. Keine Offsets in der Datei, Längen also frei. Ein Text, der mit „KEIN T“ beginnt, ist Endmarke (Vergleich bei `0x007370F8` und `0x007385ED`) |
 
-Nicht im Editor: `texte\textmodus.bin` (Spielkommentar im Textmodus, 790 KB, deutsch und englisch, Aufbau nicht
-ausgelesen), `texte\ereigN.saq` (wird von der exe nicht geladen), `Kunden.txt` (Namen).
+Nicht im Editor: `texte\ereigN.saq` (wird von der exe nicht geladen), `Kunden.txt` (Namen).
 
 Zeichensatz Windows-1252. Die Byte-Werte 0x81, 0x8D, 0x8F, 0x90, 0x9D haben dort kein Zeichen und bleiben als
 Steuerzeichen erhalten. Geprüft: alle acht Dateien gehen byte-genau durch Lesen und Schreiben (Original und Spielordner),
@@ -94,13 +97,41 @@ und Änderungen ergeben im Editor dieselben Bytes wie in `a3texte.py`.
   dem Code; in Fragen sind %4 und %5 Geldbeträge (aus den gelesenen Datensätzen).
 
 ## Im Nachgang (bewusst zurückgestellt, mit Umfang)
-- `texte	extmodus.bin`: Baum aus Knoten mit deutschen und englischen Texten in fester Verschachtelung (Kopf: 1,
-  5858 Knoten; Lader `0x007345DA`). Nicht aufgenommen: Die Spieltexte waren nicht Teil des Auftrags, und der
-  Aufbau müsste erst ganz gelesen werden.
+- Spielkommentar (seit 0.3 Beta im Editor): Die übrigen Kopffelder der Knoten (Bedingungen, wann ein Zweig gewählt
+  wird) sind nicht gelesen; die Bedeutung der Platzhalter %1–%17 ist aus dem Wortlaut abgeleitet. Fassungen lassen sich
+  nicht hinzufügen oder entfernen, obwohl das Format es zuließe (bewusst gesperrt, im Spiel nicht erprobt).
 - Kopffelder der Interview-Datensätze (wann welche Frage gestellt wird) – für das Ändern der Texte nicht nötig.
 - Die oben genannten Reste bei den Fragen und Ansprachen.
 - Erprobung im Spiel: geänderte `Ereignis.saq`, `Interv.saq`, `fort.saq` und vor allem eine `MeineDialoge.rch` mit
   geänderter Länge.
+
+## Stand und nächste Schritte (1.12.2026)
+- **Veröffentlicht:** 0.1 Beta (Release `texteditor-0.1-beta`, Vorabversion; Quelltext im öffentlichen Repository).
+- **Gebaut, nicht veröffentlicht:** 0.2 Beta (Textpakete zusammenführen, Konflikte) und 0.3 Beta (Spielkommentar).
+  Der Arbeitsstand ist 0.3 Beta; Paket `build/texteditor-0.3-beta/`. Vor einer Veröffentlichung: Erprobung im Spiel,
+  dann `tools/veroeffentlichen.py`, Unterschied ansehen, hochladen, Release über die GitHub-API (Skript lokal
+  `analyse/skripte/texte/release_texteditor.py`, Tag und Zip-Namen anpassen), Download-Zeile im Forenbeitrag umstellen.
+- **Wünsche aus dem Forum (1.12.2026):**
+  - Auslöser der Interviewfragen („wird gestellt, wenn …“): nicht untersucht. Die Bedingungen stehen im Kopf der
+    Datensätze von `Interv.saq` (Satz +8 bis +0x23, wird bisher unverändert durchgereicht); die Auswahl trifft das
+    Programm vor der Auswertung `0x0065FF9E` (u. a. `0x0065FCA8`, `0x0065F9E0`). Umfang etwa wie die Ansprachen-Routine.
+  - Guide zu allen Interviewfragen und Antworten als PDF: zurückgestellt. Ein fertiges PDF enthielte den Wortlaut des
+    Spiels; Alternative wäre eine Übersicht, die der Editor aus den eigenen Dateien erzeugt. Dazu grundsätzliche
+    Zurückhaltung beim „Decodieren“ (siehe HANDOFF).
+- **Auslöser der Gespräche (am Code gelesen, noch nicht im Editor angezeigt):** Beide stehen hintereinander im Ablauf
+  nach dem Spiel (`0x00650B84`, Aufrufe `0x00651BD5` und `0x00651BE8`) und entfallen, wenn `0x006A5B60` für den Manager
+  einen Wert ungleich 0 liefert (dword im statischen Managersatz, gesetzt bei `0x006A5B81`; Bedeutung nicht gelesen).
+  - Interview des Vorstands (`0x007788D2`): nur wenn das letzte Spiel verloren ging (`0x0069947B`), der Ansehenswert
+    des Managers (`0x007701B2`) unter 60 liegt und ein Zufallswert 0–3 gleich 0 ist.
+  - Gespräch mit dem Präsidenten (`0x006D36BD`): nur wenn Bit 2 in Manager +0xA4 gesetzt ist. Gesetzt wird es in
+    `0x006D360A` (Aufruf aus `0x00770267`), wenn Bit 1 und Bit 4 nicht gesetzt sind, `0x006FE28C(Manager) / 30` mindestens
+    24 ergibt (Bedeutung des Zeitwerts nicht gelesen), der Ansehenswert unter 58 liegt, Verein +0xDE ungleich 0 ist,
+    das letzte Spiel verloren ging und `0x00775F6E(Verein)` größer als 0 ist. Nach dem Gespräch wird Bit 1 gesetzt und
+    Bit 2 gelöscht.
+  - Direkt davor im selben Ablauf: Interview mit einem Spieler (`0x0070A5C4` / `0x0070A60A`), dessen Textdatei
+    `texte\Spieleri.txt` es im Spielordner nicht gibt.
+- **Platzhalter:** Der Editor meldet jede Abweichung als Fehler. Lockerung besprochen, nicht umgesetzt: nummerierte
+  Platzhalter dürfen wegfallen oder mehrfach stehen (`0x005EEE7F` setzt für fehlende „?“), `%s` nur am Ende weglassen.
 
 ## Auffälligkeiten beim Lesen (nicht bewertet, nichts geändert)
 - Frage 432 (Datensatz 14): Antwort 2 „überlegen“ und Antwort 3 „wird nicht spielen“ haben dieselbe Wirkung.
