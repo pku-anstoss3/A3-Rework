@@ -106,18 +106,15 @@ und Änderungen ergeben im Editor dieselben Bytes wie in `a3texte.py`.
   geänderter Länge.
 
 ## Stand und nächste Schritte (1.12.2026)
-- **Veröffentlicht:** 0.1 Beta (Release `texteditor-0.1-beta`, Vorabversion; Quelltext im öffentlichen Repository).
-- **Gebaut, nicht veröffentlicht:** 0.2 Beta (Textpakete zusammenführen, Konflikte) und 0.3 Beta (Spielkommentar).
-  Der Arbeitsstand ist 0.3 Beta; Paket `build/texteditor-0.3-beta/`. Vor einer Veröffentlichung: Erprobung im Spiel,
-  dann `tools/veroeffentlichen.py`, Unterschied ansehen, hochladen, Release über die GitHub-API (Skript lokal
-  `analyse/skripte/texte/release_texteditor.py`, Tag und Zip-Namen anpassen), Download-Zeile im Forenbeitrag umstellen.
+- **Fassungen:** 0.1 Beta (erste Veröffentlichung), 0.2 Beta (Textpakete zusammenführen, Konflikte; nicht einzeln
+  veröffentlicht), 0.3 Beta (Spielkommentar; Release `texteditor-0.3-beta`, Vorabversion).
+  Der Arbeitsstand ist 0.3 Beta; Paket `build/texteditor-0.3-beta/` (Erzeuger `tools/texteditor_paket.py`).
 - **Wünsche aus dem Forum (1.12.2026):**
   - Auslöser der Interviewfragen („wird gestellt, wenn …“): nicht untersucht. Die Bedingungen stehen im Kopf der
     Datensätze von `Interv.saq` (Satz +8 bis +0x23, wird bisher unverändert durchgereicht); die Auswahl trifft das
     Programm vor der Auswertung `0x0065FF9E` (u. a. `0x0065FCA8`, `0x0065F9E0`). Umfang etwa wie die Ansprachen-Routine.
   - Guide zu allen Interviewfragen und Antworten als PDF: zurückgestellt. Ein fertiges PDF enthielte den Wortlaut des
-    Spiels; Alternative wäre eine Übersicht, die der Editor aus den eigenen Dateien erzeugt. Dazu grundsätzliche
-    Zurückhaltung beim „Decodieren“ (siehe HANDOFF).
+    Spiels; Alternative wäre eine Übersicht, die der Editor aus den eigenen Dateien erzeugt.
 - **Auslöser der Gespräche (am Code gelesen, noch nicht im Editor angezeigt):** Beide stehen hintereinander im Ablauf
   nach dem Spiel (`0x00650B84`, Aufrufe `0x00651BD5` und `0x00651BE8`) und entfallen, wenn `0x006A5B60` für den Manager
   einen Wert ungleich 0 liefert (dword im statischen Managersatz, gesetzt bei `0x006A5B81`; Bedeutung nicht gelesen).
